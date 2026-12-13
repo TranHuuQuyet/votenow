@@ -1,4 +1,4 @@
-# Yêu cầu sản phẩm — Let'sVote
+# Yêu cầu sản phẩm — VoteNow
 
 - Trạng thái: Bản nháp cơ sở
 - Phiên bản sản phẩm: MVP v1
@@ -6,7 +6,7 @@
 
 ## 1. Tổng quan sản phẩm
 
-Let'sVote là nền tảng bình chọn trực tuyến và quản lý cuộc thi hỗ trợ nhiều chiến dịch. Các tổ chức có thể tạo cuộc thi, quản lý bài dự thi, thu thập lượt bình chọn đã xác thực và công bố kết quả.
+VoteNow là nền tảng bình chọn trực tuyến và quản lý cuộc thi hỗ trợ nhiều chiến dịch. Các tổ chức có thể tạo cuộc thi, quản lý bài dự thi, thu thập lượt bình chọn đã xác thực và công bố kết quả.
 
 **Khẩu hiệu:** Sáng tạo. Tranh tài. Bình chọn.
 
