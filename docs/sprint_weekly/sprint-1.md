@@ -1,4 +1,4 @@
-# SPRINT 1 — KHỞI ĐỘNG & DỰNG NỀN MÓNG (LET'SVOTE)
+# SPRINT 1 — KHỞI ĐỘNG & DỰNG NỀN MÓNG (VoteNow)
 
 ## 1. Thông tin chung
 - **Dự án:** VoteNow
