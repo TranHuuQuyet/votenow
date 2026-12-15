@@ -1,0 +1,44 @@
+/* VoteNow WCAG 2.1 AA Design Tokens (>= 4.5:1 text contrast, 3:1 large text/UI) */
+:root {
+  --bg-page: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --border-default: #cbd5e1;
+  --border-strong: #94a3b8;
+
+  --brand-primary: #1d4ed8;
+  --brand-primary-hover: #1e40af;
+  --brand-primary-text: #ffffff;
+  --brand-soft: #eff6ff;
+
+  --status-success-bg: #dcfce7;
+  --status-success-text: #14532d;
+  --status-success-border: #86efac;
+
+  --status-warning-bg: #fef3c7;
+  --status-warning-text: #78350f;
+  --status-warning-border: #fcd34d;
+
+  --status-danger-bg: #fee2e2;
+  --status-danger-text: #7f1d1d;
+  --status-danger-border: #fca5a5;
+
+  --status-info-bg: #e0f2fe;
+  --status-info-text: #0c4a6e;
+  --status-info-border: #7dd3fc;
+
+  --status-neutral-bg: #e2e8f0;
+  --status-neutral-text: #1e293b;
+  --status-neutral-border: #94a3b8;
+
+  --focus-ring: 3px solid #2563eb;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.08);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
