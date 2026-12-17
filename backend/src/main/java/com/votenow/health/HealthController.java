@@ -1,7 +1,5 @@
 package com.votenow.health;
 
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -12,7 +10,6 @@ import java.time.Clock;
 import java.time.Instant;
 
 @RestController
-@Tag(name = "Health", description = "System and database health checks")
 public class HealthController {
 
     private final JdbcTemplate jdbcTemplate;
@@ -27,7 +24,6 @@ public class HealthController {
     }
 
     @GetMapping({"/api/health", "/api/v1/health"})
-    @Operation(summary = "Check backend service and database connectivity")
     public ResponseEntity<HealthResponse> health() {
         Instant now = clock.instant();
         try {

@@ -4,8 +4,6 @@ import com.votenow.auth.UserStatus;
 import com.votenow.campaign.CampaignStatus;
 import com.votenow.common.PageResponse;
 import com.votenow.config.AuthenticatedUser;
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -20,7 +18,6 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/v1/admin")
-@Tag(name = "Admin", description = "Platform-wide inspection, account suspension/reactivation, and immutable audit logs")
 public class AdminController {
 
     private final AdminService adminService;
@@ -30,7 +27,6 @@ public class AdminController {
     }
 
     @GetMapping("/users")
-    @Operation(summary = "List and filter platform users (Admin only)")
     public ResponseEntity<PageResponse<AdminDtos.AdminUserSummary>> listUsers(
             @RequestParam(required = false) String q,
             @RequestParam(required = false) UserStatus status,
@@ -41,7 +37,6 @@ public class AdminController {
     }
 
     @PostMapping("/users/{userId}/status")
-    @Operation(summary = "Suspend or reactivate a user account with mandatory reason (Admin only)")
     public ResponseEntity<AdminDtos.UpdateUserStatusResponse> updateUserStatus(
             @AuthenticationPrincipal AuthenticatedUser principal,
             @PathVariable UUID userId,
@@ -51,7 +46,6 @@ public class AdminController {
     }
 
     @GetMapping("/organizations")
-    @Operation(summary = "List and search all organizations (Admin only)")
     public ResponseEntity<PageResponse<AdminDtos.AdminOrganizationSummary>> listOrganizations(
             @RequestParam(required = false) String q,
             @RequestParam(defaultValue = "1") int page,
@@ -61,7 +55,6 @@ public class AdminController {
     }
 
     @GetMapping("/campaigns")
-    @Operation(summary = "List and filter all campaigns across the platform (Admin only)")
     public ResponseEntity<PageResponse<AdminDtos.AdminCampaignSummary>> listCampaigns(
             @RequestParam(required = false) String q,
             @RequestParam(required = false) CampaignStatus status,
@@ -72,7 +65,6 @@ public class AdminController {
     }
 
     @GetMapping("/audit-logs")
-    @Operation(summary = "Query immutable audit logs with optional action, actor, and UTC date filters (Admin only)")
     public ResponseEntity<PageResponse<AdminDtos.AuditLogResponse>> listAuditLogs(
             @RequestParam(required = false) String action,
             @RequestParam(required = false) UUID actorUserId,
