@@ -1,8 +1,6 @@
 package com.votenow.voting;
 
 import com.votenow.config.AuthenticatedUser;
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -18,7 +16,6 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/v1/votes")
-@Tag(name = "Public / Voting", description = "Public campaign browsing, entries, voting, and leaderboard")
 public class VoteController {
 
     private final VotingService votingService;
@@ -28,7 +25,6 @@ public class VoteController {
     }
 
     @PostMapping
-    @Operation(summary = "Cast an immutable vote for a published entry (once per user per entry)")
     public ResponseEntity<VotingDtos.VoteResponse> castVote(
             @AuthenticationPrincipal AuthenticatedUser principal,
             @RequestBody VotingDtos.CastVoteRequest request
@@ -37,7 +33,6 @@ public class VoteController {
     }
 
     @GetMapping("/me")
-    @Operation(summary = "List votes cast by the current authenticated voter")
     public ResponseEntity<List<VotingDtos.VoteResponse>> myVotes(
             @AuthenticationPrincipal AuthenticatedUser principal,
             @RequestParam(required = false) UUID campaignId

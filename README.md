@@ -45,7 +45,7 @@ Install the following tools before running locally:
 
 ---
 
-## 3. Step-by-Step Local Setup (< 10 Minutes)
+## 3. Step-by-Step Local Setup 
 
 ### Step 1: Clone & switch to your Sprint branch
 ```bash
@@ -144,8 +144,6 @@ Open **http://localhost:5173** in your browser. You should see the **Healthy (UP
 | **React Frontend** | http://localhost:5173 | Main VoteNow web application |
 | **Java Backend API** | http://localhost:8080 | REST API base URL (`base_url` in Postman) |
 | **Health Check** | http://localhost:8080/api/health | Live Backend + PostgreSQL status |
-| **Swagger UI** | http://localhost:8080/swagger-ui.html | Interactive API explorer |
-| **OpenAPI JSON** | http://localhost:8080/v3/api-docs | Import straight into Postman (`VN-17`) |
 | **Mailpit Web UI** | http://localhost:8025 | Inspect local email verification links |
 
 ---

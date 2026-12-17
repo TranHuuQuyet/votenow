@@ -1,8 +1,6 @@
 package com.votenow.organization;
 
 import com.votenow.config.AuthenticatedUser;
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -20,7 +18,6 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/v1/organizations")
-@Tag(name = "Organization", description = "Organization workspace, member RBAC, and organization statistics")
 public class OrganizationController {
 
     private final OrganizationService organizationService;
@@ -30,7 +27,6 @@ public class OrganizationController {
     }
 
     @PostMapping
-    @Operation(summary = "Create a new organization (creator becomes Owner)")
     public ResponseEntity<OrganizationDtos.OrganizationResponse> create(
             @AuthenticationPrincipal AuthenticatedUser principal,
             @RequestBody OrganizationDtos.CreateOrganizationRequest request
@@ -39,7 +35,6 @@ public class OrganizationController {
     }
 
     @GetMapping
-    @Operation(summary = "List organizations the current user belongs to")
     public ResponseEntity<List<OrganizationDtos.OrganizationResponse>> listMy(
             @AuthenticationPrincipal AuthenticatedUser principal
     ) {
@@ -47,7 +42,6 @@ public class OrganizationController {
     }
 
     @GetMapping("/{orgId}")
-    @Operation(summary = "Get organization details (members only)")
     public ResponseEntity<OrganizationDtos.OrganizationResponse> get(
             @AuthenticationPrincipal AuthenticatedUser principal,
             @PathVariable UUID orgId
@@ -56,7 +50,6 @@ public class OrganizationController {
     }
 
     @PatchMapping("/{orgId}")
-    @Operation(summary = "Update organization name/description (Owner only)")
     public ResponseEntity<OrganizationDtos.OrganizationResponse> update(
             @AuthenticationPrincipal AuthenticatedUser principal,
             @PathVariable UUID orgId,
@@ -66,7 +59,6 @@ public class OrganizationController {
     }
 
     @GetMapping("/{orgId}/members")
-    @Operation(summary = "List organization members and roles")
     public ResponseEntity<List<OrganizationDtos.MemberResponse>> listMembers(
             @AuthenticationPrincipal AuthenticatedUser principal,
             @PathVariable UUID orgId
@@ -75,7 +67,6 @@ public class OrganizationController {
     }
 
     @PostMapping("/{orgId}/members")
-    @Operation(summary = "Add an existing active user to the organization (Owner only)")
     public ResponseEntity<OrganizationDtos.MemberResponse> addMember(
             @AuthenticationPrincipal AuthenticatedUser principal,
             @PathVariable UUID orgId,
@@ -85,7 +76,6 @@ public class OrganizationController {
     }
 
     @PatchMapping("/{orgId}/members/{userId}")
-    @Operation(summary = "Update member role between OWNER and ORGANIZER (Owner only)")
     public ResponseEntity<OrganizationDtos.MemberResponse> updateMemberRole(
             @AuthenticationPrincipal AuthenticatedUser principal,
             @PathVariable UUID orgId,
@@ -96,7 +86,6 @@ public class OrganizationController {
     }
 
     @DeleteMapping("/{orgId}/members/{userId}")
-    @Operation(summary = "Remove a member from the organization (Owner only; protects last Owner)")
     public ResponseEntity<Void> removeMember(
             @AuthenticationPrincipal AuthenticatedUser principal,
             @PathVariable UUID orgId,
@@ -107,7 +96,6 @@ public class OrganizationController {
     }
 
     @GetMapping("/{orgId}/stats")
-    @Operation(summary = "Get aggregate organization statistics (UC_Stats)")
     public ResponseEntity<OrganizationDtos.OrganizationStatsResponse> stats(
             @AuthenticationPrincipal AuthenticatedUser principal,
             @PathVariable UUID orgId

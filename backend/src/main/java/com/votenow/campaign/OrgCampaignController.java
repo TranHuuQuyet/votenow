@@ -5,8 +5,6 @@ import com.votenow.config.AuthenticatedUser;
 import com.votenow.organization.OrganizationService;
 import com.votenow.voting.LeaderboardService;
 import com.votenow.voting.VotingDtos;
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -25,7 +23,6 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/v1/organizations/{orgId}/campaigns")
-@Tag(name = "Campaign / Category / Entry", description = "Organization-scoped campaign lifecycle, categories, entries, stats, and internal leaderboard")
 public class OrgCampaignController {
 
     private final OrganizationService organizationService;
@@ -49,7 +46,6 @@ public class OrgCampaignController {
     }
 
     @GetMapping
-    @Operation(summary = "List campaigns in an organization")
     public ResponseEntity<PageResponse<CampaignDtos.CampaignResponse>> listCampaigns(
             @AuthenticationPrincipal AuthenticatedUser principal,
             @PathVariable UUID orgId,
@@ -62,7 +58,6 @@ public class OrgCampaignController {
     }
 
     @PostMapping
-    @Operation(summary = "Create a new DRAFT campaign")
     public ResponseEntity<CampaignDtos.CampaignResponse> createCampaign(
             @AuthenticationPrincipal AuthenticatedUser principal,
             @PathVariable UUID orgId,
@@ -73,7 +68,6 @@ public class OrgCampaignController {
     }
 
     @GetMapping("/{campaignId}")
-    @Operation(summary = "Get campaign detail including categories and all entries")
     public ResponseEntity<CampaignDtos.CampaignDetailResponse> getCampaign(
             @AuthenticationPrincipal AuthenticatedUser principal,
             @PathVariable UUID orgId,
@@ -84,7 +78,6 @@ public class OrgCampaignController {
     }
 
     @PatchMapping("/{campaignId}")
-    @Operation(summary = "Edit campaign configuration (allowed only in DRAFT)")
     public ResponseEntity<CampaignDtos.CampaignResponse> updateCampaign(
             @AuthenticationPrincipal AuthenticatedUser principal,
             @PathVariable UUID orgId,
@@ -96,7 +89,6 @@ public class OrgCampaignController {
     }
 
     @PostMapping("/{campaignId}/lifecycle")
-    @Operation(summary = "Execute explicit campaign lifecycle command (publish, pause, resume, end, archive)")
     public ResponseEntity<CampaignDtos.CampaignResponse> lifecycle(
             @AuthenticationPrincipal AuthenticatedUser principal,
             @PathVariable UUID orgId,
@@ -108,7 +100,6 @@ public class OrgCampaignController {
     }
 
     @GetMapping("/{campaignId}/stats")
-    @Operation(summary = "Get campaign aggregate statistics (UC_Stats)")
     public ResponseEntity<CampaignDtos.CampaignStatsResponse> stats(
             @AuthenticationPrincipal AuthenticatedUser principal,
             @PathVariable UUID orgId,
@@ -119,7 +110,6 @@ public class OrgCampaignController {
     }
 
     @GetMapping("/{campaignId}/leaderboard")
-    @Operation(summary = "Get internal campaign leaderboard (always accessible to org members)")
     public ResponseEntity<VotingDtos.LeaderboardResponse> internalLeaderboard(
             @AuthenticationPrincipal AuthenticatedUser principal,
             @PathVariable UUID orgId,
@@ -134,7 +124,6 @@ public class OrgCampaignController {
     }
 
     @GetMapping("/{campaignId}/categories")
-    @Operation(summary = "List categories in a campaign")
     public ResponseEntity<List<CampaignDtos.CategoryResponse>> listCategories(
             @AuthenticationPrincipal AuthenticatedUser principal,
             @PathVariable UUID orgId,
@@ -145,7 +134,6 @@ public class OrgCampaignController {
     }
 
     @PostMapping("/{campaignId}/categories")
-    @Operation(summary = "Create a category inside a campaign")
     public ResponseEntity<CampaignDtos.CategoryResponse> createCategory(
             @AuthenticationPrincipal AuthenticatedUser principal,
             @PathVariable UUID orgId,
@@ -157,7 +145,6 @@ public class OrgCampaignController {
     }
 
     @PatchMapping("/{campaignId}/categories/{categoryId}")
-    @Operation(summary = "Update a category")
     public ResponseEntity<CampaignDtos.CategoryResponse> updateCategory(
             @AuthenticationPrincipal AuthenticatedUser principal,
             @PathVariable UUID orgId,
@@ -170,7 +157,6 @@ public class OrgCampaignController {
     }
 
     @DeleteMapping("/{campaignId}/categories/{categoryId}")
-    @Operation(summary = "Delete an unreferenced category")
     public ResponseEntity<Void> deleteCategory(
             @AuthenticationPrincipal AuthenticatedUser principal,
             @PathVariable UUID orgId,
@@ -183,7 +169,6 @@ public class OrgCampaignController {
     }
 
     @GetMapping("/{campaignId}/entries")
-    @Operation(summary = "List all entries (Draft/Published/Unpublished) in a campaign")
     public ResponseEntity<List<CampaignDtos.EntryResponse>> listEntries(
             @AuthenticationPrincipal AuthenticatedUser principal,
             @PathVariable UUID orgId,
@@ -196,7 +181,6 @@ public class OrgCampaignController {
     }
 
     @PostMapping("/{campaignId}/entries")
-    @Operation(summary = "Create a new DRAFT entry in a campaign")
     public ResponseEntity<CampaignDtos.EntryResponse> createEntry(
             @AuthenticationPrincipal AuthenticatedUser principal,
             @PathVariable UUID orgId,
@@ -208,7 +192,6 @@ public class OrgCampaignController {
     }
 
     @PatchMapping("/{campaignId}/entries/{entryId}")
-    @Operation(summary = "Update an entry")
     public ResponseEntity<CampaignDtos.EntryResponse> updateEntry(
             @AuthenticationPrincipal AuthenticatedUser principal,
             @PathVariable UUID orgId,
@@ -221,7 +204,6 @@ public class OrgCampaignController {
     }
 
     @DeleteMapping("/{campaignId}/entries/{entryId}")
-    @Operation(summary = "Delete an entry with no votes")
     public ResponseEntity<Void> deleteEntry(
             @AuthenticationPrincipal AuthenticatedUser principal,
             @PathVariable UUID orgId,
@@ -234,7 +216,6 @@ public class OrgCampaignController {
     }
 
     @PostMapping("/{campaignId}/entries/{entryId}/publish")
-    @Operation(summary = "Publish an entry so it can receive votes")
     public ResponseEntity<CampaignDtos.EntryResponse> publishEntry(
             @AuthenticationPrincipal AuthenticatedUser principal,
             @PathVariable UUID orgId,
@@ -246,7 +227,6 @@ public class OrgCampaignController {
     }
 
     @PostMapping("/{campaignId}/entries/{entryId}/unpublish")
-    @Operation(summary = "Unpublish an entry while preserving existing votes")
     public ResponseEntity<CampaignDtos.EntryResponse> unpublishEntry(
             @AuthenticationPrincipal AuthenticatedUser principal,
             @PathVariable UUID orgId,

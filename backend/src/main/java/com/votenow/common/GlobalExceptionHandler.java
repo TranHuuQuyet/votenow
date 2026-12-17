@@ -18,6 +18,9 @@ import java.time.Clock;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+/**
+ * Centralized REST exception mapper that converts backend exceptions into a uniform {@link ApiError} JSON response.
+ */
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
@@ -27,6 +30,7 @@ public class GlobalExceptionHandler {
         this.clock = clock;
     }
 
+    // Business / Domain errors (400/401/403/404/409/429) — explicitly thrown via ApiException (adds Retry-After for 429 rate limits)
     @ExceptionHandler(ApiException.class)
     public ResponseEntity<ApiError> handleApiException(ApiException ex) {
         HttpHeaders headers = new HttpHeaders();
@@ -43,6 +47,7 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(ex.getStatus()).headers(headers).body(body);
     }
 
+    // 400 VALIDATION_ERROR — Spring @Valid request DTO validation failures (populates fieldErrors map)
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ApiError> handleValidation(MethodArgumentNotValidException ex) {
         Map<String, String> fields = new LinkedHashMap<>();
@@ -59,6 +64,7 @@ public class GlobalExceptionHandler {
         return ResponseEntity.badRequest().body(body);
     }
 
+    // 400 DISALLOWED_FIELD / MALFORMED_REQUEST — unknown/forbidden JSON field or broken/unreadable JSON body
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<ApiError> handleUnreadable(HttpMessageNotReadableException ex) {
         Throwable cause = ex.getCause();
@@ -83,6 +89,7 @@ public class GlobalExceptionHandler {
         return ResponseEntity.badRequest().body(body);
     }
 
+    // 400 INVALID_PARAMETER — path variable or query param type conversion failed (e.g. malformed UUID or invalid enum)
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
     public ResponseEntity<ApiError> handleTypeMismatch(MethodArgumentTypeMismatchException ex) {
         String name = ex.getName();
@@ -96,6 +103,7 @@ public class GlobalExceptionHandler {
         return ResponseEntity.badRequest().body(body);
     }
 
+    // 409 CONCURRENT_MODIFICATION — optimistic locking conflict when two requests edit the same row simultaneously
     @ExceptionHandler(OptimisticLockingFailureException.class)
     public ResponseEntity<ApiError> handleOptimisticLock(OptimisticLockingFailureException ex) {
         ApiError body = new ApiError(
@@ -108,6 +116,7 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(body);
     }
 
+    // 409 DATA_CONFLICT — PostgreSQL unique/FK constraint violation (e.g. concurrent duplicate vote on (user_id, entry_id))
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ResponseEntity<ApiError> handleIntegrityViolation(DataIntegrityViolationException ex) {
         ApiError body = new ApiError(
@@ -120,6 +129,7 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(body);
     }
 
+    // 403 FORBIDDEN — Spring Security role/authorization denial (e.g. non-Admin accessing /api/v1/admin/**)
     @ExceptionHandler(AccessDeniedException.class)
     public ResponseEntity<ApiError> handleAccessDenied(AccessDeniedException ex) {
         ApiError body = new ApiError(
@@ -132,6 +142,7 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.FORBIDDEN).body(body);
     }
 
+    // 500 INTERNAL_ERROR — catch-all fallback for unhandled server/DB exceptions (avoids leaking internal stack traces)
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiError> handleUnexpected(Exception ex) {
         ApiError body = new ApiError(
