@@ -39,13 +39,13 @@
 
 | STT | Thành viên | Ký hiệu | S1 | S2 | S3 | S4 | S5 | S6 | S7 | S8 | Tổng điểm | Xếp loại cuối kỳ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Trần Hữu Quyết | `TQ` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | **0** | - |
-| 2 | Quân Trần | `QT` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | **0** | - |
-| 3 | Cường Trần Minh | `CM` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | **0** | - |
-| 4 | Công Nguyễn Huy | `CH` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | **0** | - |
-| 5 | Trần Gia Thuận | `T` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | **0** | - |
-| 6 | thuan135206 | `TT` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | **0** | - |
-| 7 | Gia Nguyên | `GN` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | **0** | - |
+| 1 | Trần Hữu Quyết | `TQ` | +3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | **0** | - |
+| 2 | Quân Trần | `QT` | +2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | **+2** | - |
+| 3 | Cường Trần Minh | `CM` | +2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | **+2** | - |
+| 4 | Công Nguyễn Huy | `CH` | +1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | **+1** | - |
+| 5 | Trần Gia Thuận | `T` | +1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | **+1** | - |
+| 6 | thuan135206 | `TT` | +1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | **+1** | - |
+| 7 | Gia Nguyên | `TN` | +1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | **+1** | - |
 
 ---
 
@@ -59,12 +59,12 @@
 | STT | Thành viên | Mã Task / Bug (`VN-XX`) | Task Đạt (`+1`) | Bug Fix/Log (`+`) | Thưởng/VĐ (`+1`) | Trễ / Lỗi QT (`-`) | Vấn đáp | Tổng tuần | Xếp loại | Ghi chú của Leader |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | Trần Hữu Quyết (`TQ`) | `VN-11, 12, 13, 21` | | | | | Đạt / Chưa | **0** | | |
-| 2 | Quân Trần (`QT`) | `VN-14, 17` | | | | | Đạt / Chưa | **0** | | |
-| 3 | Cường Trần Minh (`CM`) | `VN-15` | | | | | Đạt / Chưa | **0** | | |
-| 4 | Công Nguyễn Huy (`CH`) | `VN-20` | | | | | Đạt / Chưa | **0** | | |
-| 5 | Trần Gia Thuận (`T`) | `VN-18` | | | | | Đạt / Chưa | **0** | | |
-| 6 | thuan135206 (`TT`) | `VN-19` | | | | | Đạt / Chưa | **0** | | |
-| 7 | Gia Nguyên (`GN`) | `VN-16` | | | | | Đạt / Chưa | **0** | | |
+| 2 | Quân Trần (`QT`) | `VN-14, 17` | +2 | 0 | 0 | 0 | Đạt | **+2** | Tốt (A) | |
+| 3 | Cường Trần Minh (`CM`) | `VN-15,16` | +2 | 0 | 0 | 0 | Đạt | **+2** | Tốt (A) | |
+| 4 | Công Nguyễn Huy (`CH`) | `VN-20` | +1 | 0 | 0 | 0 | Đạt | **+1** | Đạt (B) | |
+| 5 | Trần Gia Thuận (`T`) | `VN-18` | +1 | 0 | 0 | 0 | Đạt | **+1** | Đạt (B) | |
+| 6 | thuan135206 (`TT`) | `VN-19` | +1 | 0 | 0 | 0 | Đạt | **+1** | Đạt (B) | |
+| 7 | Gia Nguyên (`TN`) | `VN-22` | +1 | 0 | 0 | 0 | Đạt | **+1** | Đạt (B) | |
 
 - **Nhận xét chung Sprint 1:** *(Ghi nhận điểm tốt & điều cần khắc phục sang Sprint 2)*
 
@@ -81,7 +81,7 @@
 | 4 | Công Nguyễn Huy (`CH`) | | | | | | Đạt / Chưa | **0** | | |
 | 5 | Trần Gia Thuận (`T`) | | | | | | Đạt / Chưa | **0** | | |
 | 6 | thuan135206 (`TT`) | | | | | | Đạt / Chưa | **0** | | |
-| 7 | Gia Nguyên (`GN`) | | | | | | Đạt / Chưa | **0** | | |
+| 7 | Gia Nguyên (`TN`) | | | | | | Đạt / Chưa | **0** | | |
 
 - **Nhận xét chung Sprint 2:**
 
@@ -98,7 +98,7 @@
 | 4 | Công Nguyễn Huy (`CH`) | | | | | | Đạt / Chưa | **0** | | |
 | 5 | Trần Gia Thuận (`T`) | | | | | | Đạt / Chưa | **0** | | |
 | 6 | thuan135206 (`TT`) | | | | | | Đạt / Chưa | **0** | | |
-| 7 | Gia Nguyên (`GN`) | | | | | | Đạt / Chưa | **0** | | |
+| 7 | Gia Nguyên (`TN`) | | | | | | Đạt / Chưa | **0** | | |
 
 - **Nhận xét chung Sprint 3:**
 
@@ -115,7 +115,7 @@
 | 4 | Công Nguyễn Huy (`CH`) | | | | | | Đạt / Chưa | **0** | | |
 | 5 | Trần Gia Thuận (`T`) | | | | | | Đạt / Chưa | **0** | | |
 | 6 | thuan135206 (`TT`) | | | | | | Đạt / Chưa | **0** | | |
-| 7 | Gia Nguyên (`GN`) | | | | | | Đạt / Chưa | **0** | | |
+| 7 | Gia Nguyên (`TN`) | | | | | | Đạt / Chưa | **0** | | |
 
 - **Nhận xét chung Sprint 4:**
 
@@ -132,7 +132,7 @@
 | 4 | Công Nguyễn Huy (`CH`) | | | | | | Đạt / Chưa | **0** | | |
 | 5 | Trần Gia Thuận (`T`) | | | | | | Đạt / Chưa | **0** | | |
 | 6 | thuan135206 (`TT`) | | | | | | Đạt / Chưa | **0** | | |
-| 7 | Gia Nguyên (`GN`) | | | | | | Đạt / Chưa | **0** | | |
+| 7 | Gia Nguyên (`TN`) | | | | | | Đạt / Chưa | **0** | | |
 
 - **Nhận xét chung Sprint 5:**
 
@@ -149,7 +149,7 @@
 | 4 | Công Nguyễn Huy (`CH`) | | | | | | Đạt / Chưa | **0** | | |
 | 5 | Trần Gia Thuận (`T`) | | | | | | Đạt / Chưa | **0** | | |
 | 6 | thuan135206 (`TT`) | | | | | | Đạt / Chưa | **0** | | |
-| 7 | Gia Nguyên (`GN`) | | | | | | Đạt / Chưa | **0** | | |
+| 7 | Gia Nguyên (`TN`) | | | | | | Đạt / Chưa | **0** | | |
 
 - **Nhận xét chung Sprint 6:**
 
@@ -166,7 +166,7 @@
 | 4 | Công Nguyễn Huy (`CH`) | | | | | | Đạt / Chưa | **0** | | |
 | 5 | Trần Gia Thuận (`T`) | | | | | | Đạt / Chưa | **0** | | |
 | 6 | thuan135206 (`TT`) | | | | | | Đạt / Chưa | **0** | | |
-| 7 | Gia Nguyên (`GN`) | | | | | | Đạt / Chưa | **0** | | |
+| 7 | Gia Nguyên (`TN`) | | | | | | Đạt / Chưa | **0** | | |
 
 - **Nhận xét chung Sprint 7:**
 
@@ -183,6 +183,6 @@
 | 4 | Công Nguyễn Huy (`CH`) | Đạt / Chưa | Đạt / Chưa | Đạt / Chưa | | **0** | | |
 | 5 | Trần Gia Thuận (`T`) | Đạt / Chưa | Đạt / Chưa | Đạt / Chưa | | **0** | | |
 | 6 | thuan135206 (`TT`) | Đạt / Chưa | Đạt / Chưa | Đạt / Chưa | | **0** | | |
-| 7 | Gia Nguyên (`GN`) | Đạt / Chưa | Đạt / Chưa | Đạt / Chưa | | **0** | | |
+| 7 | Gia Nguyên (`TN`) | Đạt / Chưa | Đạt / Chưa | Đạt / Chưa | | **0** | | |
 
 - **Nhận xét & Đề xuất hệ số đóng góp cuối kỳ:**
