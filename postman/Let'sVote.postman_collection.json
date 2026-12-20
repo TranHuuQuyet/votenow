@@ -1,0 +1,2651 @@
+                                                                                                                  {
+  "info": {
+    "_postman_id": "c17a4f90-2b3c-4d5e-8f6a-200000000001",
+    "name": "VoteNow Local",
+    "description": "VoteNow Java Backend MVP v1 API Collection (VN-17) \u2014 covers all 49 routes across Health, Auth, Organization, Campaign/Category/Entry, Public/Voting, and Admin.\n\nQuick Start:\n1. Import this collection and `Let'sVote.local.postman_environment.json`.\n2. Select the `VoteNow Local` environment.\n3. Run `02. Auth -> Login (Owner)` (or Admin/Organizer/Voter) \u2014 `{{token}}` is saved automatically.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "01. Health",
+      "description": "Public health check endpoints verifying Spring Boot and PostgreSQL connectivity.",
+      "auth": {
+        "type": "noauth"
+      },
+      "item": [
+        {
+          "name": "Health Check (/api/health)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/health",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "health"
+              ]
+            },
+            "description": "Public \u2014 Check backend service and PostgreSQL database status.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "const json = pm.response.json();",
+                  "pm.test('Service and database are UP', function () {",
+                  "    pm.expect(json.status).to.eql('UP');",
+                  "    pm.expect(json.database).to.eql('UP');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Health Check (/api/v1/health)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/health",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "health"
+              ]
+            },
+            "description": "Public \u2014 Versioned alias for backend and database health check.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "const json = pm.response.json();",
+                  "pm.test('Service and database are UP', function () {",
+                  "    pm.expect(json.status).to.eql('UP');",
+                  "    pm.expect(json.database).to.eql('UP');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "02. Auth",
+      "description": "Registration, email verification (via Mailpit at http://localhost:8025), 1-click role logins, profile, password change, and logout.",
+      "item": [
+        {
+          "name": "Login (Owner)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Public \u2014 Sign in as seeded local Owner (owner@votenow.local) and auto-save Bearer JWT into `{{token}}`.\nOWNER of seeded org 'CT Tech Club'.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"owner@votenow.local\",\n  \"password\": \"Owner@123456\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "const json = pm.response.json();",
+                  "pm.test('Response contains accessToken', function () {",
+                  "    pm.expect(json.accessToken).to.be.a('string').and.not.be.empty;",
+                  "});",
+                  "if (json.accessToken) {",
+                  "    pm.environment.set('token', json.accessToken);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Public \u2014 Sign in as seeded local Admin (admin@votenow.local) and auto-save Bearer JWT into `{{token}}`.\nPlatform ADMIN with access to 06. Admin endpoints.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@votenow.local\",\n  \"password\": \"Admin@123456\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "const json = pm.response.json();",
+                  "pm.test('Response contains accessToken', function () {",
+                  "    pm.expect(json.accessToken).to.be.a('string').and.not.be.empty;",
+                  "});",
+                  "if (json.accessToken) {",
+                  "    pm.environment.set('token', json.accessToken);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login (Organizer)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Public \u2014 Sign in as seeded local Organizer (organizer@votenow.local) and auto-save Bearer JWT into `{{token}}`.\nORGANIZER of seeded org 'CT Tech Club'.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"organizer@votenow.local\",\n  \"password\": \"Organizer@123456\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "const json = pm.response.json();",
+                  "pm.test('Response contains accessToken', function () {",
+                  "    pm.expect(json.accessToken).to.be.a('string').and.not.be.empty;",
+                  "});",
+                  "if (json.accessToken) {",
+                  "    pm.environment.set('token', json.accessToken);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login (Voter)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Public \u2014 Sign in as seeded local Voter (voter@votenow.local) and auto-save Bearer JWT into `{{token}}`.\nVerified public Voter for testing 05. Public & Voting.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"voter@votenow.local\",\n  \"password\": \"Voter@123456\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "const json = pm.response.json();",
+                  "pm.test('Response contains accessToken', function () {",
+                  "    pm.expect(json.accessToken).to.be.a('string').and.not.be.empty;",
+                  "});",
+                  "if (json.accessToken) {",
+                  "    pm.environment.set('token', json.accessToken);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Register Account",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/register",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "register"
+              ]
+            },
+            "description": "Public \u2014 Register a new user (202 Accepted). Uses `{{$timestamp}}` to avoid duplicate email collisions. Check Mailpit (http://localhost:8025) for the verification token.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"student.{{$timestamp}}@votenow.local\",\n  \"password\": \"User@123456\",\n  \"displayName\": \"Student Tester\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 202 Accepted', function () {",
+                  "    pm.response.to.have.status(202);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Verify Email (POST)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/verify-email",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "verify-email"
+              ]
+            },
+            "description": "Public \u2014 Verify email using one-time `{{verification_token}}` copied from Mailpit (http://localhost:8025).",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"{{verification_token}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Verify Email (GET)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/verify-email?token={{verification_token}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "verify-email"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{verification_token}}",
+                  "description": "One-time token from Mailpit verification email"
+                }
+              ]
+            },
+            "description": "Public \u2014 Verify email via query parameter `token={{verification_token}}` (link clicked from email).",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Resend Verification Email",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/resend-verification",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "resend-verification"
+              ]
+            },
+            "description": "Public \u2014 Non-enumerating resend of email verification link (always returns 202 Accepted).",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"voter@votenow.local\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 202 Accepted', function () {",
+                  "    pm.response.to.have.status(202);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Current User Profile (/me)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/me",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "me"
+              ]
+            },
+            "description": "Authenticated \u2014 Returns current user's profile and organization memberships."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "const json = pm.response.json();",
+                  "pm.test('Profile contains id and email', function () {",
+                  "    pm.expect(json.id).to.be.a('string');",
+                  "    pm.expect(json.email).to.be.a('string');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update Current User Profile (/me)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/me",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "me"
+              ]
+            },
+            "description": "Authenticated \u2014 Updates displayName only (backend strictly rejects email/status/platformRole fields).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"displayName\": \"Club Owner\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Change Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/change-password",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "change-password"
+              ]
+            },
+            "description": "Authenticated \u2014 Changes current user's password and revokes all other active sessions. Note: avoid changing seeded demo passwords permanently unless you revert them.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currentPassword\": \"Owner@123456\",\n  \"newPassword\": \"Owner@123456\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/logout",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "logout"
+              ]
+            },
+            "description": "Authenticated (idempotent) \u2014 Revokes current Bearer session token and clears `{{token}}` in Environment."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.environment.set('token', '');"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "03. Organization",
+      "description": "Organization workspace CRUD, member RBAC (Owner/Organizer), and aggregate stats. Run `Login (Owner)` first.",
+      "item": [
+        {
+          "name": "List My Organizations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/organizations",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "organizations"
+              ]
+            },
+            "description": "Authenticated \u2014 Lists organizations the current user belongs to and auto-saves the first organization's ID into `{{org_id}}`."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "const list = pm.response.json();",
+                  "pm.test('Response is an array', function () {",
+                  "    pm.expect(list).to.be.an('array');",
+                  "});",
+                  "if (Array.isArray(list) && list.length > 0 && list[0].id) {",
+                  "    pm.environment.set('org_id', list[0].id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create Organization",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/organizations",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "organizations"
+              ]
+            },
+            "description": "Authenticated \u2014 Creates a new organization (creator becomes OWNER) and saves its ID into `{{org_id}}`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"QA Demo Org {{$timestamp}}\",\n  \"description\": \"Organization created via Postman VN-17 collection.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 201 Created', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "const json = pm.response.json();",
+                  "if (json.id) {",
+                  "    pm.environment.set('org_id', json.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Organization Detail",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/organizations/{{org_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "organizations",
+                "{{org_id}}"
+              ]
+            },
+            "description": "Org Member (Owner/Organizer) \u2014 Fetches organization metadata and member count."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update Organization",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/organizations/{{org_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "organizations",
+                "{{org_id}}"
+              ]
+            },
+            "description": "Org Owner only \u2014 Updates organization name and description.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"CT Tech Club\",\n  \"description\": \"Student innovation & engineering community hosting annual contests.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List Organization Members",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/organizations/{{org_id}}/members",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "organizations",
+                "{{org_id}}",
+                "members"
+              ]
+            },
+            "description": "Org Member \u2014 Lists all members and saves a non-OWNER member's ID into `{{user_id}}` so role-update/remove requests never target the sole Owner."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "const members = pm.response.json();",
+                  "if (Array.isArray(members)) {",
+                  "    const nonOwner = members.find(m => m.role !== 'OWNER');",
+                  "    if (nonOwner && nonOwner.userId) {",
+                  "        pm.environment.set('user_id', nonOwner.userId);",
+                  "    }",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Add Organization Member",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/organizations/{{org_id}}/members",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "organizations",
+                "{{org_id}}",
+                "members"
+              ]
+            },
+            "description": "Org Owner only \u2014 Adds an active user by email (or userId) with role `ORGANIZER` or `OWNER`, and saves `userId` into `{{user_id}}`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"voter@votenow.local\",\n  \"role\": \"ORGANIZER\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 201 Created', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "const json = pm.response.json();",
+                  "if (json.userId) {",
+                  "    pm.environment.set('user_id', json.userId);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update Member Role",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/organizations/{{org_id}}/members/{{user_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "organizations",
+                "{{org_id}}",
+                "members",
+                "{{user_id}}"
+              ]
+            },
+            "description": "Org Owner only \u2014 Changes a member's role between `OWNER` and `ORGANIZER` (protects last Owner).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role\": \"ORGANIZER\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Remove Organization Member",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/organizations/{{org_id}}/members/{{user_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "organizations",
+                "{{org_id}}",
+                "members",
+                "{{user_id}}"
+              ]
+            },
+            "description": "Org Owner only \u2014 Removes `{{user_id}}` from the organization (protects last Owner). Returns 204 No Content."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 204 No Content', function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Organization Stats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/organizations/{{org_id}}/stats",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "organizations",
+                "{{org_id}}",
+                "stats"
+              ]
+            },
+            "description": "Org Member \u2014 Returns aggregate campaigns, entries, and votes for `{{org_id}}`."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "04. Campaign, Category & Entry",
+      "description": "Organization-scoped campaign lifecycle, categories, and entries. Run `Login (Owner)` and `List My Organizations` first.",
+      "item": [
+        {
+          "name": "Campaigns",
+          "description": "Organization-scoped campaign CRUD, lifecycle commands, stats, and internal leaderboard.",
+          "item": [
+            {
+              "name": "List Org Campaigns",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/organizations/{{org_id}}/campaigns?page=1&size=20",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "organizations",
+                    "{{org_id}}",
+                    "campaigns"
+                  ],
+                  "query": [
+                    {
+                      "key": "status",
+                      "value": "ACTIVE",
+                      "description": "Optional: DRAFT, SCHEDULED, ACTIVE, PAUSED, ENDED, ARCHIVED",
+                      "disabled": true
+                    },
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "description": "Page number (>= 1)"
+                    },
+                    {
+                      "key": "size",
+                      "value": "20",
+                      "description": "Page size (1..100)"
+                    }
+                  ]
+                },
+                "description": "Org Member \u2014 Lists campaigns in `{{org_id}}` and saves the first campaign ID into `{{campaign_id}}`."
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status code is 200 OK', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "const json = pm.response.json();",
+                      "if (json.items && json.items.length > 0 && json.items[0].id) {",
+                      "    pm.environment.set('campaign_id', json.items[0].id);",
+                      "}"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Create Campaign (DRAFT)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/organizations/{{org_id}}/campaigns",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "organizations",
+                    "{{org_id}}",
+                    "campaigns"
+                  ]
+                },
+                "description": "Org Member \u2014 Creates a new DRAFT campaign with future UTC timestamps (`resultVisibility`: LIVE, AFTER_END, HIDDEN) and saves ID to `{{campaign_id}}`.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"Postman QA Contest {{$timestamp}}\",\n  \"slug\": \"postman-qa-contest-{{$timestamp}}\",\n  \"description\": \"Draft campaign created via Postman VN-17 collection.\",\n  \"startAt\": \"2027-01-10T00:00:00Z\",\n  \"endAt\": \"2027-02-10T00:00:00Z\",\n  \"resultVisibility\": \"LIVE\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status code is 201 Created', function () {",
+                      "    pm.response.to.have.status(201);",
+                      "});",
+                      "const json = pm.response.json();",
+                      "if (json.id) {",
+                      "    pm.environment.set('campaign_id', json.id);",
+                      "}"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Get Campaign Detail (Org)",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/organizations/{{org_id}}/campaigns/{{campaign_id}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "organizations",
+                    "{{org_id}}",
+                    "campaigns",
+                    "{{campaign_id}}"
+                  ]
+                },
+                "description": "Org Member \u2014 Returns campaign details along with all categories and entries (including DRAFT/UNPUBLISHED)."
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status code is 200 OK', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Update Draft Campaign",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/organizations/{{org_id}}/campaigns/{{campaign_id}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "organizations",
+                    "{{org_id}}",
+                    "campaigns",
+                    "{{campaign_id}}"
+                  ]
+                },
+                "description": "Org Member \u2014 Updates campaign configuration (only allowed while campaign is in DRAFT status).",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"Postman QA Contest Updated {{$timestamp}}\",\n  \"slug\": \"postman-qa-updated-{{$timestamp}}\",\n  \"description\": \"Updated draft description via Postman.\",\n  \"startAt\": \"2027-01-15T00:00:00Z\",\n  \"endAt\": \"2027-02-15T00:00:00Z\",\n  \"resultVisibility\": \"AFTER_END\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status code is 200 OK', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Execute Lifecycle Command",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/organizations/{{org_id}}/campaigns/{{campaign_id}}/lifecycle",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "organizations",
+                    "{{org_id}}",
+                    "campaigns",
+                    "{{campaign_id}}",
+                    "lifecycle"
+                  ]
+                },
+                "description": "Org Member \u2014 Executes explicit lifecycle command: `publish`, `pause`, `resume`, `end`, or `archive`. (Publishing requires at least 1 PUBLISHED entry.)",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"command\": \"publish\",\n  \"reason\": \"Ready to launch campaign after QA check\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status code is 200 OK', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Get Campaign Stats",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/organizations/{{org_id}}/campaigns/{{campaign_id}}/stats",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "organizations",
+                    "{{org_id}}",
+                    "campaigns",
+                    "{{campaign_id}}",
+                    "stats"
+                  ]
+                },
+                "description": "Org Member \u2014 Returns total entries, published entries, total votes, and unique voters."
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status code is 200 OK', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Get Internal Campaign Leaderboard",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/organizations/{{org_id}}/campaigns/{{campaign_id}}/leaderboard?page=1&size=20",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "organizations",
+                    "{{org_id}}",
+                    "campaigns",
+                    "{{campaign_id}}",
+                    "leaderboard"
+                  ],
+                  "query": [
+                    {
+                      "key": "categoryId",
+                      "value": "{{category_id}}",
+                      "description": "Optional category UUID filter",
+                      "disabled": true
+                    },
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "description": "Page number (>= 1)"
+                    },
+                    {
+                      "key": "size",
+                      "value": "20",
+                      "description": "Page size (1..100)"
+                    }
+                  ]
+                },
+                "description": "Org Member \u2014 Always accessible to org members regardless of public `resultVisibility`."
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status code is 200 OK', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Categories",
+          "description": "Manage categories within `{{campaign_id}}`.",
+          "item": [
+            {
+              "name": "List Categories",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/organizations/{{org_id}}/campaigns/{{campaign_id}}/categories",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "organizations",
+                    "{{org_id}}",
+                    "campaigns",
+                    "{{campaign_id}}",
+                    "categories"
+                  ]
+                },
+                "description": "Org Member \u2014 Lists categories in `{{campaign_id}}` and saves the first ID to `{{category_id}}`."
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status code is 200 OK', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "const list = pm.response.json();",
+                      "if (Array.isArray(list) && list.length > 0 && list[0].id) {",
+                      "    pm.environment.set('category_id', list[0].id);",
+                      "}"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Create Category",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/organizations/{{org_id}}/campaigns/{{campaign_id}}/categories",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "organizations",
+                    "{{org_id}}",
+                    "campaigns",
+                    "{{campaign_id}}",
+                    "categories"
+                  ]
+                },
+                "description": "Org Member \u2014 Creates a category inside `{{campaign_id}}` and saves its ID to `{{category_id}}`.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Category {{$timestamp}}\",\n  \"description\": \"Sample category created via Postman.\",\n  \"displayOrder\": 1\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status code is 201 Created', function () {",
+                      "    pm.response.to.have.status(201);",
+                      "});",
+                      "const json = pm.response.json();",
+                      "if (json.id) {",
+                      "    pm.environment.set('category_id', json.id);",
+                      "}"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Update Category",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/organizations/{{org_id}}/campaigns/{{campaign_id}}/categories/{{category_id}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "organizations",
+                    "{{org_id}}",
+                    "campaigns",
+                    "{{campaign_id}}",
+                    "categories",
+                    "{{category_id}}"
+                  ]
+                },
+                "description": "Org Member \u2014 Updates category name, description, and displayOrder.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Category Updated {{$timestamp}}\",\n  \"description\": \"Updated category description.\",\n  \"displayOrder\": 2\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status code is 200 OK', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Delete Category",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/organizations/{{org_id}}/campaigns/{{campaign_id}}/categories/{{category_id}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "organizations",
+                    "{{org_id}}",
+                    "campaigns",
+                    "{{campaign_id}}",
+                    "categories",
+                    "{{category_id}}"
+                  ]
+                },
+                "description": "Org Member \u2014 Deletes an unreferenced category (returns 204 No Content)."
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status code is 204 No Content', function () {",
+                      "    pm.response.to.have.status(204);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Entries",
+          "description": "Manage entries (Draft / Published / Unpublished) within `{{campaign_id}}`.",
+          "item": [
+            {
+              "name": "List Org Entries",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/organizations/{{org_id}}/campaigns/{{campaign_id}}/entries",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "organizations",
+                    "{{org_id}}",
+                    "campaigns",
+                    "{{campaign_id}}",
+                    "entries"
+                  ],
+                  "query": [
+                    {
+                      "key": "categoryId",
+                      "value": "{{category_id}}",
+                      "description": "Optional category UUID filter",
+                      "disabled": true
+                    },
+                    {
+                      "key": "status",
+                      "value": "DRAFT",
+                      "description": "Optional: DRAFT, PUBLISHED, UNPUBLISHED",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Org Member \u2014 Lists all entries (DRAFT, PUBLISHED, UNPUBLISHED) in `{{campaign_id}}` and saves first ID to `{{entry_id}}`."
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status code is 200 OK', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "const list = pm.response.json();",
+                      "if (Array.isArray(list) && list.length > 0 && list[0].id) {",
+                      "    pm.environment.set('entry_id', list[0].id);",
+                      "}"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Create Entry (DRAFT)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/organizations/{{org_id}}/campaigns/{{campaign_id}}/entries",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "organizations",
+                    "{{org_id}}",
+                    "campaigns",
+                    "{{campaign_id}}",
+                    "entries"
+                  ]
+                },
+                "description": "Org Member \u2014 Creates a DRAFT entry (`mediaUrl` must be a valid https:// URL or omitted) and saves its ID to `{{entry_id}}`.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"Postman Entry {{$timestamp}}\",\n  \"slug\": \"postman-entry-{{$timestamp}}\",\n  \"description\": \"Sample contest entry submitted via Postman.\",\n  \"mediaUrl\": \"https://images.unsplash.com/photo-1518770660439-4636190af475\",\n  \"categoryId\": \"{{category_id}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status code is 201 Created', function () {",
+                      "    pm.response.to.have.status(201);",
+                      "});",
+                      "const json = pm.response.json();",
+                      "if (json.id) {",
+                      "    pm.environment.set('entry_id', json.id);",
+                      "}"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Update Entry",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/organizations/{{org_id}}/campaigns/{{campaign_id}}/entries/{{entry_id}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "organizations",
+                    "{{org_id}}",
+                    "campaigns",
+                    "{{campaign_id}}",
+                    "entries",
+                    "{{entry_id}}"
+                  ]
+                },
+                "description": "Org Member \u2014 Updates an existing entry.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"Postman Entry Updated {{$timestamp}}\",\n  \"slug\": \"postman-entry-updated-{{$timestamp}}\",\n  \"description\": \"Updated entry description via Postman.\",\n  \"mediaUrl\": \"https://images.unsplash.com/photo-1518770660439-4636190af475\",\n  \"categoryId\": \"{{category_id}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status code is 200 OK', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Publish Entry",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/organizations/{{org_id}}/campaigns/{{campaign_id}}/entries/{{entry_id}}/publish",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "organizations",
+                    "{{org_id}}",
+                    "campaigns",
+                    "{{campaign_id}}",
+                    "entries",
+                    "{{entry_id}}",
+                    "publish"
+                  ]
+                },
+                "description": "Org Member \u2014 Transitions entry to PUBLISHED so voters can view and vote on it."
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status code is 200 OK', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "const json = pm.response.json();",
+                      "pm.test('Entry status is PUBLISHED', function () {",
+                      "    pm.expect(json.status).to.eql('PUBLISHED');",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Unpublish Entry",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/organizations/{{org_id}}/campaigns/{{campaign_id}}/entries/{{entry_id}}/unpublish",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "organizations",
+                    "{{org_id}}",
+                    "campaigns",
+                    "{{campaign_id}}",
+                    "entries",
+                    "{{entry_id}}",
+                    "unpublish"
+                  ]
+                },
+                "description": "Org Member \u2014 Hides entry from public voting while preserving any recorded votes."
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status code is 200 OK', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "const json = pm.response.json();",
+                      "pm.test('Entry status is UNPUBLISHED', function () {",
+                      "    pm.expect(json.status).to.eql('UNPUBLISHED');",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Delete Entry",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/organizations/{{org_id}}/campaigns/{{campaign_id}}/entries/{{entry_id}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "organizations",
+                    "{{org_id}}",
+                    "campaigns",
+                    "{{campaign_id}}",
+                    "entries",
+                    "{{entry_id}}"
+                  ]
+                },
+                "description": "Org Member \u2014 Deletes an entry that has zero votes (returns 204 No Content)."
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status code is 204 No Content', function () {",
+                      "    pm.response.to.have.status(204);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "05. Public & Voting",
+      "description": "Public campaign discovery, leaderboards, and authenticated voting.",
+      "item": [
+        {
+          "name": "Public Campaigns",
+          "description": "Publicly accessible campaign browsing, published entries, and public leaderboard (No Auth required).",
+          "auth": {
+            "type": "noauth"
+          },
+          "item": [
+            {
+              "name": "List Public Campaigns",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/public/campaigns?page=1&size=20",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "public",
+                    "campaigns"
+                  ],
+                  "query": [
+                    {
+                      "key": "q",
+                      "value": "",
+                      "description": "Optional search keyword",
+                      "disabled": true
+                    },
+                    {
+                      "key": "status",
+                      "value": "ACTIVE",
+                      "description": "Optional: SCHEDULED, ACTIVE, PAUSED, ENDED",
+                      "disabled": true
+                    },
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "description": "Page number (>= 1)"
+                    },
+                    {
+                      "key": "size",
+                      "value": "20",
+                      "description": "Page size (1..100)"
+                    }
+                  ]
+                },
+                "description": "Public \u2014 Browses public campaigns and auto-saves the first ACTIVE campaign ID into `{{public_campaign_id}}`.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status code is 200 OK', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "const json = pm.response.json();",
+                      "if (json.items && json.items.length > 0) {",
+                      "    const active = json.items.find(c => c.effectiveStatus === 'ACTIVE') || json.items[0];",
+                      "    if (active && active.id) {",
+                      "        pm.environment.set('public_campaign_id', active.id);",
+                      "    }",
+                      "}"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Get Public Campaign Detail",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/public/campaigns/{{public_campaign_id}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "public",
+                    "campaigns",
+                    "{{public_campaign_id}}"
+                  ]
+                },
+                "description": "Public \u2014 Returns campaign details and categories for `{{public_campaign_id}}`.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status code is 200 OK', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "List Public Campaign Entries",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/public/campaigns/{{public_campaign_id}}/entries?page=1&size=20",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "public",
+                    "campaigns",
+                    "{{public_campaign_id}}",
+                    "entries"
+                  ],
+                  "query": [
+                    {
+                      "key": "categoryId",
+                      "value": "{{category_id}}",
+                      "description": "Optional category UUID filter",
+                      "disabled": true
+                    },
+                    {
+                      "key": "q",
+                      "value": "",
+                      "description": "Optional search keyword",
+                      "disabled": true
+                    },
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "description": "Page number (>= 1)"
+                    },
+                    {
+                      "key": "size",
+                      "value": "20",
+                      "description": "Page size (1..100)"
+                    }
+                  ]
+                },
+                "description": "Public (optional Bearer for `votedByCurrentUser`) \u2014 Lists PUBLISHED entries and saves first ID to `{{public_entry_id}}`.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status code is 200 OK', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "const json = pm.response.json();",
+                      "if (json.items && json.items.length > 0 && json.items[0].id) {",
+                      "    pm.environment.set('public_entry_id', json.items[0].id);",
+                      "}"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Get Public Entry Detail",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/public/campaigns/{{public_campaign_id}}/entries/{{public_entry_id}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "public",
+                    "campaigns",
+                    "{{public_campaign_id}}",
+                    "entries",
+                    "{{public_entry_id}}"
+                  ]
+                },
+                "description": "Public \u2014 Returns a single PUBLISHED entry detail.",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status code is 200 OK', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Get Public Campaign Leaderboard",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/public/campaigns/{{public_campaign_id}}/leaderboard?page=1&size=20",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "public",
+                    "campaigns",
+                    "{{public_campaign_id}}",
+                    "leaderboard"
+                  ],
+                  "query": [
+                    {
+                      "key": "categoryId",
+                      "value": "{{category_id}}",
+                      "description": "Optional category UUID filter",
+                      "disabled": true
+                    },
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "description": "Page number (>= 1)"
+                    },
+                    {
+                      "key": "size",
+                      "value": "20",
+                      "description": "Page size (1..100)"
+                    }
+                  ]
+                },
+                "description": "Public \u2014 Returns ranked entries respecting campaign `resultVisibility` (LIVE / AFTER_END / HIDDEN).",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status code is 200 OK', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Voting",
+          "description": "Authenticated voter actions. Run `Login (Voter)` and `List Public Campaign Entries` first.",
+          "item": [
+            {
+              "name": "Cast Vote",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/votes",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "votes"
+                  ]
+                },
+                "description": "Authenticated (ACTIVE verified user) \u2014 Casts one immutable vote for `{{public_entry_id}}`. Sends only `entryId` (user identity is resolved strictly from Bearer JWT). Second call on the same entry returns 409 Conflict.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"entryId\": \"{{public_entry_id}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status code is 201 Created (or 409 if already voted)', function () {",
+                      "    pm.expect(pm.response.code).to.be.oneOf([201, 409]);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "My Vote History",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/votes/me",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "votes",
+                    "me"
+                  ],
+                  "query": [
+                    {
+                      "key": "campaignId",
+                      "value": "{{public_campaign_id}}",
+                      "description": "Optional campaign UUID filter",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Authenticated \u2014 Lists all votes cast by the current authenticated user (optionally filtered by `campaignId`)."
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status code is 200 OK', function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "pm.test('Response is an array', function () {",
+                      "    pm.expect(pm.response.json()).to.be.an('array');",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "06. Admin",
+      "description": "Platform Admin endpoints. Run `Login (Admin)` first \u2014 non-admin tokens receive 403 Forbidden.",
+      "item": [
+        {
+          "name": "Admin List Users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/users?page=1&size=20",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "users"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "",
+                  "description": "Optional email/displayName search",
+                  "disabled": true
+                },
+                {
+                  "key": "status",
+                  "value": "ACTIVE",
+                  "description": "Optional: PENDING_VERIFICATION, ACTIVE, SUSPENDED",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Page number (>= 1)"
+                },
+                {
+                  "key": "size",
+                  "value": "20",
+                  "description": "Page size (1..100)"
+                }
+              ]
+            },
+            "description": "Platform Admin only \u2014 Lists/filters users and saves a non-ADMIN user's ID into `{{user_id}}`."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "const json = pm.response.json();",
+                  "if (json.items && json.items.length > 0) {",
+                  "    const target = json.items.find(u => u.platformRole !== 'ADMIN');",
+                  "    if (target && target.id) {",
+                  "        pm.environment.set('user_id', target.id);",
+                  "    }",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Admin Update User Status (Suspend / Reactivate)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/users/{{user_id}}/status",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "users",
+                "{{user_id}}",
+                "status"
+              ]
+            },
+            "description": "Platform Admin only \u2014 Suspends (`SUSPENDED`) or reactivates (`ACTIVE`) `{{user_id}}` with a mandatory audit reason.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"ACTIVE\",\n  \"reason\": \"Account status verified during QA check\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Admin List Organizations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/organizations?page=1&size=20",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "organizations"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "",
+                  "description": "Optional org name search",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Page number (>= 1)"
+                },
+                {
+                  "key": "size",
+                  "value": "20",
+                  "description": "Page size (1..100)"
+                }
+              ]
+            },
+            "description": "Platform Admin only \u2014 Lists and searches all organizations across the platform."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Admin List Campaigns",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/campaigns?page=1&size=20",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "campaigns"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "",
+                  "description": "Optional campaign title/slug search",
+                  "disabled": true
+                },
+                {
+                  "key": "status",
+                  "value": "ACTIVE",
+                  "description": "Optional: DRAFT, SCHEDULED, ACTIVE, PAUSED, ENDED, ARCHIVED",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Page number (>= 1)"
+                },
+                {
+                  "key": "size",
+                  "value": "20",
+                  "description": "Page size (1..100)"
+                }
+              ]
+            },
+            "description": "Platform Admin only \u2014 Lists and filters all campaigns across all organizations."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Admin List Audit Logs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/audit-logs?page=1&size=20",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "audit-logs"
+              ],
+              "query": [
+                {
+                  "key": "action",
+                  "value": "",
+                  "description": "Optional action filter",
+                  "disabled": true
+                },
+                {
+                  "key": "actorUserId",
+                  "value": "{{user_id}}",
+                  "description": "Optional actor UUID filter",
+                  "disabled": true
+                },
+                {
+                  "key": "from",
+                  "value": "2026-01-01T00:00:00Z",
+                  "description": "Optional UTC start ISO timestamp",
+                  "disabled": true
+                },
+                {
+                  "key": "to",
+                  "value": "2027-12-31T23:59:59Z",
+                  "description": "Optional UTC end ISO timestamp",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Page number (>= 1)"
+                },
+                {
+                  "key": "size",
+                  "value": "20",
+                  "description": "Page size (1..100)"
+                }
+              ]
+            },
+            "description": "Platform Admin only \u2014 Queries immutable audit logs with optional action, actorUserId, and UTC ISO date filters."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
