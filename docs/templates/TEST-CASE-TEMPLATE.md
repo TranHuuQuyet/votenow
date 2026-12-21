@@ -1,45 +1,92 @@
-# MẪU BẢNG TEST CASE & REGRESSION REPORT (VOTENOW / LET'SVOTE)
+# MẪU TEST CASE CHUẨN NHÓM — CT TEAM (VOTENOW / LET'SVOTE)
 
-> **Hướng dẫn sử dụng:**
-> - Mỗi thành viên quản lý bảng Test Case của module mình phụ trách (lưu trong thư mục `tests/sprint-X/` dưới dạng `.md` hoặc `.xlsx`/`.csv`).
-> - Mỗi Test Case phải ghi rõ **Kỹ thuật thiết kế kiểm thử** (`EP`, `BVA`, `DT`, `ST`, `SEC`, `CONC`, `COMP`...) để dễ dàng trả lời khi giảng viên vấn đáp.
-> - **Ảnh chụp minh chứng (Evidence):** Dán trực tiếp (`Ctrl+V`) vào **Comment trên thẻ Jira (`VN-XX`)** và mục **4. Evidence trong Pull Request** (KHÔNG commit file ảnh chụp màn hình vào Git).
-
----
-
-## 1. Bảng Test Case mẫu (Ví dụ thực tế cho VoteNow)
-
-| TC_ID | Module | SRS / BR Ref | Kỹ thuật thiết kế | Tên Test Case | Tiền điều kiện (Precondition) | Dữ liệu đầu vào (Test Data) | Các bước thực hiện (Steps) | Kết quả mong đợi (Expected Result) | Kết quả thực tế (Actual Result) | Trạng thái (Status) | Bug ID | Bằng chứng (Evidence) |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `TC-AUTH-001` | Auth | `FR-AUTH-01` | EP (Valid) | Đăng ký tài khoản mới với email và mật khẩu hợp lệ | Email chưa tồn tại trong hệ thống | `email`: `newvoter@test.local`<br>`password`: `ValidPass123!` | 1. Mở trang `/register`<br>2. Nhập email và mật khẩu<br>3. Nhấn nút Register | Trả về thông báo gửi link xác thực thành công, tài khoản tạo ở trạng thái `PENDING_VERIFICATION` và Mailpit nhận được email xác thực | *(Điền sau khi chạy)* | `Not Run` | - | *(Link/ảnh trên Jira)* |
-| `TC-AUTH-002` | Auth | `FR-AUTH-05`, `BR-04` | DT | Tài khoản bị vô hiệu hóa (`SUSPENDED`) không thể đăng nhập | Tài khoản `banned@test.local` đang ở trạng thái `SUSPENDED` | `email`: `banned@test.local`<br>`password`: `ValidPass123!` | 1. Mở trang `/login`<br>2. Nhập thông tin tài khoản bị khóa<br>3. Nhấn Sign In | Trả về `403 Forbidden` (`ACCOUNT_SUSPENDED`), hiển thị thông báo tài khoản bị khóa, không cấp token | *(Điền sau khi chạy)* | `Not Run` | - | *(Link/ảnh trên Jira)* |
-| `TC-CAM-001` | Campaign | `FR-CAM-07`, `BR-14` | ST | Không thể tiếp tục (Resume) chiến dịch đã quá `EndAt` | Chiến dịch ở trạng thái `PAUSED` và `EndAt <= UTC now` | `campaignId`: `<id>`<br>Role: `OWNER` | 1. Đăng nhập tài khoản Owner<br>2. Gọi API / bấm nút Resume chiến dịch | Hệ thống từ chối mở lại `ACTIVE`, trả về `409 Conflict` (`CAMPAIGN_ENDED`) và chuyển trạng thái sang `ENDED` | *(Điền sau khi chạy)* | `Not Run` | - | *(Link/ảnh trên Jira)* |
-| `TC-VOTE-001` | Voting | `FR-VOTE-04`, `BR-05` | BVA (Biên thời gian) | Bình chọn thất bại đúng tại thời điểm `now == EndAt` | Chiến dịch `ACTIVE`, bài dự thi `PUBLISHED`, Voter đã đăng nhập | `StartAt`: `10:00 UTC`<br>`EndAt`: `12:00 UTC`<br>`now`: `12:00:00 UTC` | 1. Gửi request bình chọn đúng mốc `EndAt` | Từ chối bình chọn (`StartAt <= now < EndAt`), trả về `409 Conflict` (`CAMPAIGN_NOT_OPEN`), DB không thêm bản ghi | *(Điền sau khi chạy)* | `Not Run` | - | *(Link/ảnh trên Jira)* |
-| `TC-VOTE-002` | Voting | `FR-VOTE-08`, `BR-01`, `BR-09` | CONC | Gửi 2 request bình chọn trùng lặp đồng thời cho cùng 1 bài dự thi | Chiến dịch `ACTIVE`, Voter chưa vote bài dự thi `E1` | 2 request vote gửi song song cùng `userId` và `entryId = E1` | 1. Gửi đồng thời 2 request giống nhau<br>2. Kiểm tra response và bảng `votes` trong DB | Đúng **1 request thành công (`201`)**, **1 request bị từ chối (`409 VOTE_ALREADY_EXISTS`)**. DB chỉ lưu duy nhất 1 bản ghi | *(Điền sau khi chạy)* | `Not Run` | - | *(Link/ảnh trên Jira)* |
-| `TC-ORG-001` | Org / Security | `FR-ORG-05`, `FR-ADMIN-03`, `BR-11` | SEC | Thành viên tổ chức A không thể truy cập dữ liệu quản trị của tổ chức B | User A là Owner của Org A; Org B tồn tại độc lập | Token của User A gọi `GET /api/v1/orgs/{orgB_id}/campaigns` | 1. Lấy JWT token của User A<br>2. Gửi API truy cập tài nguyên quản trị của Org B trên Postman | Trả về `403 Forbidden` (`ORG_ACCESS_DENIED`), không rò rỉ dữ liệu của Org B | *(Điền sau khi chạy)* | `Not Run` | - | *(Link/ảnh trên Jira)* |
+> **Quy tắc bắt buộc từ Sprint 2 (7/7 thành viên áp dụng thống nhất):**
+> 1. **Nơi lưu file:** `tests/blackbox/TC-<MODULE>.md` (hoặc xuất thêm `.csv`/`.xlsx` nếu cần).
+> 2. **1 Test Case = 1 Kịch bản = 1 Kết quả duy nhất (`PASS` / `FAIL` / `BLOCKED` / `Not Run` / `Retest PASS`):** Tuyệt đối **không gộp** nhiều bộ dữ liệu trái ngược (A, B, C, D) vào chung 1 Test Case.
+> 3. **Quy ước mã `TC_ID` cố định theo 5 module:**
+>    - Auth & Profile: `TC-AUTH-001`, `TC-AUTH-002`, ...
+>    - Organization & Members: `TC-ORG-001`, `TC-ORG-002`, ...
+>    - Campaign, Category & Entry: `TC-CAM-001`, `TC-CAM-002`, ...
+>    - Voting & Leaderboard: `TC-VOTE-001`, `TC-VOTE-002`, ...
+>    - Public Discovery & Platform Admin: `TC-ADMIN-001`, `TC-ADMIN-002`, ...
+> 4. **Quy ước kỹ thuật thiết kế:** `EP` (Phân hoạch tương đương) | `BVA` (Giá trị biên) | `DT` (Bảng quyết định) | `ST` (Chuyển trạng thái) | `SEC` (Phân quyền/Bảo mật) | `CONC` (Đồng thời) | `COMP` (Tương thích/UI).
+> 5. **Bằng chứng (Evidence):** Dán ảnh chụp trực tiếp (`Ctrl+V`) vào **Comment trên thẻ Jira (`VN-XX`)** và mục **4. Evidence của Pull Request** — **KHÔNG** commit file ảnh vào Git.
 
 ---
 
-## 2. Bảng theo dõi Regression Testing qua từng Round
+## PHẦN 1: THÔNG TIN CHUNG & BẢNG TỔNG HỢP KẾT QUẢ (SUMMARY)
 
-> **Bắt buộc theo yêu cầu môn học:** Tại mỗi Round (khi merge `sprint-X` vào `main`), phải chạy lại **toàn bộ Test Case cũ + Test Case mới** và cập nhật bảng kết quả tương ứng.
+- **Module:** `<Tên Module>` | **Mã Jira:** `VN-XX` | **Người thực hiện (Tester):** `<Họ tên>`
+- **Môi trường / Phiên bản kiểm thử:** `Local (React :5173 + Java :8080)` | **Sprint / Round:** `Sprint 2 / Round 2`
+- **Tổng số TC:** `2` | **PASS:** `1` | **FAIL:** `1` | **BLOCKED:** `0` | **Not Run:** `0`
 
-| Round / Version | Ngày chạy | Commit / Tag trên `main` | Tổng số TC (Cũ + Mới) | PASS | FAIL | BLOCKED | Tỉ lệ Pass (%) | Số Bug mới phát hiện | Số Bug đã đóng | Người xác nhận (Leader) |
+| TC_ID | Tên Test Case | Tham chiếu SRS | Kỹ thuật | Priority | Trạng thái | Bug ID |
+|---|---|---|---|---|---|---|
+| `TC-AUTH-001` | Đăng ký tài khoản mới hợp lệ và nhận email xác thực | `FR-AUTH-01` | `EP` | High | `PASS` | - |
+| `TC-VOTE-001` | Bình chọn thất bại đúng tại mốc biên `now == EndAt` | `FR-VOTE-04`, `BR-05` | `BVA` | Critical | `FAIL` | `VN-XX` |
+
+---
+
+## PHẦN 2: CHI TIẾT TỪNG TEST CASE (CHUẨN IEEE 829 / ISTQB)
+
+*(Copy khối mẫu dưới đây cho mỗi Test Case — giữ nguyên đầy đủ tất cả các trường)*
+
+### `TC-AUTH-001` — Đăng ký tài khoản mới hợp lệ và nhận email xác thực
+- **Tham chiếu SRS / BR:** `FR-AUTH-01`
+- **Kỹ thuật thiết kế:** `EP` (Phân hoạch tương đương — lớp hợp lệ)
+- **Mức độ ưu tiên (Priority):** `High` (`Critical` | `High` | `Medium` | `Low`)
+- **Mục tiêu kiểm tra:** Đảm bảo người dùng mới đăng ký thành công với email và mật khẩu đúng quy tắc; hệ thống tạo tài khoản ở trạng thái `PENDING_VERIFICATION` và gửi email xác minh qua Mailpit.
+- **Tiền điều kiện (Precondition):** Chưa đăng nhập; email `newvoter01@votenow.local` chưa tồn tại trong DB; dịch vụ Mailpit (`localhost:8025`) đang chạy.
+- **Dữ liệu đầu vào (Test Data):**
+  - `email`: `newvoter01@votenow.local`
+  - `displayName`: `New Voter`
+  - `password`: `ValidPass123!` (13 ký tự, thuộc khoảng `8–64`)
+- **Các bước thực hiện (Steps):**
+  1. Mở trang `/register`.
+  2. Nhập `email`, `displayName`, `password` theo dữ liệu đầu vào.
+  3. Nhấn nút **Register**.
+  4. Mở Mailpit (`http://localhost:8025`) kiểm tra hộp thư đến.
+- **Kết quả mong đợi (Expected Result):**
+  - API `POST /api/v1/auth/register` trả về `201 Created` (hoặc `200`) kèm thông báo yêu cầu kiểm tra email xác thực.
+  - Mailpit nhận được email chứa liên kết `/verify-email?token=...` có hiệu lực 24 giờ.
+- **Kết quả thực tế (Actual Result):** Trả về thông báo gửi link xác thực thành công; Mailpit nhận được email xác thực đúng tài khoản `newvoter01@votenow.local`.
+- **Trạng thái (Status):** `PASS` *(chỉ chọn 1 trong: `Not Run` | `PASS` | `FAIL` | `BLOCKED` | `Retest PASS`)*
+- **Bug ID (Nếu FAIL):** `-`
+- **Tester & Ngày chạy:** `Trần Gia Thuận (T)` — `2026-12-23` (Round 2)
+- **Bằng chứng (Evidence):** Đính kèm ảnh `TC-AUTH-001` tại Comment Jira `VN-29` & PR `#...`
+
+---
+
+### `TC-VOTE-001` — Bình chọn thất bại đúng tại mốc biên `now == EndAt`
+- **Tham chiếu SRS / BR:** `FR-VOTE-04`, `BR-05`
+- **Kỹ thuật thiết kế:** `BVA` (Phân tích giá trị biên thời gian UTC)
+- **Mức độ ưu tiên (Priority):** `Critical`
+- **Mục tiêu kiểm tra:** Đảm bảo đúng thời điểm kết thúc chiến dịch (`now == EndAt`), hệ thống từ chối lượt bình chọn mới ngay lập tức (`StartAt <= now < EndAt`).
+- **Tiền điều kiện (Precondition):** Tài khoản `voter@votenow.local` đã đăng nhập (`ACTIVE`); chiến dịch có `EndAt = 2026-12-23T12:00:00Z`; bài dự thi `E1` đang `PUBLISHED`.
+- **Dữ liệu đầu vào (Test Data):**
+  - `entryId`: `<id của E1>`
+  - `now_UTC`: `2026-12-23T12:00:00Z` (`now == EndAt`)
+- **Các bước thực hiện (Steps):**
+  1. Đợi hoặc thiết lập mốc `EndAt` trùng thời điểm gửi request.
+  2. Gửi request `POST /api/v1/votes` với `entryId` của `E1`.
+  3. Kiểm tra HTTP response và số lượt vote của `E1`.
+- **Kết quả mong đợi (Expected Result):**
+  - Trả về `409 Conflict` (`CAMPAIGN_NOT_OPEN`).
+  - Tổng lượt vote của `E1` không đổi, bảng `votes` không sinh thêm bản ghi mới.
+- **Kết quả thực tế (Actual Result):** *(Ví dụ khi gặp lỗi)* API vẫn trả về `201 Created`, số vote tăng thêm 1.
+- **Trạng thái (Status):** `FAIL`
+- **Bug ID (Nếu FAIL):** `VN-XX` *(Đã link vào thẻ Test Task trên Jira)*
+- **Tester & Ngày chạy:** `Gia Nguyên (TN)` — `2026-12-23` (Round 2)
+- **Bằng chứng (Evidence):** Đính kèm ảnh Postman & DB tại Comment Jira `VN-28` & Bug `VN-XX`
+
+---
+
+## PHẦN 3: BẢNG THEO DÕI REGRESSION TESTING QUA TỪNG ROUND
+
+> Tại mỗi Round (khi merge `sprint-X` vào `main`), bắt buộc chạy lại **toàn bộ Test Case cũ + Test Case mới** và cập nhật bảng dưới đây vào `docs/report_weekly/TEST-REPORT-ROUND-X.md`.
+
+| Round / Version | Ngày chạy | Commit / Tag trên `main` | Tổng số TC (Cũ + Mới) | PASS | FAIL | BLOCKED | Tỉ lệ Pass (%) | Số Bug mới | Số Bug đã đóng | Người xác nhận (Leader) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| `Round 1 (v1.0)` | YYYY-MM-DD | `v1.0-round1` | 0 | 0 | 0 | 0 | 0% | 0 | 0 | Trần Hữu Quyết |
+| `Round 1 (v1.0)` | 2026-12-18 | `v1.0-round1` | *(Draft)* | - | - | - | - | 0 | 0 | Trần Hữu Quyết |
 | `Round 2 (v1.1)` | YYYY-MM-DD | `v1.1-round2` | 0 | 0 | 0 | 0 | 0% | 0 | 0 | Trần Hữu Quyết |
 | `Round 3 (v1.2)` | YYYY-MM-DD | `v1.2-round3` | 0 | 0 | 0 | 0 | 0% | 0 | 0 | Trần Hữu Quyết |
-
----
-
-## 3. Quy ước ký hiệu viết tắt (dùng thống nhất cả 7 thành viên)
-- **TC_ID:** `TC-<MODULE>-<SỐ THỨ TỰ 3 CHỮ SỐ>` (vd: `TC-AUTH-001`, `TC-ORG-001`, `TC-CAM-001`, `TC-VOTE-001`, `TC-ADMIN-001`).
-- **Status:** `Not Run` | `PASS` | `FAIL` | `BLOCKED` | `Retest PASS`.
-- **Kỹ thuật thiết kế:**
-  - `EP`: Equivalence Partitioning (Phân hoạch tương đương)
-  - `BVA`: Boundary Value Analysis (Phân tích giá trị biên)
-  - `DT`: Decision Table (Bảng quyết định)
-  - `ST`: State Transition (Chuyển đổi trạng thái)
-  - `SEC`: Security / Authorization (Phân quyền & Bảo mật)
-  - `CONC`: Concurrency / Race Condition (Kiểm thử đồng thời)
-  - `COMP`: Compatibility / UI Responsive (Tương thích trình duyệt & thiết bị)
