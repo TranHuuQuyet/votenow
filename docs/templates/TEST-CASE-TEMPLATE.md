@@ -1,16 +1,18 @@
 # MẪU TEST CASE CHUẨN NHÓM — CT TEAM (VOTENOW / LET'SVOTE)
 
 > **Quy tắc bắt buộc từ Sprint 2 (7/7 thành viên áp dụng thống nhất):**
-> 1. **Nơi lưu file:** `tests/blackbox/TC-<MODULE>.md` (hoặc xuất thêm `.csv`/`.xlsx` nếu cần).
+> 1. **Nơi lưu file Test Case (`.xlsx`):** Copy từ `docs/templates/TEST-CASE-TEMPLATE.xlsx` ra đúng 1 file Master theo module trong `tests/blackbox/TC-<MODULE>.xlsx` (**KHÔNG nhúng ảnh chụp màn hình vào bên trong file Excel đẩy lên Git** để giữ repo nhẹ), đồng thời upload bản `.xlsx` lên Google Drive chung (`01_Test_Cases/`) để cả nhóm và giảng viên mở xem trực tiếp trên web.
 > 2. **1 Test Case = 1 Kịch bản = 1 Kết quả duy nhất (`PASS` / `FAIL` / `BLOCKED` / `Not Run` / `Retest PASS`):** Tuyệt đối **không gộp** nhiều bộ dữ liệu trái ngược (A, B, C, D) vào chung 1 Test Case.
 > 3. **Quy ước mã `TC_ID` cố định theo 5 module:**
->    - Auth & Profile: `TC-AUTH-001`, `TC-AUTH-002`, ...
->    - Organization & Members: `TC-ORG-001`, `TC-ORG-002`, ...
->    - Campaign, Category & Entry: `TC-CAM-001`, `TC-CAM-002`, ...
->    - Voting & Leaderboard: `TC-VOTE-001`, `TC-VOTE-002`, ...
->    - Public Discovery & Platform Admin: `TC-ADMIN-001`, `TC-ADMIN-002`, ...
+>    - Auth & Profile: `TC-AUTH-001`, `TC-AUTH-002`, ... (`tests/blackbox/TC-AUTH.xlsx`)
+>    - Organization & Members: `TC-ORG-001`, `TC-ORG-002`, ... (`tests/blackbox/TC-ORGANIZATION.xlsx`)
+>    - Campaign, Category & Entry: `TC-CAM-001`, `TC-CAM-002`, ... (`tests/blackbox/TC-CAMPAIGN.xlsx`)
+>    - Voting & Leaderboard: `TC-VOTE-001`, `TC-VOTE-002`, ... (`tests/blackbox/TC-VOTING.xlsx`)
+>    - Public Discovery & Platform Admin: `TC-ADMIN-001`, `TC-ADMIN-002`, ... (`tests/blackbox/TC-ADMIN-PUBLIC.xlsx`)
 > 4. **Quy ước kỹ thuật thiết kế:** `EP` (Phân hoạch tương đương) | `BVA` (Giá trị biên) | `DT` (Bảng quyết định) | `ST` (Chuyển trạng thái) | `SEC` (Phân quyền/Bảo mật) | `CONC` (Đồng thời) | `COMP` (Tương thích/UI).
-> 5. **Bằng chứng (Evidence):** Dán ảnh chụp trực tiếp (`Ctrl+V`) vào **Comment trên thẻ Jira (`VN-XX`)** và mục **4. Evidence của Pull Request** — **KHÔNG** commit file ảnh vào Git.
+> 5. **Kho Bằng chứng (Evidence) trên Google Drive chung:** https://drive.google.com/drive/folders/1rhzXPIgbKoydqiFlbULA5HilbemFBfEQ
+>    - **Với Test Task (`VN-XX`):** Upload toàn bộ ảnh minh chứng vào đúng thư mục `02_Evidence/Round_X/VN-XX_<Module>/` trên Google Drive → dán **link thư mục đó** + 1 dòng tổng kết (`Executed / PASS / FAIL / Bug ID`) vào **Comment thẻ Jira** và **mục 4 của Pull Request** (KHÔNG commit ảnh vào Git, KHÔNG nhúng hàng chục ảnh vào file Excel).
+>    - **Với thẻ Bug (`VN-YY`):** Vẫn dán **trực tiếp 1–2 ảnh lỗi** lên thẻ Bug trên Jira để Dev nhìn thấy ngay khi sửa.
 
 ---
 

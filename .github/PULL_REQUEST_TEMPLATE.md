@@ -15,8 +15,10 @@
 
 ## 4. Bằng chứng kiểm tra (Evidence)
 - **Đã tự chạy kiểm tra trên máy cá nhân (React FE / Java BE / Postman):** Có / Không
-- **Đính kèm ảnh chụp màn hình / kết quả test / Postman output:**
-  *(Kéo thả ảnh hoặc dán link vào đây)*
+- **Link thư mục Google Drive Evidence (của task/round này):** *(Thư mục chung nhóm: https://drive.google.com/drive/folders/1rhzXPIgbKoydqiFlbULA5HilbemFBfEQ)*
+- **Link xem nhanh Test Case trên Google Drive/Sheets (nếu là Task Test):**
+- **Tóm tắt kết quả / ảnh đại diện (không nhúng hàng chục ảnh vào file `.xlsx` trong Git):**
+  *(Dán link hoặc ảnh đại diện vào đây)*
 
 ## 5. Checklist trước khi gửi Review (Bắt buộc đánh dấu)
 - [ ] Tách nhánh từ đúng nhánh `sprint-X` hiện tại (không tách sai nhánh).

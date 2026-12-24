@@ -25,7 +25,8 @@
 
 ### 4. Đầu ra đính kèm (Deliverables / Evidence)
 - Link PR / Commit: <dán link GitHub>
-- Ảnh minh chứng (Evidence): dán trực tiếp (`Ctrl+V`) vào Comment Jira và mục 4 của PR.
+- Kho Google Drive chung (Test Cases & Evidence): https://drive.google.com/drive/folders/1rhzXPIgbKoydqiFlbULA5HilbemFBfEQ
+- Ảnh minh chứng (Evidence): upload vào đúng thư mục trên Google Drive rồi dán link thư mục vào Comment Jira và mục 4 của PR.
 ```
 
 ---
@@ -42,7 +43,8 @@
 - Kỹ thuật thiết kế áp dụng: (vd: EP, BVA, Decision Table, State Transition)
 
 ### 2. Đầu ra Test Case (Test Case Output)
-- File bảng Test Case: `tests/sprint-X/TC-<module>.md`
+- File bảng Test Case (nhẹ, không nhúng ảnh): `tests/blackbox/TC-<MODULE>.xlsx`
+- Bản xem trực tiếp trên Google Drive (`01_Test_Cases/`): https://drive.google.com/drive/folders/1rhzXPIgbKoydqiFlbULA5HilbemFBfEQ
 - Tổng số Test Case thiết kế: <số lượng>
 
 ### 3. Cách thực thi (Execution Guide)
@@ -52,8 +54,8 @@
 - Phiên bản / Round kiểm thử: `sprint-X` / `Round X`
 
 ### 4. Kết quả thực thi (Execution Result)
-- Tổng số chạy: ... | **PASS:** ... | **FAIL:** ... | **BLOCKED:** ...
-- Bằng chứng (Evidence): <dán ảnh chụp màn hình / báo cáo vào Comment Jira & PR>
+- Tổng số đã chạy (Executed): `X/Y` | **PASS:** ... | **FAIL:** ... | **BLOCKED:** ... | **Retest PASS:** ...
+- Bằng chứng (Evidence): dán **link thư mục Google Drive** (`02_Evidence/Round_X/VN-XX_<Module>/`) + 1 dòng tóm tắt kết quả vào **Comment thẻ Jira** & mục 4 PR.
 - Danh sách Bug sinh ra (nếu có case FAIL):
   - `[VN-XX]` <Tên bug 1> (từ TC-VOTE-004)
 ```
@@ -93,7 +95,7 @@
 - Hệ thống trả về HTTP `201 Created`, số lượt bình chọn tăng thêm 1 trong cơ sở dữ liệu.
 
 ### 5. Bằng chứng (Evidence)
-- Dán ảnh chụp màn hình / Response Postman / Log lỗi Backend trực tiếp vào đây hoặc vào Comment Jira.
+- Dán **trực tiếp 1–2 ảnh chụp màn hình lỗi / Response Postman / Log lỗi Backend** vào ngay thẻ Bug này (Description hoặc Attachments) để Dev nhìn thấy và tái hiện ngay.
 
 ### 6. Xác nhận sau khi sửa (Retest — Dành cho Reporter sau khi Dev fix)
 - Commit fix: `[VN-YY] fix: ...`
