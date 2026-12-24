@@ -43,8 +43,8 @@
 - Kỹ thuật thiết kế áp dụng: (vd: EP, BVA, Decision Table, State Transition)
 
 ### 2. Đầu ra Test Case (Test Case Output)
-- File bảng Test Case (nhẹ, không nhúng ảnh): `tests/blackbox/TC-<MODULE>.xlsx`
-- Bản xem trực tiếp trên Google Drive (`01_Test_Cases/`): https://drive.google.com/drive/folders/1rhzXPIgbKoydqiFlbULA5HilbemFBfEQ
+- File tóm tắt trên GitHub: `tests/blackbox/TC-<MODULE>.md` (theo mẫu `docs/templates/TEST-CASE-TEMPLATE.md`)
+- File Excel đầy đủ (Bảng TC + tab ảnh minh chứng) trên Google Drive (`Round_X/TC-<MODULE>.xlsx`): https://drive.google.com/drive/folders/1rhzXPIgbKoydqiFlbULA5HilbemFBfEQ
 - Tổng số Test Case thiết kế: <số lượng>
 
 ### 3. Cách thực thi (Execution Guide)
@@ -55,7 +55,7 @@
 
 ### 4. Kết quả thực thi (Execution Result)
 - Tổng số đã chạy (Executed): `X/Y` | **PASS:** ... | **FAIL:** ... | **BLOCKED:** ... | **Retest PASS:** ...
-- Bằng chứng (Evidence): dán **link thư mục Google Drive** (`02_Evidence/Round_X/VN-XX_<Module>/`) + 1 dòng tóm tắt kết quả vào **Comment thẻ Jira** & mục 4 PR.
+- Bằng chứng (Evidence): dán **link file `Round_X/TC-<MODULE>.xlsx` trên Google Drive** + 1 dòng tóm tắt kết quả vào **Comment thẻ Jira** & mục 4 PR.
 - Danh sách Bug sinh ra (nếu có case FAIL):
   - `[VN-XX]` <Tên bug 1> (từ TC-VOTE-004)
 ```

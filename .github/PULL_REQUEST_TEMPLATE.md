@@ -15,10 +15,9 @@
 
 ## 4. Bằng chứng kiểm tra (Evidence)
 - **Đã tự chạy kiểm tra trên máy cá nhân (React FE / Java BE / Postman):** Có / Không
-- **Link thư mục Google Drive Evidence (của task/round này):** *(Thư mục chung nhóm: https://drive.google.com/drive/folders/1rhzXPIgbKoydqiFlbULA5HilbemFBfEQ)*
-- **Link xem nhanh Test Case trên Google Drive/Sheets (nếu là Task Test):**
-- **Tóm tắt kết quả / ảnh đại diện (không nhúng hàng chục ảnh vào file `.xlsx` trong Git):**
-  *(Dán link hoặc ảnh đại diện vào đây)*
+- **Link file Test Case & Ảnh minh chứng trên Google Drive (`Round_X/TC-<MODULE>.xlsx`):** *(Thư mục chung: https://drive.google.com/drive/folders/1rhzXPIgbKoydqiFlbULA5HilbemFBfEQ)*
+- **Tóm tắt kết quả chạy / ảnh đại diện (KHÔNG push file `.xlsx` chứa ảnh lên Git):**
+  *(Dán tóm tắt Executed / PASS / FAIL / Bug ID vào đây)*
 
 ## 5. Checklist trước khi gửi Review (Bắt buộc đánh dấu)
 - [ ] Tách nhánh từ đúng nhánh `sprint-X` hiện tại (không tách sai nhánh).
