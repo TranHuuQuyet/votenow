@@ -10,7 +10,7 @@
 
 | Round | Ngày chạy | Đã chạy | PASS | Retest PASS | FAIL | BLOCKED | Tỉ lệ Pass | Bug ID | Google Drive |
 |---|---|---:|---:|---:|---:|---:|---:|---|---|
-| `Round 2 (build v1.0-round1)` | 2026-12-23 đến 2026-12-24 | 23/25 | 22 | 0 | 1 | 2 | 95.7% | `B_TC-CAM-012` | [Xem file & ảnh](https://docs.google.com/spreadsheets/d/1kgW6lMQDUZO-wY_jmh1_u-F7ANDylzj7/edit?usp=sharing&ouid=111947171062981086859&rtpof=true&sd=true) |
+| `Round 2 (build v1.0-round1)` | 2026-12-23 đến 2026-12-24 | 23/25 | 22 | 0 | 1 | 2 | 95.7% | `VN-34` | [Xem file & ảnh](https://docs.google.com/spreadsheets/d/1kgW6lMQDUZO-wY_jmh1_u-F7ANDylzj7/edit?usp=sharing&ouid=111947171062981086859&rtpof=true&sd=true) |
 
 ## 2. Ghi chú & Lỗi nổi bật (nếu có)
 
