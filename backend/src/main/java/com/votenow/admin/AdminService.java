@@ -69,7 +69,18 @@ public class AdminService {
     public PageResponse<AdminDtos.AdminUserSummary> listUsers(String q, UserStatus status, int page, int size) {
         ValidationUtils.validatePagination(page, size);
         String query = ValidationUtils.validateSearchQuery(q);
-        Page<User> result = userRepository.searchUsers(query, status, PageRequest.of(page - 1, size));
+        PageRequest pageable = PageRequest.of(page - 1, size);
+        Page<User> result;
+        if (query == null && status == null) {
+            result = userRepository.findAllByOrderByCreatedAtDesc(pageable);
+        } else if (query == null) {
+            result = userRepository.findByStatusOrderByCreatedAtDesc(status, pageable);
+        } else {
+            String pattern = "%" + query.toLowerCase(Locale.ROOT) + "%";
+            result = (status == null)
+                    ? userRepository.searchByPattern(pattern, pageable)
+                    : userRepository.searchByPatternAndStatus(pattern, status, pageable);
+        }
         List<AdminDtos.AdminUserSummary> items = result.getContent().stream()
                 .map(u -> new AdminDtos.AdminUserSummary(
                         u.getId(), u.getEmail(), u.getDisplayName(), u.getPlatformRole(),
