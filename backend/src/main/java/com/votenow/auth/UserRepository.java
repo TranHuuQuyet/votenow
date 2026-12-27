@@ -17,12 +17,28 @@ public interface UserRepository extends JpaRepository<User, UUID> {
 
     long countByPlatformRoleAndStatus(PlatformRole platformRole, UserStatus status);
 
+    Page<User> findAllByOrderByCreatedAtDesc(Pageable pageable);
+
+    Page<User> findByStatusOrderByCreatedAtDesc(UserStatus status, Pageable pageable);
+
     @Query("""
             SELECT u FROM User u
-            WHERE (:status IS NULL OR u.status = :status)
-              AND (:q IS NULL OR LOWER(u.email) LIKE LOWER(CONCAT('%', :q, '%'))
-                   OR LOWER(u.displayName) LIKE LOWER(CONCAT('%', :q, '%')))
+            WHERE LOWER(u.email) LIKE :pattern
+               OR LOWER(u.displayName) LIKE :pattern
             ORDER BY u.createdAt DESC
             """)
-    Page<User> searchUsers(@Param("q") String q, @Param("status") UserStatus status, Pageable pageable);
+    Page<User> searchByPattern(@Param("pattern") String pattern, Pageable pageable);
+
+    @Query("""
+            SELECT u FROM User u
+            WHERE u.status = :status
+              AND (LOWER(u.email) LIKE :pattern
+                   OR LOWER(u.displayName) LIKE :pattern)
+            ORDER BY u.createdAt DESC
+            """)
+    Page<User> searchByPatternAndStatus(
+            @Param("pattern") String pattern,
+            @Param("status") UserStatus status,
+            Pageable pageable
+    );
 }
