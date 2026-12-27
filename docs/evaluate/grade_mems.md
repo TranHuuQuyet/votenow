@@ -39,13 +39,13 @@
 
 | STT | Thành viên | Ký hiệu | S1 | S2 | S3 | S4 | S5 | S6 | S7 | S8 | Tổng điểm | Xếp loại cuối kỳ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Trần Hữu Quyết | `TQ` | +3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | **0** | - |
-| 2 | Quân Trần | `QT` | +2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | **+2** | - |
-| 3 | Cường Trần Minh | `CM` | +2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | **+2** | - |
-| 4 | Công Nguyễn Huy | `CH` | +1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | **+1** | - |
-| 5 | Trần Gia Thuận | `T` | +1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | **+1** | - |
-| 6 | thuan135206 | `TT` | +1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | **+1** | - |
-| 7 | Gia Nguyên | `TN` | +1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | **+1** | - |
+| 1 | Trần Hữu Quyết | `TQ` | +3 | +3 | 0 | 0 | 0 | 0 | 0 | 0 | **+6** | - |
+| 2 | Quân Trần | `QT` | +2 | +3 | 0 | 0 | 0 | 0 | 0 | 0 | **+5** | - |
+| 3 | Cường Trần Minh | `CM` | +2 | +1 | 0 | 0 | 0 | 0 | 0 | 0 | **+3** | - |
+| 4 | Công Nguyễn Huy | `CH` | +1 | +1 | 0 | 0 | 0 | 0 | 0 | 0 | **+2** | - |
+| 5 | Nguyễn Phú Thuận | `T` | +1 | +2 | 0 | 0 | 0 | 0 | 0 | 0 | **+3** | - |
+| 6 | Trần Gia Thuận | `TT` | +1 | +3 | 0 | 0 | 0 | 0 | 0 | 0 | **+4** | - |
+| 7 | Trần Gia Nguyên | `TN` | +1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | **+1** | - |
 
 ---
 
@@ -54,41 +54,41 @@
 ---
 
 ### SPRINT 1 — Khởi động & Dựng nền móng *(13/12 – 18/12 | Round 1: `v1.0-round1`)*
-- **Báo cáo tuần:** `docs/report_weekly/WEEKLY-REPORT-SPRINT-1.md`
+- **Báo cáo tuần:** `docs/report_weekly/report_sprint_1.md`
 
 | STT | Thành viên | Mã Task / Bug (`VN-XX`) | Task Đạt (`+1`) | Bug Fix/Log (`+`) | Thưởng/VĐ (`+1`) | Trễ / Lỗi QT (`-`) | Vấn đáp | Tổng tuần | Xếp loại | Ghi chú của Leader |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Trần Hữu Quyết (`TQ`) | `VN-11, 12, 13, 21` | | | | | Đạt / Chưa | **0** | | |
-| 2 | Quân Trần (`QT`) | `VN-14, 17` | +2 | 0 | 0 | 0 | Đạt | **+2** | Tốt (A) | |
-| 3 | Cường Trần Minh (`CM`) | `VN-15,16` | +2 | 0 | 0 | 0 | Đạt | **+2** | Tốt (A) | |
-| 4 | Công Nguyễn Huy (`CH`) | `VN-20` | +1 | 0 | 0 | 0 | Đạt | **+1** | Đạt (B) | |
-| 5 | Trần Gia Thuận (`T`) | `VN-18` | +1 | 0 | 0 | 0 | Đạt | **+1** | Đạt (B) | |
-| 6 | thuan135206 (`TT`) | `VN-19` | +1 | 0 | 0 | 0 | Đạt | **+1** | Đạt (B) | |
-| 7 | Gia Nguyên (`TN`) | `VN-22` | +1 | 0 | 0 | 0 | Đạt | **+1** | Đạt (B) | |
+| 1 | Trần Hữu Quyết (`TQ`) | `VN-11, 12, 13, 21` | +2 | 0 | 0 | 0 | Đạt | **+2** | Tốt (A) | Thiết lập Jira–GitHub, Dashboard, mẫu tài liệu, họp Kick-off & báo cáo tuần 1 |
+| 2 | Quân Trần (`QT`) | `VN-14, 17` | +2 | 0 | 0 | 0 | Đạt | **+2** | Tốt (A) | Ghép monorepo, README, Postman, trả lời vấn đáp chắc |
+| 3 | Cường Trần Minh (`CM`) | `VN-15, 16` | +2 | 0 | 0 | 0 | Đạt | **+2** | Tốt (A) | Hoàn thiện SRS v1, trả lời vấn đáp rõ ràng |
+| 4 | Công Nguyễn Huy (`CH`) | `VN-20` | +1 | 0 | 0 | 0 | Đạt | **+1** | Đạt (B) | Chạy local & bộ TC nháp Admin/Public |
+| 5 | Nguyễn Phú Thuận (`T`) | `VN-18` | +1 | 0 | 0 | 0 | Đạt | **+1** | Đạt (B) | Chạy local & bộ TC nháp Auth |
+| 6 | Trần Gia Thuận (`TT`) | `VN-19` | +1 | 0 | 0 | 0 | Đạt | **+1** | Đạt (B) | Chạy local & bộ TC nháp Organization |
+| 7 | Trần Gia Nguyên (`TN`) | `VN-23` | +1 | 0 | 0 | 0 | Đạt | **+1** | Đạt (B) | Chạy local & 7 TC mẫu UX/Voting |
 
-- **Nhận xét chung Sprint 1:** *(Ghi nhận điểm tốt & điều cần khắc phục sang Sprint 2)*
+- **Nhận xét chung Sprint 1:** 7/7 thành viên hoàn thành nhiệm vụ tuần đầu, vấn đáp đủ đạt; còn vài lỗi thao tác Git/Jira nhỏ do lần đầu làm quen, đã thống nhất siết chặt từ Sprint 2.
 
 ---
 
-### SPRINT 2 — CI/CD, Jira Monitor, Chốt SRS & Full Black-box Đợt 1 *(19/12 – 25/12 | Round 2: `v1.1-round2`)*
-- **Báo cáo tuần:** `docs/report_weekly/WEEKLY-REPORT-SPRINT-2.md`
+### SPRINT 2 — CI/CD, Jira Monitor, Chốt SRS & Full Black-box Đợt 1 *(19/12 – 25/12 | Meeting: 26/12 | Round 2: `v1.1-round2`)*
+- **Báo cáo tuần:** `docs/report_weekly/report_sprint_2.md`
 
 | STT | Thành viên | Mã Task / Bug (`VN-XX`) | Task Đạt (`+1`) | Bug Fix/Log (`+`) | Thưởng/VĐ (`+1`) | Trễ / Lỗi QT (`-`) | Vấn đáp | Tổng tuần | Xếp loại | Ghi chú của Leader |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Trần Hữu Quyết (`TQ`) | | | | | | Đạt / Chưa | **0** | | |
-| 2 | Quân Trần (`QT`) | | | | | | Đạt / Chưa | **0** | | |
-| 3 | Cường Trần Minh (`CM`) | | | | | | Đạt / Chưa | **0** | | |
-| 4 | Công Nguyễn Huy (`CH`) | | | | | | Đạt / Chưa | **0** | | |
-| 5 | Trần Gia Thuận (`T`) | | | | | | Đạt / Chưa | **0** | | |
-| 6 | thuan135206 (`TT`) | | | | | | Đạt / Chưa | **0** | | |
-| 7 | Gia Nguyên (`TN`) | | | | | | Đạt / Chưa | **0** | | |
+| 1 | Trần Hữu Quyết (`TQ`) | `VN-25, 32` | +2 | 0 | +1 | 0 | Đạt | **+3** | Tốt (A) | Đánh giá: Tốt — chuẩn hóa quy trình Drive + MD, cùng QT kiểm tra PR & Jira 7/7, tổng hợp báo cáo & điều phối fix bug cuối S2 / đầu S3 |
+| 2 | Quân Trần (`QT`) | `VN-24` | +1 | 0 | +2 | 0 | Tốt | **+3** | Tốt (A) | Đánh giá: Tốt — hoàn thành CI/CD sớm đúng hạn, cùng TQ review PR/Jira 7/7 (+1), đảm nhiệm dev phân tích & fix bugs cuối S2 (+1) |
+| 3 | Cường Trần Minh (`CM`) | `VN-27`, Bug `VN-34` | +1 | +1 | 0 | -1 | Đạt | **+1** | Đạt (B) | Đánh giá: Ổn — xong 25 TC & log Bug `VN-34` chuẩn; trừ -1 do thiếu chỉnh chu quy trình Jira/mã Bug (điểm fix Bug `VN-39` sẽ cộng vào Sprint 3 sau khi sửa xong & Retest PASS) |
+| 4 | Công Nguyễn Huy (`CH`) | `VN-31`, Bug `VN-37` | +1 | +1 | 0 | -1 | Đạt | **+1** | Đạt (B) | Đánh giá: Khá — hoàn thành 20 TC, khoanh vùng 12 ca BLOCKED & phát hiện `VN-37`; trừ -1 do còn trễ hạn so với DL (và cần bổ sung link Bug + comment Jira `VN-31`) |
+| 5 | Nguyễn Phú Thuận (`T`) | `VN-29`, Bug `VN-36` | +1 | +1 | +1 | -1 | Tốt | **+2** | Tốt (A) | Đánh giá: Khá — 19/19 TC PASS, phát hiện `VN-36`, nắm chắc yêu cầu khi meeting weekly (+1); trừ -1 do nộp trễ hạn so với DL |
+| 6 | Trần Gia Thuận (`TT`) | `VN-30`, Bug `VN-33, 35` | +1 | +2 | 0 | 0 | Đạt | **+3** | Tốt (A) | Đánh giá: Khá — hoàn thành đúng yêu cầu, đúng hạn, tuân thủ quy trình tốt & săn được 2 Bug backend cốt lõi (`VN-33`, `VN-35`); hỏi đáp còn lúng túng nên chưa cộng thưởng VĐ |
+| 7 | Trần Gia Nguyên (`TN`) | `VN-26, 28`, Bug `VN-39` | +2 | 0 | 0 | -2 | Đạt | **0** | Cảnh báo (C) | Đánh giá: Tạm — cố gắng hoàn thành `VN-26` & `VN-28` (CI xanh), nhưng cả 2 task đều trễ DL (-2) do lý do cá nhân, nhầm tên nhánh `sprint-1-...` và thẻ Bug `VN-39` trống nội dung (chưa tính điểm log Bug; điểm fix `VN-35` sẽ cộng vào Sprint 3 sau khi sửa xong & Retest PASS) |
 
-- **Nhận xét chung Sprint 2:**
+- **Nhận xét chung Sprint 2:** Đủ 5/5 module Black-box merge vào `sprint-2` (102 TC, 6 Bug thật, CI xanh 100%). Tuy nhiên tình trạng **trễ hạn (DL) xảy ra ở nhiều thành viên** (`T`, `CH`, `TN`) và một số thẻ Jira còn thiếu đồng bộ (`VN-27`, `VN-28`, `VN-31`, `VN-39`). Sang Sprint 3 toàn nhóm cần sắp xếp thời gian hợp lý để bám sát deadline và tự kiểm tra checklist trước khi nộp.
 
 ---
 
 ### SPRINT 3 — White-box Testing (JUnit + JaCoCo) & Fix Bug Đợt 1 *(26/12 – 01/01 | Round 3: `v1.2-round3`)*
-- **Báo cáo tuần:** `docs/report_weekly/WEEKLY-REPORT-SPRINT-3.md`
+- **Báo cáo tuần:** `docs/report_weekly/report_sprint_3.md`
 
 | STT | Thành viên | Mã Task / Bug (`VN-XX`) | Task Đạt (`+1`) | Bug Fix/Log (`+`) | Thưởng/VĐ (`+1`) | Trễ / Lỗi QT (`-`) | Vấn đáp | Tổng tuần | Xếp loại | Ghi chú của Leader |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -96,16 +96,16 @@
 | 2 | Quân Trần (`QT`) | | | | | | Đạt / Chưa | **0** | | |
 | 3 | Cường Trần Minh (`CM`) | | | | | | Đạt / Chưa | **0** | | |
 | 4 | Công Nguyễn Huy (`CH`) | | | | | | Đạt / Chưa | **0** | | |
-| 5 | Trần Gia Thuận (`T`) | | | | | | Đạt / Chưa | **0** | | |
-| 6 | thuan135206 (`TT`) | | | | | | Đạt / Chưa | **0** | | |
-| 7 | Gia Nguyên (`TN`) | | | | | | Đạt / Chưa | **0** | | |
+| 5 | Nguyễn Phú Thuận (`T`) | | | | | | Đạt / Chưa | **0** | | |
+| 6 | Trần Gia Thuận (`TT`) | | | | | | Đạt / Chưa | **0** | | |
+| 7 | Trần Gia Nguyên (`TN`) | | | | | | Đạt / Chưa | **0** | | |
 
 - **Nhận xét chung Sprint 3:**
 
 ---
 
 ### SPRINT 4 — API Automation (Postman + Newman CI), Security & Fix Bug Đợt 2 *(02/01 – 08/01 | Round 4: `v1.3-round4`)*
-- **Báo cáo tuần:** `docs/report_weekly/WEEKLY-REPORT-SPRINT-4.md`
+- **Báo cáo tuần:** `docs/report_weekly/report_sprint_4.md`
 
 | STT | Thành viên | Mã Task / Bug (`VN-XX`) | Task Đạt (`+1`) | Bug Fix/Log (`+`) | Thưởng/VĐ (`+1`) | Trễ / Lỗi QT (`-`) | Vấn đáp | Tổng tuần | Xếp loại | Ghi chú của Leader |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -113,16 +113,16 @@
 | 2 | Quân Trần (`QT`) | | | | | | Đạt / Chưa | **0** | | |
 | 3 | Cường Trần Minh (`CM`) | | | | | | Đạt / Chưa | **0** | | |
 | 4 | Công Nguyễn Huy (`CH`) | | | | | | Đạt / Chưa | **0** | | |
-| 5 | Trần Gia Thuận (`T`) | | | | | | Đạt / Chưa | **0** | | |
-| 6 | thuan135206 (`TT`) | | | | | | Đạt / Chưa | **0** | | |
-| 7 | Gia Nguyên (`TN`) | | | | | | Đạt / Chưa | **0** | | |
+| 5 | Nguyễn Phú Thuận (`T`) | | | | | | Đạt / Chưa | **0** | | |
+| 6 | Trần Gia Thuận (`TT`) | | | | | | Đạt / Chưa | **0** | | |
+| 7 | Trần Gia Nguyên (`TN`) | | | | | | Đạt / Chưa | **0** | | |
 
 - **Nhận xét chung Sprint 4:**
 
 ---
 
 ### SPRINT 5 — Web Tool UI Automation (Playwright/Selenium) & Fix Bug Đợt 3 *(09/01 – 15/01 | Round 5: `v1.4-round5`)*
-- **Báo cáo tuần:** `docs/report_weekly/WEEKLY-REPORT-SPRINT-5.md`
+- **Báo cáo tuần:** `docs/report_weekly/report_sprint_5.md`
 
 | STT | Thành viên | Mã Task / Bug (`VN-XX`) | Task Đạt (`+1`) | Bug Fix/Log (`+`) | Thưởng/VĐ (`+1`) | Trễ / Lỗi QT (`-`) | Vấn đáp | Tổng tuần | Xếp loại | Ghi chú của Leader |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -130,16 +130,16 @@
 | 2 | Quân Trần (`QT`) | | | | | | Đạt / Chưa | **0** | | |
 | 3 | Cường Trần Minh (`CM`) | | | | | | Đạt / Chưa | **0** | | |
 | 4 | Công Nguyễn Huy (`CH`) | | | | | | Đạt / Chưa | **0** | | |
-| 5 | Trần Gia Thuận (`T`) | | | | | | Đạt / Chưa | **0** | | |
-| 6 | thuan135206 (`TT`) | | | | | | Đạt / Chưa | **0** | | |
-| 7 | Gia Nguyên (`TN`) | | | | | | Đạt / Chưa | **0** | | |
+| 5 | Nguyễn Phú Thuận (`T`) | | | | | | Đạt / Chưa | **0** | | |
+| 6 | Trần Gia Thuận (`TT`) | | | | | | Đạt / Chưa | **0** | | |
+| 7 | Trần Gia Nguyên (`TN`) | | | | | | Đạt / Chưa | **0** | | |
 
 - **Nhận xét chung Sprint 5:**
 
 ---
 
 ### SPRINT 6 — Kiểm thử Phi chức năng (NFR), Concurrency & Fix Bug Đợt Cuối *(16/01 – 22/01 | Round 6: `v1.5-round6`)*
-- **Báo cáo tuần:** `docs/report_weekly/WEEKLY-REPORT-SPRINT-6.md`
+- **Báo cáo tuần:** `docs/report_weekly/report_sprint_6.md`
 
 | STT | Thành viên | Mã Task / Bug (`VN-XX`) | Task Đạt (`+1`) | Bug Fix/Log (`+`) | Thưởng/VĐ (`+1`) | Trễ / Lỗi QT (`-`) | Vấn đáp | Tổng tuần | Xếp loại | Ghi chú của Leader |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -147,16 +147,16 @@
 | 2 | Quân Trần (`QT`) | | | | | | Đạt / Chưa | **0** | | |
 | 3 | Cường Trần Minh (`CM`) | | | | | | Đạt / Chưa | **0** | | |
 | 4 | Công Nguyễn Huy (`CH`) | | | | | | Đạt / Chưa | **0** | | |
-| 5 | Trần Gia Thuận (`T`) | | | | | | Đạt / Chưa | **0** | | |
-| 6 | thuan135206 (`TT`) | | | | | | Đạt / Chưa | **0** | | |
-| 7 | Gia Nguyên (`TN`) | | | | | | Đạt / Chưa | **0** | | |
+| 5 | Nguyễn Phú Thuận (`T`) | | | | | | Đạt / Chưa | **0** | | |
+| 6 | Trần Gia Thuận (`TT`) | | | | | | Đạt / Chưa | **0** | | |
+| 7 | Trần Gia Nguyên (`TN`) | | | | | | Đạt / Chưa | **0** | | |
 
 - **Nhận xét chung Sprint 6:**
 
 ---
 
 ### SPRINT 7 — Code Freeze, Full Regression 100% & Đóng gói Cuối kỳ *(23/01 – 29/01 | Round 7: `v2.0-final-round7`)*
-- **Báo cáo tuần:** `docs/report_weekly/WEEKLY-REPORT-SPRINT-7.md`
+- **Báo cáo tuần:** `docs/report_weekly/report_sprint_7.md`
 
 | STT | Thành viên | Mã Task / Bug (`VN-XX`) | Task Đạt (`+1`) | Bug Fix/Log (`+`) | Thưởng/VĐ (`+1`) | Trễ / Lỗi QT (`-`) | Vấn đáp | Tổng tuần | Xếp loại | Ghi chú của Leader |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -164,9 +164,9 @@
 | 2 | Quân Trần (`QT`) | | | | | | Đạt / Chưa | **0** | | |
 | 3 | Cường Trần Minh (`CM`) | | | | | | Đạt / Chưa | **0** | | |
 | 4 | Công Nguyễn Huy (`CH`) | | | | | | Đạt / Chưa | **0** | | |
-| 5 | Trần Gia Thuận (`T`) | | | | | | Đạt / Chưa | **0** | | |
-| 6 | thuan135206 (`TT`) | | | | | | Đạt / Chưa | **0** | | |
-| 7 | Gia Nguyên (`TN`) | | | | | | Đạt / Chưa | **0** | | |
+| 5 | Nguyễn Phú Thuận (`T`) | | | | | | Đạt / Chưa | **0** | | |
+| 6 | Trần Gia Thuận (`TT`) | | | | | | Đạt / Chưa | **0** | | |
+| 7 | Trần Gia Nguyên (`TN`) | | | | | | Đạt / Chưa | **0** | | |
 
 - **Nhận xét chung Sprint 7:**
 
@@ -181,8 +181,8 @@
 | 2 | Quân Trần (`QT`) | Đạt / Chưa | Đạt / Chưa | Đạt / Chưa | | **0** | | |
 | 3 | Cường Trần Minh (`CM`) | Đạt / Chưa | Đạt / Chưa | Đạt / Chưa | | **0** | | |
 | 4 | Công Nguyễn Huy (`CH`) | Đạt / Chưa | Đạt / Chưa | Đạt / Chưa | | **0** | | |
-| 5 | Trần Gia Thuận (`T`) | Đạt / Chưa | Đạt / Chưa | Đạt / Chưa | | **0** | | |
-| 6 | thuan135206 (`TT`) | Đạt / Chưa | Đạt / Chưa | Đạt / Chưa | | **0** | | |
-| 7 | Gia Nguyên (`TN`) | Đạt / Chưa | Đạt / Chưa | Đạt / Chưa | | **0** | | |
+| 5 | Nguyễn Phú Thuận (`T`) | Đạt / Chưa | Đạt / Chưa | Đạt / Chưa | | **0** | | |
+| 6 | Trần Gia Thuận (`TT`) | Đạt / Chưa | Đạt / Chưa | Đạt / Chưa | | **0** | | |
+| 7 | Trần Gia Nguyên (`TN`) | Đạt / Chưa | Đạt / Chưa | Đạt / Chưa | | **0** | | |
 
 - **Nhận xét & Đề xuất hệ số đóng góp cuối kỳ:**
