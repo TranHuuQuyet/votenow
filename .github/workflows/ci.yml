@@ -1,0 +1,197 @@
+# ============================================================
+# VoteNow CI Pipeline (.github/workflows/ci.yml)
+#
+# HOW TO USE THIS FILE:
+#   - Every section below is a guided comment — YOU type the YAML!
+#   - YAML rule: ALWAYS use SPACES (2 per level), NEVER tabs.
+#   - After you finish writing a section (or the whole file),
+#     ask me to review & validate it.
+# ============================================================
+
+# ------------------------------------------------------------
+# STEP 1 (0 spaces): Workflow Name
+# What: Display name shown in GitHub "Actions" tab & PR checks.
+# Write: name: VoteNow CI
+# ------------------------------------------------------------
+name: VoteNow CI
+
+# ------------------------------------------------------------
+# STEP 2 (0 spaces): Triggers (`on:`)
+# What: Tells GitHub WHEN to start this workflow.
+# Why:
+#   - `pull_request` checks code BEFORE merging into sprint-2 or main.
+#   - `push` only watches main (confirms main stays green after merge,
+#     and avoids running CI twice on every push to a PR branch).
+#
+# Indentation guide:
+#   0 spaces -> on:
+#   2 spaces ->   pull_request:
+#   4 spaces ->     branches: [sprint-2, main]
+#   2 spaces ->   push:
+#   4 spaces ->     branches: [main]
+# ------------------------------------------------------------
+on:
+  pull_request:
+    branches: [sprint-2, main]
+  push:
+    branches: [main]
+
+
+# ------------------------------------------------------------
+# STEP 3 (0 spaces): Minimal Permissions (`permissions:`)
+# What: Least-privilege security — CI only needs to READ code.
+#
+# Indentation guide:
+#   0 spaces -> permissions:
+#   2 spaces ->   contents: read
+# ------------------------------------------------------------
+permissions: 
+  contents: read
+
+# ------------------------------------------------------------
+# STEP 4 (0 spaces): Jobs Container (`jobs:`)
+# What: Holds all jobs this workflow runs.
+# Why parallel: Jobs at the same level (2 spaces) WITHOUT `needs:`
+#   run AT THE SAME TIME on separate fresh Linux VMs.
+#
+# Write (0 spaces): jobs:
+# ------------------------------------------------------------
+jobs: 
+
+  # ----------------------------------------------------------
+  # STEP 5 (2 spaces): Job 1 — React Frontend (`build-frontend:`)
+  # What: Installs locked packages, checks TypeScript, builds Vite app.
+  #
+  # Indentation guide:
+  #   2 spaces -> build-frontend:
+  #   4 spaces ->   runs-on: ubuntu-latest     # fresh Linux runner VM
+  #   4 spaces ->   defaults:
+  #   6 spaces ->     run:
+  #   8 spaces ->       working-directory: frontend   # monorepo subfolder!
+  #   4 spaces ->   steps:
+  #
+  # Now add 5 steps under `steps:` (each list item starts with `- ` at 6 spaces;
+  # keys inside that step sit at 8 spaces; keys inside `with:` sit at 10 spaces):
+  #
+  #   5a. Checkout code (runner starts empty, so clone the repo first)
+  #       - name: Checkout repository
+  #         uses: actions/checkout@v4
+  #
+  #   5b. Setup Node.js 22 + npm cache
+  #       Why cache-dependency-path? Default looks at repo root,
+  #       but our lockfile is in `frontend/package-lock.json`!
+  #       - name: Setup Node.js 22
+  #         uses: actions/setup-node@v4
+  #         with:
+  #           node-version: 22
+  #           cache: 'npm'
+  #           cache-dependency-path: frontend/package-lock.json
+  #
+  #   5c. Install dependencies (strictly from lockfile; safer than `npm install`)
+  #       - name: Install dependencies
+  #         run: npm ci
+  #
+  #   5d. Type-check TypeScript without emitting JS files
+  #       (Note: `npm run build` in frontend/package.json already runs this too,
+  #        keeping it explicit makes the CI log easier to read & matches the task!)
+  #       - name: Type-check
+  #         run: npx tsc --noEmit
+  #
+  #   5e. Build production bundle into frontend/dist/
+  #       - name: Build frontend
+  #         run: npm run build
+  # ----------------------------------------------------------
+  build-frontend: 
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build frontend
+        run: npm run build 
+
+
+  # ----------------------------------------------------------
+  # STEP 6 (2 spaces): Job 2 — Java Backend (`build-backend:`)
+  # What: Compiles Spring Boot main + test sources with Java 21 & Maven.
+  # Why NO `needs:`? So it runs IN PARALLEL with `build-frontend`!
+  # Why same indentation as `build-frontend:` (2 spaces)? So it is a
+  #   sibling job, NOT nested inside `build-frontend`.
+  #
+  # Indentation guide:
+  #   2 spaces -> build-backend:
+  #   4 spaces ->   runs-on: ubuntu-latest     # separate fresh Linux VM
+  #   4 spaces ->   defaults:
+  #   6 spaces ->     run:
+  #   8 spaces ->       working-directory: backend    # monorepo subfolder!
+  #   4 spaces ->   steps:
+  #
+  # Now add 3 steps under `steps:` (6 spaces for `- `, 8 for keys, 10 for `with:`):
+  #
+  #   6a. Checkout code (each job has its own empty VM, so checkout again)
+  #       - name: Checkout repository
+  #         uses: actions/checkout@v4
+  #
+  #   6b. Setup Java 21 (Temurin) + Maven cache
+  #       Why Java 21? Matches `<java.version>21</java.version>` in backend/pom.xml.
+  #       Why cache-dependency-path? Tells setup-java our pom.xml is in `backend/`.
+  #       - name: Setup Java 21
+  #         uses: actions/setup-java@v4
+  #         with:
+  #           distribution: 'temurin'
+  #           java-version: '21'
+  #           cache: 'maven'
+  #           cache-dependency-path: backend/pom.xml
+  #
+  #   6c. Compile main & test code with Maven
+  #       Why `-B`? Batch mode (clean, non-interactive CI logs).
+  #       Why `test-compile`? Checks both main & test code compile without
+  #       needing a running PostgreSQL database.
+  #       Why `mvn` instead of `./mvnw`? This repo has no Maven wrapper.
+  #       - name: Compile backend
+  #         run: mvn -B test-compile
+  # ----------------------------------------------------------
+
+  build-backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4 
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+          cache: 'maven'
+          cache-dependency-path: backend/pom.xml
+          
+      - name: Compile backend
+        run: mvn -B test-compile 
+
+
+
+
+# ------------------------------------------------------------
+# NOTE ON JIRA DEVELOPMENT -> BUILDS:
+# No extra Jira step is needed here! When the "GitHub for Jira" app
+# is connected to this repo, GitHub Actions runs automatically show
+# under Development -> Builds as long as your branch, commit, and PR
+# contain the Jira key (VN-XX).
+# ------------------------------------------------------------

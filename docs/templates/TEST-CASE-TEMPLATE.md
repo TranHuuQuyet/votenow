@@ -1,45 +1,51 @@
-# MẪU BẢNG TEST CASE & REGRESSION REPORT (VOTENOW / LET'SVOTE)
+# HƯỚNG DẪN & MẪU NỘP TEST CASE — CT TEAM (VOTENOW / LET'SVOTE)
 
-> **Hướng dẫn sử dụng:**
-> - Mỗi thành viên quản lý bảng Test Case của module mình phụ trách (lưu trong thư mục `tests/sprint-X/` dưới dạng `.md` hoặc `.xlsx`/`.csv`).
-> - Mỗi Test Case phải ghi rõ **Kỹ thuật thiết kế kiểm thử** (`EP`, `BVA`, `DT`, `ST`, `SEC`, `CONC`, `COMP`...) để dễ dàng trả lời khi giảng viên vấn đáp.
-> - **Ảnh chụp minh chứng (Evidence):** Dán trực tiếp (`Ctrl+V`) vào **Comment trên thẻ Jira (`VN-XX`)** và mục **4. Evidence trong Pull Request** (KHÔNG commit file ảnh chụp màn hình vào Git).
-
----
-
-## 1. Bảng Test Case mẫu (Ví dụ thực tế cho VoteNow)
-
-| TC_ID | Module | SRS / BR Ref | Kỹ thuật thiết kế | Tên Test Case | Tiền điều kiện (Precondition) | Dữ liệu đầu vào (Test Data) | Các bước thực hiện (Steps) | Kết quả mong đợi (Expected Result) | Kết quả thực tế (Actual Result) | Trạng thái (Status) | Bug ID | Bằng chứng (Evidence) |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `TC-AUTH-001` | Auth | `FR-AUTH-01` | EP (Valid) | Đăng ký tài khoản mới với email và mật khẩu hợp lệ | Email chưa tồn tại trong hệ thống | `email`: `newvoter@test.local`<br>`password`: `ValidPass123!` | 1. Mở trang `/register`<br>2. Nhập email và mật khẩu<br>3. Nhấn nút Register | Trả về thông báo gửi link xác thực thành công, tài khoản tạo ở trạng thái `PENDING_VERIFICATION` và Mailpit nhận được email xác thực | *(Điền sau khi chạy)* | `Not Run` | - | *(Link/ảnh trên Jira)* |
-| `TC-AUTH-002` | Auth | `FR-AUTH-05`, `BR-04` | DT | Tài khoản bị vô hiệu hóa (`SUSPENDED`) không thể đăng nhập | Tài khoản `banned@test.local` đang ở trạng thái `SUSPENDED` | `email`: `banned@test.local`<br>`password`: `ValidPass123!` | 1. Mở trang `/login`<br>2. Nhập thông tin tài khoản bị khóa<br>3. Nhấn Sign In | Trả về `403 Forbidden` (`ACCOUNT_SUSPENDED`), hiển thị thông báo tài khoản bị khóa, không cấp token | *(Điền sau khi chạy)* | `Not Run` | - | *(Link/ảnh trên Jira)* |
-| `TC-CAM-001` | Campaign | `FR-CAM-07`, `BR-14` | ST | Không thể tiếp tục (Resume) chiến dịch đã quá `EndAt` | Chiến dịch ở trạng thái `PAUSED` và `EndAt <= UTC now` | `campaignId`: `<id>`<br>Role: `OWNER` | 1. Đăng nhập tài khoản Owner<br>2. Gọi API / bấm nút Resume chiến dịch | Hệ thống từ chối mở lại `ACTIVE`, trả về `409 Conflict` (`CAMPAIGN_ENDED`) và chuyển trạng thái sang `ENDED` | *(Điền sau khi chạy)* | `Not Run` | - | *(Link/ảnh trên Jira)* |
-| `TC-VOTE-001` | Voting | `FR-VOTE-04`, `BR-05` | BVA (Biên thời gian) | Bình chọn thất bại đúng tại thời điểm `now == EndAt` | Chiến dịch `ACTIVE`, bài dự thi `PUBLISHED`, Voter đã đăng nhập | `StartAt`: `10:00 UTC`<br>`EndAt`: `12:00 UTC`<br>`now`: `12:00:00 UTC` | 1. Gửi request bình chọn đúng mốc `EndAt` | Từ chối bình chọn (`StartAt <= now < EndAt`), trả về `409 Conflict` (`CAMPAIGN_NOT_OPEN`), DB không thêm bản ghi | *(Điền sau khi chạy)* | `Not Run` | - | *(Link/ảnh trên Jira)* |
-| `TC-VOTE-002` | Voting | `FR-VOTE-08`, `BR-01`, `BR-09` | CONC | Gửi 2 request bình chọn trùng lặp đồng thời cho cùng 1 bài dự thi | Chiến dịch `ACTIVE`, Voter chưa vote bài dự thi `E1` | 2 request vote gửi song song cùng `userId` và `entryId = E1` | 1. Gửi đồng thời 2 request giống nhau<br>2. Kiểm tra response và bảng `votes` trong DB | Đúng **1 request thành công (`201`)**, **1 request bị từ chối (`409 VOTE_ALREADY_EXISTS`)**. DB chỉ lưu duy nhất 1 bản ghi | *(Điền sau khi chạy)* | `Not Run` | - | *(Link/ảnh trên Jira)* |
-| `TC-ORG-001` | Org / Security | `FR-ORG-05`, `FR-ADMIN-03`, `BR-11` | SEC | Thành viên tổ chức A không thể truy cập dữ liệu quản trị của tổ chức B | User A là Owner của Org A; Org B tồn tại độc lập | Token của User A gọi `GET /api/v1/orgs/{orgB_id}/campaigns` | 1. Lấy JWT token của User A<br>2. Gửi API truy cập tài nguyên quản trị của Org B trên Postman | Trả về `403 Forbidden` (`ORG_ACCESS_DENIED`), không rò rỉ dữ liệu của Org B | *(Điền sau khi chạy)* | `Not Run` | - | *(Link/ảnh trên Jira)* |
+> **Quy trình 1 file duy nhất (Áp dụng thống nhất 7/7 thành viên từ Sprint 2):**
+> 1. **Làm ĐÚNG 1 file Excel đầy đủ (Bảng TC + các tab ảnh minh chứng) trên Google Drive:**
+>    - Copy mẫu `docs/templates/TEST-CASE-TEMPLATE.xlsx` ra máy, đặt tên theo module của mình, điền đầy đủ Test Case + kết quả chạy + nhúng các tab ảnh minh chứng (`E_TC-xxx`, gắn Hyperlink từ bảng chính).
+>    - Upload lên đúng thư mục **`Round_X/`** trong Google Drive chung: **https://drive.google.com/drive/folders/1rhzXPIgbKoydqiFlbULA5HilbemFBfEQ**
+> 2. **Trên GitHub (`tests/blackbox/TC-<MODULE>.md`) — KHÔNG push file `.xlsx` nặng lên Git:**
+>    - Mỗi thành viên chỉ tạo/cập nhật **1 file tóm tắt `.md` ngắn (~15 dòng)** theo đúng mẫu ở Phần 1 bên dưới (gắn link Drive + bảng tổng kết từng Round).
+>    - Commit file `.md` đó gắn mã `[VN-XX]` và mở **Pull Request vào `sprint-X`** để nối lịch sử Commit/PR về Jira.
+> 3. **Trên Jira:**
+>    - **Thẻ Test Task (`VN-XX`):** Comment 1 dòng tổng kết (`Executed / PASS / FAIL / Bug ID`) + dán **link file Google Drive** → kéo sang `In Review`.
+>    - **Thẻ Bug (`VN-YY`):** Dán **trực tiếp 1–2 ảnh lỗi** ngay trên thẻ Bug + `Link work item` nối vào thẻ Test Task.
 
 ---
 
-## 2. Bảng theo dõi Regression Testing qua từng Round
+## PHẦN 1: MẪU FILE TÓM TẮT TRÊN GITHUB (COPY-PASTE VÀO `tests/blackbox/TC-<MODULE>.md`)
 
-> **Bắt buộc theo yêu cầu môn học:** Tại mỗi Round (khi merge `sprint-X` vào `main`), phải chạy lại **toàn bộ Test Case cũ + Test Case mới** và cập nhật bảng kết quả tương ứng.
+*(Mỗi lần sang Round mới, chỉ cần thêm 1 dòng mới vào Bảng kết quả bên dưới và cập nhật link Drive của Round đó)*
 
-| Round / Version | Ngày chạy | Commit / Tag trên `main` | Tổng số TC (Cũ + Mới) | PASS | FAIL | BLOCKED | Tỉ lệ Pass (%) | Số Bug mới phát hiện | Số Bug đã đóng | Người xác nhận (Leader) |
-|---|---|---|---|---|---|---|---|---|---|---|
-| `Round 1 (v1.0)` | YYYY-MM-DD | `v1.0-round1` | 0 | 0 | 0 | 0 | 0% | 0 | 0 | Trần Hữu Quyết |
-| `Round 2 (v1.1)` | YYYY-MM-DD | `v1.1-round2` | 0 | 0 | 0 | 0 | 0% | 0 | 0 | Trần Hữu Quyết |
-| `Round 3 (v1.2)` | YYYY-MM-DD | `v1.2-round3` | 0 | 0 | 0 | 0 | 0% | 0 | 0 | Trần Hữu Quyết |
+```markdown
+# TEST SUMMARY — MODULE <TÊN MODULE> (VOTENOW)
+
+- **Module:** `<Auth / Organization / Campaign / Voting / Public & Admin>`
+- **Phạm vi SRS / BR:** `<vd: FR-AUTH-01..05, BR-03..04>`
+- **Người phụ trách (Tester):** `<Họ tên>`
+- **Mã Jira Test Task:** `VN-XX`
+- **Link file Test Case & Ảnh minh chứng đầy đủ (Google Drive):** `<Dán link file Round_X/TC-<MODULE>.xlsx>`
+
+## 1. Tổng hợp kết quả theo từng Round (Regression)
+
+| Round / Version | Ngày chạy | Tổng TC | Đã chạy (Executed) | PASS | Retest PASS | FAIL | BLOCKED | Tỉ lệ Pass (%) | Danh sách Bug ID | Link Google Drive |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|---|
+| `Round 2 (v1.1)` | YYYY-MM-DD | 18 | 18/18 | 17 | 0 | 1 | 0 | 94.4% | `VN-33` | [Xem file & ảnh](<link-drive-round-2>) |
+| `Round 3 (v1.2)` | YYYY-MM-DD | 0 | 0/0 | 0 | 0 | 0 | 0 | 0% | - | [Xem file & ảnh](<link-drive-round-3>) |
+
+## 2. Ghi chú & Lỗi nổi bật (nếu có)
+- `VN-33` (từ `TC-ORG-013`): `<Mô tả ngắn 1 dòng về lỗi phát hiện hoặc kết quả Retest>`
+```
 
 ---
 
-## 3. Quy ước ký hiệu viết tắt (dùng thống nhất cả 7 thành viên)
-- **TC_ID:** `TC-<MODULE>-<SỐ THỨ TỰ 3 CHỮ SỐ>` (vd: `TC-AUTH-001`, `TC-ORG-001`, `TC-CAM-001`, `TC-VOTE-001`, `TC-ADMIN-001`).
-- **Status:** `Not Run` | `PASS` | `FAIL` | `BLOCKED` | `Retest PASS`.
-- **Kỹ thuật thiết kế:**
-  - `EP`: Equivalence Partitioning (Phân hoạch tương đương)
-  - `BVA`: Boundary Value Analysis (Phân tích giá trị biên)
-  - `DT`: Decision Table (Bảng quyết định)
-  - `ST`: State Transition (Chuyển đổi trạng thái)
-  - `SEC`: Security / Authorization (Phân quyền & Bảo mật)
-  - `CONC`: Concurrency / Race Condition (Kiểm thử đồng thời)
-  - `COMP`: Compatibility / UI Responsive (Tương thích trình duyệt & thiết bị)
+## PHẦN 2: QUY ƯỚC MÃ & KỸ THUẬT (DÙNG THỐNG NHẤT 7/7 THÀNH VIÊN)
+
+- **Tên file chuẩn theo 5 module:**
+  - Auth & Profile (`T`): `TC-AUTH.xlsx` (Drive) + `tests/blackbox/TC-AUTH.md` (GitHub) | Mã: `TC-AUTH-001`, ...
+  - Organization & Members (`TT`): `TC-ORGANIZATION.xlsx` (Drive) + `tests/blackbox/TC-ORGANIZATION.md` (GitHub) | Mã: `TC-ORG-001`, ...
+  - Campaign, Category & Entry (`CM`): `TC-CAMPAIGN.xlsx` (Drive) + `tests/blackbox/TC-CAMPAIGN.md` (GitHub) | Mã: `TC-CAM-001`, ...
+  - Voting & Leaderboard (`TN`): `TC-VOTING.xlsx` (Drive) + `tests/blackbox/TC-VOTING.md` (GitHub) | Mã: `TC-VOTE-001`, ...
+  - Public Discovery & Platform Admin (`CH`): `TC-ADMIN-PUBLIC.xlsx` (Drive) + `tests/blackbox/TC-ADMIN-PUBLIC.md` (GitHub) | Mã: `TC-ADMIN-001`, ...
+- **Quy tắc thiết kế:** **1 Test Case = 1 Kịch bản = 1 Kết quả duy nhất** (`Not Run` | `PASS` | `FAIL` | `BLOCKED` | `Retest PASS`) — tuyệt đối không gộp nhiều bộ dữ liệu trái ngược vào chung 1 dòng.
+- **Kỹ thuật thiết kế:** `EP` (Phân hoạch tương đương) | `BVA` (Giá trị biên) | `DT` (Bảng quyết định) | `ST` (Chuyển trạng thái) | `SEC` (Phân quyền/Bảo mật) | `CONC` (Đồng thời) | `COMP` (Tương thích/UI).

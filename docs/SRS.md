@@ -1,993 +1,1209 @@
-# Đặc tả yêu cầu phần mềm (SRS) - VoteNow
 
-- **Mã tài liệu**: SRS-VOTENOW
-- **Trạng thái**: bản nháp cơ sở (Baseline Draft)
-- **Phiên bản sản phẩm**: MVP v1
-- **Ngày cập nhật**: 2026-12-14
+# ĐẶC TẢ YÊU CẦU PHẦN MỀM (SRS) — VoteNow
+
+| Thông tin            | Nội dung                                   |
+| -------------------- | ------------------------------------------ |
+| Tên dự án            | VoteNow — Online Voting & Contest Platform |
+| Mã tài liệu          | SRS-VOTENOW                                |
+| Phiên bản sản phẩm   | MVP v1                                     |
+| Nhóm thực hiện       | CT TEAM                                    |
+| Ngày cập nhật        | 23/12/2026                                 |
+| Tiêu chuẩn tham khảo | IEEE 830-1998                              |
+
+<a id="intro"></a>
 
 ## 1. Giới thiệu (Introduction)
 
-### 1.1 Mục đích tài liệu
-- Tài liệu này mô tả đầy đủ các yêu cầu chức năng và phi chức năng của hệ thống VoteNow (MVP v1). Đối tượng đọc bao gồm đội ngũ phát triển phần mềm (Frontend/Backend), đội kiểm thử (QA/QC), quản lý dự án và các bên liên quan nghiệm thu sản phẩm.
+### 1.1. Mục đích tài liệu
 
-### 1.2 Phạm vi (Scope)
-- **Tên dự án**: VoteNow — Nền tảng bình chọn trực tuyến và quản lý cuộc thi đa chiến dịch (*Khẩu hiệu: Sáng tạo. Tranh tài. Bình chọn*).
-- **Chức năng cốt lõi**: Cho phép các tổ chức khởi tạo không gian làm việc, thiết lập cuộc thi (chiến dịch), quản lý danh mục và bài dự thi, thu thập lượt bình chọn có xác thực và công bố bảng xếp hạng minh bạch.
-- **Lợi ích và Mục tiêu**: Thay thế quy trình tổ chức thi thủ công rời rạc (biểu mẫu, bảng tính, mạng xã hội) bằng một hệ thống tập trung, đảm bảo tính toàn vẹn dữ liệu và dễ dàng kiểm toán.
+Tài liệu đặc tả yêu cầu phần mềm (Software Requirements Specification – SRS) mô tả các yêu cầu chức năng, quy tắc nghiệp vụ, quy tắc kiểm tra dữ liệu và yêu cầu phi chức năng của hệ thống VoteNow.
 
-### 1.2.1 Trong phạm vi (In-Scope - MVP v1)
-- **Không gian công khai**: Khám phá chiến dịch, xem chi tiết chiến dịch/danh mục, lọc và tìm kiếm bài dự thi, bình chọn có xác thực, xem bảng xếp hạng theo cấu hình hiển thị, đăng ký/xác minh email/đăng nhập/quản lý hồ sơ cá nhân.
-- **Không gian làm việc của tổ chức**: Tạo/cập nhật tổ chức, phân quyền thành viên, quản lý vòng đời chiến dịch (tạo, sửa, công bố, tạm dừng, tiếp tục, kết thúc, lưu trữ), quản lý danh mục, quản lý bài dự thi và xem thống kê tổng hợp.
-- **Quản trị nền tảng**: Giám sát tổ chức/người dùng/chiến dịch, đình chỉ hoặc kích hoạt lại tài khoản, tra cứu nhật ký kiểm toán (audit logs).
+Tài liệu được sử dụng làm cơ sở cho các hoạt động phát triển, thiết kế test case, kiểm thử, quản lý lỗi và nghiệm thu sản phẩm.
 
-### 1.2.2 Ngoài phạm vi (Out-of-Scope - MVP v1)
-- Thanh toán, gói dịch vụ (subscription) và lập hóa đơn.
-- Bình chọn ẩn danh (không đăng nhập) hoặc cho phép sửa/hủy/chuyển nhượng lượt bình chọn sau khi gửi.
+Đối tượng sử dụng gồm Developer, Tester, Project Leader và các bên liên quan.
+
+### 1.2. Phạm vi sản phẩm (Scope)
+
+VoteNow là nền tảng bình chọn trực tuyến cho phép các tổ chức tạo và quản lý cuộc thi, công bố bài dự thi, thu thập lượt bình chọn có xác thực và hiển thị bảng xếp hạng.
+
+VoteNow thay thế quy trình tổ chức thi qua biểu mẫu, bảng tính và mạng xã hội bằng một hệ thống tập trung để bảo toàn dữ liệu và hỗ trợ kiểm toán.
+
+#### 1.2.1. Trong phạm vi (In Scope)
+
+- Đăng ký, xác minh email, đăng nhập, đăng xuất và quản lý hồ sơ cá nhân.
+- Khám phá chiến dịch công khai, xem chi tiết chiến dịch và danh mục, tìm kiếm và lọc bài dự thi.
+- Quản lý tổ chức, thành viên, phân quyền và xem thống kê tổng hợp.
+- Quản lý vòng đời chiến dịch, danh mục và bài dự thi.
+- Bình chọn có xác thực và kiểm soát bình chọn trùng.
+- Hiển thị bảng xếp hạng theo cấu hình của chiến dịch.
+- Quản trị tài khoản, tra cứu tài nguyên và nhật ký kiểm toán.
+- Kiểm soát giới hạn đăng nhập và gửi bình chọn.
+
+#### 1.2.2. Ngoài phạm vi (Out of Scope)
+
+- Thanh toán, gói dịch vụ và lập hóa đơn.
+- Bình chọn ẩn danh, chỉnh sửa, hủy hoặc chuyển nhượng phiếu.
 - Cập nhật kết quả thời gian thực qua WebSocket.
-- Kiến trúc Microservices, event streaming, hoặc bộ nhớ đệm Redis (chỉ bổ sung khi có số liệu đo lường thực tế chứng minh cần thiết).
-- Ứng dụng di động native (iOS/Android).
-- Xác minh danh tính nâng cao (eKYC) hoặc ràng buộc 1 người thực = 1 tài khoản.
-- Ma trận phân quyền tùy chỉnh phức tạp và tính năng gửi lời mời tham gia tổ chức qua email.
+- Ứng dụng di động native trên Android và iOS.
+- Xác minh danh tính nâng cao (eKYC) hoặc giới hạn mỗi người ngoài đời chỉ có một tài khoản.
+- Kiến trúc Microservices, Redis và event streaming.
+- Phân quyền tùy chỉnh phức tạp và gửi lời mời tham gia tổ chức qua email.
 
-### 1.3 Định nghĩa, thuật ngữ và từ viết tắt (Definitions, Acronyms, and Abbreviations)
-- SRS: Software Requirements Specification (Đặc tả yêu cầu phần mềm).
-- MVP: Minimum Viable Product (Sản phẩm khả dụng tối thiểu).
-- Organization (Tổ chức): Đơn vị quản lý không gian làm việc độc lập chứa các chiến dịch bình chọn.
-- Campaign (Chiến dịch): Một cuộc thi cụ thể có thời gian bắt đầu (StartAt) và kết thúc (EndAt).
-- Submission (Bài dự thi): Đối tượng tham gia tranh tài trong một chiến dịch để nhận lượt bình chọn.
-- UTC: Coordinated Universal Time (Giờ phối hợp quốc tế — chuẩn thời gian lưu trữ của hệ thống).
+### 1.3. Thuật ngữ và từ viết tắt
 
-### 1.4 Tài liệu tham khảo (References)
-- IEEE Std 830-1998, *IEEE Recommended Practice for Software Requirements Specifications*.
+|Thuật ngữ|Ý nghĩa|
+|---|---|
+|SRS|Tài liệu đặc tả yêu cầu phần mềm|
+|FR|Functional Requirement — Yêu cầu chức năng|
+|NFR|Non-functional Requirement — Yêu cầu phi chức năng|
+|BR|Business Rule — Quy tắc nghiệp vụ|
+|MVP|Minimum Viable Product — Phiên bản sản phẩm khả dụng tối thiểu|
+|Organization|Tổ chức quản lý các chiến dịch|
+|Campaign|Chiến dịch hoặc cuộc thi bình chọn|
+|Category|Danh mục phân loại bài dự thi|
+|Entry (Submission)|Bài dự thi thuộc một chiến dịch|
+|Vote|Lượt bình chọn của người dùng|
+|Leaderboard|Bảng xếp hạng kết quả bình chọn|
+|JWT|JSON Web Token — Token phục vụ xác thực|
+|UTC|Coordinated Universal Time — Chuẩn thời gian dùng để xử lý và lưu trữ dữ liệu|
+|Audit Log|Nhật ký ghi nhận các thao tác quản trị|
+|Rate Limit|Giới hạn số lượng yêu cầu trong một khoảng thời gian|
+|Mailpit|Công cụ nhận và kiểm tra email trong môi trường local|
 
-### 1.5 Cấu trúc tài liệu (Document Overview)
-- Mục 1 giới thiệu mục đích, phạm vi, thuật ngữ và tài liệu tham khảo.
-- Mục 2 mô tả bối cảnh, người dùng, ràng buộc, giả định và phụ thuộc của sản phẩm.
-- Mục 3 đặc tả yêu cầu chức năng, luồng xử lý và quy tắc kiểm tra đầu vào.
-- Mục 4 chuẩn hóa quy tắc nghiệp vụ, sơ đồ trạng thái chiến dịch và yêu cầu phi chức năng có tiêu chí đo lường.
+### 1.4. Tài liệu tham khảo
+
+- IEEE Std 830-1998 — Recommended Practice for Software Requirements Specifications.
+
+### 1.5. Cấu trúc tài liệu
+
+|Mục|Nội dung|
+|---|---|
+|[1. Giới thiệu](#intro)|Phạm vi, thuật ngữ và tài liệu tham khảo|
+|[2. Mô tả tổng thể](#overview)|Kiến trúc, tác nhân, môi trường và [sơ đồ Use Case](#usecase)|
+|[3. Yêu cầu chức năng](#functions)|[Kiểm tra dữ liệu](#validation) · [Tài khoản](#auth) · [Tổ chức](#org) · [Quản trị](#admin) · [Chiến dịch](#campaign) · [Bình chọn](#vote)|
+|[4. Nghiệp vụ và chất lượng](#rules)|[Quy tắc nghiệp vụ](#br) · [Trạng thái chiến dịch](#states) · [Yêu cầu phi chức năng](#nfr)|
+
+---
+
+<a id="overview"></a>
 
 ## 2. Mô tả tổng thể (Overall Description)
 
-### 2.1 Bối cảnh và kiến trúc sản phẩm (Product Perspective)
-VoteNow là ứng dụng web theo mô hình Client–Server, gồm ba thành phần chính:
+### 2.1. Bối cảnh và kiến trúc hệ thống
 
-- **Frontend:** xây dựng bằng React, cung cấp giao diện công khai, khu vực tổ chức và khu vực quản trị nền tảng.
-- **Backend:** xây dựng bằng Java, cung cấp REST API để xử lý nghiệp vụ, xác thực người dùng, kiểm tra quyền truy cập và trao đổi dữ liệu với cơ sở dữ liệu.
-- **Cơ sở dữ liệu:** sử dụng PostgreSQL, một hệ quản trị cơ sở dữ liệu quan hệ, để lưu tài khoản, tổ chức, thành viên, chiến dịch, bài dự thi, lượt bình chọn và nhật ký kiểm toán.
+VoteNow được xây dựng theo mô hình Client–Server với Backend sử dụng kiến trúc Modular Monolith.
 
-Luồng xử lý tổng quát: trình duyệt gửi yêu cầu đến Frontend React; Frontend gọi REST API qua HTTPS; Backend Java xác thực yêu cầu, thực thi quy tắc nghiệp vụ và đọc/ghi dữ liệu qua cơ sở dữ liệu. Trình duyệt không kết nối trực tiếp đến cơ sở dữ liệu. Backend là nơi kiểm tra quyền và tính hợp lệ của dữ liệu; không xem trạng thái hiển thị trên Frontend là căn cứ quyết định nghiệp vụ.
+|Thành phần|Công nghệ|Chức năng|
+|---|---|---|
+|Frontend|React 19, TypeScript, Vite|Hiển thị giao diện và tiếp nhận thao tác người dùng|
+|Backend|Java 21, Spring Boot|Xử lý nghiệp vụ, xác thực và cung cấp REST API|
+|Database|PostgreSQL 16|Lưu trữ và đảm bảo tính toàn vẹn dữ liệu|
+|Authentication|JWT, Bearer Token|Xác thực và kiểm soát truy cập|
+|Email Service|SMTP, Mailpit|Nhận email xác minh trong môi trường local|
+|Infrastructure|Docker Compose|Khởi tạo các dịch vụ hỗ trợ|
 
-### 2.2 Các chức năng chính của sản phẩm (Product Functions)
-Ở mức tổng quan, hệ thống hỗ trợ:
+Trình duyệt gửi yêu cầu qua Frontend React. Frontend gọi REST API của Backend bằng JSON qua HTTPS. Backend xác thực, kiểm tra quyền, thực thi quy tắc nghiệp vụ và truy cập PostgreSQL. Trình duyệt không kết nối trực tiếp đến cơ sở dữ liệu.
 
-- Đăng ký, đăng nhập và quản lý hồ sơ người dùng.
-- Tạo tổ chức và quản lý thành viên, vai trò.
-- Quản lý chiến dịch, danh mục và bài dự thi.
-- Khám phá chiến dịch công khai, bình chọn và xem kết quả theo cấu hình.
-- Quản trị người dùng, tổ chức, chiến dịch và nhật ký kiểm toán.
+### 2.2. Các chức năng chính
 
-Chi tiết từng chức năng được mô tả tại Mục 3.
+|Module|Chức năng|
+|---|---|
+|Auth & Profile|Đăng ký, xác minh email, đăng nhập, đăng xuất và quản lý hồ sơ|
+|Organization & Members|Quản lý tổ chức, thành viên và vai trò|
+|Khám phá công khai|Xem chiến dịch và danh mục, tìm kiếm và lọc bài dự thi|
+|Campaign|Quản lý cấu hình và vòng đời chiến dịch|
+|Category & Entry|Quản lý danh mục và bài dự thi|
+|Voting|Ghi nhận và kiểm soát lượt bình chọn|
+|Leaderboard|Tính toán và hiển thị kết quả|
+|Platform Admin|Quản lý tài khoản, tài nguyên và nhật ký hệ thống|
 
-### 2.3 Đặc điểm người dùng và tác nhân (User Characteristics)
-Hệ thống có các tác nhân sau:
+### 2.3. Đặc điểm người dùng và tác nhân
 
-- **Khách truy cập (Visitor):** chưa đăng nhập; xem chiến dịch và nội dung được công khai.
-- **Người dùng bình chọn (Voter):** đã đăng nhập; có thể thực hiện các thao tác cá nhân và gửi bình chọn hợp lệ.
-- **Chủ sở hữu tổ chức (Organization Owner):** quản lý thông tin tổ chức, thành viên, vai trò và các chiến dịch thuộc tổ chức.
-- **Người tổ chức (Organizer):** quản lý chiến dịch, danh mục và bài dự thi theo quyền được cấp; không quản lý thành viên hoặc xóa tổ chức.
-- **Quản trị viên nền tảng (Platform Admin):** quản trị ở phạm vi toàn hệ thống, bao gồm tra cứu dữ liệu, xử lý trạng thái tài khoản và xem nhật ký kiểm toán.
+|Tác nhân|Quyền hạn|
+|---|---|
+|Visitor|Xem nội dung công khai, đăng ký, xác minh email và đăng nhập|
+|Voter|Quản lý hồ sơ, bình chọn, xem lịch sử bình chọn và bảng xếp hạng|
+|Owner|Quản lý tổ chức, thành viên, chiến dịch và bài dự thi|
+|Organizer|Quản lý chiến dịch, danh mục, bài dự thi và xem thống kê theo quyền|
+|Platform Admin|Quản lý tài khoản, tra cứu tài nguyên và nhật ký toàn nền tảng|
+|Mailpit|Nhận email xác minh trong môi trường kiểm thử|
 
-Một người dùng có thể đồng thời là Voter và thành viên của một hoặc nhiều tổ chức. Quyền thao tác trong tổ chức phụ thuộc vào tư cách thành viên và vai trò.
+Một tài khoản có thể vừa là Voter vừa là thành viên của nhiều tổ chức với các vai trò khác nhau. Quyền quản trị nền tảng và quyền quản trị tổ chức được kiểm tra độc lập.
 
-### 2.4 Môi trường vận hành (Operating Environment)
-- **Phía người dùng:** trình duyệt web hiện đại có hỗ trợ JavaScript và HTTPS trên máy tính hoặc thiết bị di động.
-- **Phía máy chủ:** môi trường có thể chạy ứng dụng Backend Java và Frontend React; cấu hình triển khai cụ thể được quy định trong tài liệu triển khai.
-- **Cơ sở dữ liệu:** PostgreSQL có hỗ trợ giao dịch và ràng buộc toàn vẹn dữ liệu.
-- **Giao tiếp:** Frontend và Backend trao đổi dữ liệu qua REST API, sử dụng JSON trên HTTPS.
-- **Môi trường triển khai:** phát triển, kiểm thử và vận hành sử dụng các cấu hình riêng; thông tin bí mật được cung cấp qua cấu hình môi trường, không lưu trong mã nguồn.
+### 2.4. Môi trường vận hành
 
-### 2.5 Giả định và phụ thuộc (Assumptions and Dependencies)
-- Người dùng có kết nối Internet và sử dụng trình duyệt tương thích.
-- Dịch vụ máy chủ và cơ sở dữ liệu sẵn sàng trong thời gian hệ thống hoạt động.
-- Hệ thống phụ thuộc vào dịch vụ gửi email để gửi liên kết xác minh đăng ký; người dùng cần truy cập được hộp thư đã đăng ký.
-- Cơ sở dữ liệu hỗ trợ giao dịch và ràng buộc duy nhất để đảm bảo tính nhất quán khi ghi nhận bình chọn.
-- Mọi thời điểm nghiệp vụ được xử lý và lưu trữ theo UTC.
-- Người dùng tự bảo vệ thông tin đăng nhập; hệ thống không xác minh một người ngoài đời chỉ sở hữu một tài khoản.
+Người dùng truy cập trên máy tính hoặc thiết bị di động bằng trình duyệt hỗ trợ JavaScript và HTTPS. Máy chủ chạy Backend Java và phục vụ Frontend React. Môi trường phát triển, kiểm thử và vận hành có cấu hình riêng. Các thông tin bí mật được cung cấp qua cấu hình môi trường.
 
-### 2.6 Ràng buộc (Constraints)
-- Phiên bản MVP sử dụng kiến trúc Modular Monolith: Backend Java được chia thành các mô-đun theo nghiệp vụ nhưng triển khai như một ứng dụng thống nhất; không triển khai Microservices.
-- Các quy tắc nghiệp vụ và quyền truy cập phải được kiểm tra tại Backend; Frontend chỉ hỗ trợ nhập liệu và hiển thị kết quả.
-- Lượt bình chọn yêu cầu người dùng đăng nhập; một người dùng không được bình chọn lặp lại cho cùng bài dự thi.
-- Dữ liệu bình chọn đã ghi nhận không được sửa, hủy hoặc chuyển nhượng trong MVP.
+|Dịch vụ|Địa chỉ mặc định trong môi trường local|
+|---|---|
+|Frontend|`http://localhost:5173`|
+|Backend|`http://localhost:8080`|
+|PostgreSQL|`localhost:5432`|
+|Mailpit SMTP|`localhost:1025`|
+|Mailpit Web UI|`http://localhost:8025`|
+|Swagger UI|`http://localhost:8080/swagger-ui.html`|
+|Health Check|`http://localhost:8080/api/health`|
+
+### 2.5. Giả định và phụ thuộc
+
+- Người dùng có kết nối mạng và trình duyệt tương thích.
+- Backend và PostgreSQL hoạt động ổn định.
+- Dịch vụ gửi email hoạt động và người dùng truy cập được hộp thư đã đăng ký.
+- Thời gian nghiệp vụ được xử lý và lưu trữ theo UTC.
+- PostgreSQL hỗ trợ giao dịch và ràng buộc duy nhất.
+- Người dùng chịu trách nhiệm bảo vệ thông tin đăng nhập.
+
+### 2.6. Ràng buộc hệ thống
+
+- Phiên bản MVP sử dụng kiến trúc Modular Monolith. Backend Java được chia thành các mô-đun theo nghiệp vụ và triển khai như một ứng dụng thống nhất.
+- Backend chịu trách nhiệm kiểm tra dữ liệu, xác thực, phân quyền và thực thi các quy tắc nghiệp vụ. Frontend chỉ hỗ trợ nhập liệu, tương tác và hiển thị kết quả.
+- Người dùng phải đăng nhập để bình chọn. Mỗi người dùng chỉ được bình chọn một lần cho mỗi bài dự thi.
+- Lượt bình chọn đã ghi nhận không được sửa, hủy hoặc chuyển nhượng trong MVP.
 - Thời gian xử lý bình chọn phải dựa trên thời gian UTC do Backend xác định.
-- MVP không bao gồm thanh toán, ứng dụng di động native, WebSocket hoặc bình chọn ẩn danh.
+- Các thao tác thay đổi dữ liệu liên quan phải đảm bảo tính nhất quán của giao dịch.
+- Thông tin xác thực và cấu hình bí mật không được công khai trong mã nguồn.
 
-### 2.7 Sơ đồ Use Case tổng quát
+<a id="usecase"></a>
 
-Sơ đồ dưới đây thể hiện các tác nhân và nhóm chức năng chính của hệ thống Let'sVote. Chi tiết từng yêu cầu được đặc tả tại các mục tương ứng ở Mục 3.
+### 2.7. Sơ đồ Use Case tổng quát
+
+**Khám phá, tài khoản và bình chọn**
 
 ```mermaid
 flowchart LR
-    Visitor["Khách truy cập<br/>(Visitor)"]
-    Voter["Người bình chọn<br/>(Voter)"]
-    Owner["Chủ sở hữu tổ chức<br/>(Organization Owner)"]
-    Organizer["Người tổ chức<br/>(Organizer)"]
-    Admin["Quản trị viên nền tảng<br/>(Platform Admin)"]
-
-    subgraph System["Hệ thống Let'sVote"]
-        direction TB
-
-        subgraph Public["Khám phá công khai"]
-            UC_Browse([Xem và tìm kiếm chiến dịch])
-            UC_Submissions([Xem bài dự thi])
-            UC_Results([Xem bảng xếp hạng và kết quả])
-        end
-
-        subgraph Account["Tài khoản"]
-            UC_Register([Đăng ký])
-            UC_VerifyEmail([Xác minh email])
-            UC_ResendVerification([Gửi lại email xác minh])
-            UC_Login([Đăng nhập])
-            UC_Logout([Đăng xuất])
-            UC_Profile([Quản lý hồ sơ và mật khẩu])
-            UC_Vote([Gửi bình chọn])
-        end
-
-        subgraph Organization["Quản lý tổ chức"]
-            UC_CreateOrg([Tạo tổ chức])
-            UC_ManageOrg([Cập nhật thông tin tổ chức])
-            UC_Members([Quản lý thành viên và vai trò])
-            UC_Campaign([Quản lý vòng đời chiến dịch])
-            UC_Content([Quản lý danh mục và bài dự thi])
-            UC_Stats([Xem thống kê tổ chức])
-        end
-
-        subgraph Administration["Quản trị nền tảng"]
-            UC_Inspect([Tra cứu người dùng, tổ chức, chiến dịch])
-            UC_Suspend([Đình chỉ / kích hoạt tài khoản])
-            UC_Audit([Tra cứu nhật ký kiểm toán])
-        end
+    G["Visitor"] --- Browse
+    V["Voter"] --- Browse
+    subgraph Public["VoteNow · Chức năng công khai"]
+        Browse(["Xem chiến dịch và danh mục, tìm và lọc bài dự thi"])
+        Board(["Xem bảng xếp hạng theo quyền"])
     end
-
-    Visitor --- UC_Browse
-    Visitor --- UC_Submissions
-    Visitor --- UC_Results
-    Visitor --- UC_Register
-    Visitor --- UC_VerifyEmail
-    Visitor --- UC_ResendVerification
-    Visitor --- UC_Login
-
-    Voter --- UC_Login
-    Voter --- UC_Logout
-    Voter --- UC_Profile
-    Voter --- UC_Vote
-    Voter --- UC_Browse
-    Voter --- UC_Submissions
-    Voter --- UC_Results
-
-    Owner --- UC_Login
-    Owner --- UC_Logout
-    Owner --- UC_CreateOrg
-    Owner --- UC_ManageOrg
-    Owner --- UC_Members
-    Owner --- UC_Campaign
-    Owner --- UC_Content
-    Owner --- UC_Stats
-
-    Organizer --- UC_Login
-    Organizer --- UC_Logout
-    Organizer --- UC_Campaign
-    Organizer --- UC_Content
-    Organizer --- UC_Stats
-
-    Admin --- UC_Login
-    Admin --- UC_Logout
-    Admin --- UC_Inspect
-    Admin --- UC_Suspend
-    Admin --- UC_Audit
+    subgraph Account["VoteNow · Tài khoản"]
+        Register(["Đăng ký"])
+        Verify(["Xác minh email"])
+        Resend(["Gửi lại email xác minh"])
+        Login(["Đăng nhập"])
+        Logout(["Đăng xuất"])
+        Profile(["Quản lý hồ sơ và đổi mật khẩu"])
+        Vote(["Bình chọn và xem lịch sử"])
+        Create(["Tạo tổ chức"])
+    end
+    G --- Board
+    G --- Register
+    G --- Verify
+    G --- Resend
+    G --- Login
+    V --- Board
+    V --- Logout
+    V --- Profile
+    V --- Vote
+    V --- Create
+    Register --- Mail["SMTP / Mailpit khi kiểm thử"]
+    Resend --- Mail
 ```
 
-## 3. Đặc tả yêu cầu chức năng chi tiết
+**Quản lý tổ chức và quản trị nền tảng**
 
-### 3.1 Quy ước và quy tắc kiểm tra dùng chung
+```mermaid
+flowchart LR
+    O["Owner"] --- Info
+    R["Organizer"] --- Manage
+    A["Platform Admin"] --- Lookup
+    subgraph Org["VoteNow · Tổ chức"]
+        Info(["Cập nhật tổ chức"])
+        Members(["Quản lý thành viên và vai trò"])
+        Manage(["Quản lý chiến dịch"])
+        Content(["Quản lý danh mục và bài dự thi"])
+        Stats(["Xem thống kê"])
+    end
+    subgraph Admin["VoteNow · Quản trị nền tảng"]
+        Lookup(["Tra cứu người dùng, tổ chức và chiến dịch"])
+        Status(["Đình chỉ hoặc kích hoạt tài khoản"])
+        Logs(["Tra cứu nhật ký kiểm toán"])
+    end
+    O --- Members
+    O --- Manage
+    O --- Content
+    O --- Stats
+    R --- Content
+    R --- Stats
+    A --- Status
+    A --- Logs
+```
 
-- Mọi dữ liệu đầu vào phải được kiểm tra tại Backend. Lỗi đầu vào không hợp lệ trả về thông báo gắn với trường hoặc thao tác tương ứng; không lưu thay đổi một phần.
-- Email được loại bỏ khoảng trắng ở đầu/cuối và chuẩn hóa không phân biệt chữ hoa/thường trước khi kiểm tra duy nhất. Email tối đa 254 ký tự và phải có cấu trúc địa chỉ email hợp lệ.
-- Mật khẩu dài từ 8 đến 64 ký tự; không tự động loại bỏ khoảng trắng trong mật khẩu. Không ghi mật khẩu, token hoặc thông tin xác thực vào nhật ký.
-- Tên hiển thị và tên tổ chức dài từ 2 đến 100 ký tự sau khi loại bỏ khoảng trắng ở đầu/cuối. Mô tả tổ chức là tùy chọn, tối đa 1.000 ký tự.
-- Vai trò thành viên chỉ nhận một trong các giá trị `Owner` hoặc `Organizer`.
-- Với các thao tác quản trị có lý do, lý do dài từ 10 đến 500 ký tự sau khi loại bỏ khoảng trắng ở đầu/cuối.
-- Đăng ký yêu cầu xác minh email. Tài khoản ở trạng thái `PendingVerification` cho đến khi liên kết xác minh hợp lệ được sử dụng; liên kết chỉ dùng một lần và hết hạn sau 24 giờ. Người dùng có thể yêu cầu gửi lại liên kết; liên kết mới làm mất hiệu lực liên kết cũ.
-- Tài khoản chưa xác minh không thể đăng nhập. Email không được thay đổi tại chức năng cập nhật hồ sơ; nếu cần đổi email, phải bổ sung luồng xác minh riêng.
+<a id="functions"></a>
 
-### 3.2 Định danh, xác thực và hồ sơ (Auth & Profile)
+## 3. Yêu cầu chức năng (Functional Requirements)
 
-#### FR-AUTH-01 — Đăng ký tài khoản
+<a id="validation"></a>
 
-**Tác nhân:** Khách truy cập.
+### 3.1. Quy tắc kiểm tra dữ liệu (Validation Rules)
 
-**Tiền điều kiện:**
+Backend phải kiểm tra dữ liệu trước khi thực hiện thao tác nghiệp vụ. Các yêu cầu không hợp lệ phải được từ chối và trả về thông báo lỗi phù hợp. Lỗi phải gắn với trường hoặc thao tác tương ứng. Hệ thống không lưu một phần thay đổi.
+
+Các trường văn bản bắt buộc được loại bỏ khoảng trắng đầu và cuối, không được để trống hoặc chứa ký tự điều khiển. Mô tả tùy chọn để trống được chuyển thành `null`. Mật khẩu được giữ nguyên khoảng trắng.
+
+#### 3.1.1. Auth & Profile
+
+|Trường dữ liệu|Bắt buộc|Quy tắc|
+|---|---|---|
+|`email`|Có|Tối đa 254 ký tự, đúng định dạng email, trim và chuyển thành chữ thường|
+|`password` khi đăng ký|Có|8–64 ký tự, không tự động trim|
+|`password` khi đăng nhập|Có|Không được null hoặc là chuỗi rỗng|
+|`displayName` khi đăng ký|Không|Nếu cung cấp giá trị không rỗng, dài 2–100 ký tự sau khi loại bỏ khoảng trắng đầu và cuối|
+|`displayName` khi cập nhật|Có|2–100 ký tự sau khi loại bỏ khoảng trắng đầu và cuối|
+|`currentPassword`|Có|Phải khớp mật khẩu hiện tại|
+|`newPassword`|Có|8–64 ký tự và khác mật khẩu hiện tại|
+|`token` xác minh|Có|Khớp tài khoản, chưa sử dụng, chưa bị vô hiệu hóa và chưa hết hạn|
+
+Nếu không nhập tên hiển thị khi đăng ký, hệ thống tự tạo tên từ email.
+
+**Regex kiểm tra email**
+
+```text
+^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$
+```
+
+#### 3.1.2. Organization & Members
+
+|Trường dữ liệu|Bắt buộc|Quy tắc|
+|---|---|---|
+|`name`|Có|2–100 ký tự sau khi loại bỏ khoảng trắng đầu và cuối|
+|`description`|Không|Tối đa 1.000 ký tự|
+|`role`|Có|`OWNER` hoặc `ORGANIZER`|
+|`userId` hoặc `email`|Có khi thêm thành viên|Tham chiếu tài khoản đã tồn tại, hoạt động và được xác minh|
+
+#### 3.1.3. Campaign
+
+|Trường dữ liệu|Bắt buộc khi tạo|Quy tắc|
+|---|---|---|
+|`title`|Có|3–120 ký tự|
+|`slug`|Có|1–80 ký tự, duy nhất trong Organization|
+|`description`|Không|Tối đa 5.000 ký tự|
+|`startAt`|Có|ISO 8601/RFC 3339 có `Z` hoặc độ lệch múi giờ|
+|`endAt`|Có|ISO 8601/RFC 3339 có `Z` hoặc độ lệch múi giờ và phải sau `startAt`|
+|`resultVisibility`|Không|`LIVE`, `AFTER_END`, `HIDDEN`. Mặc định `LIVE`|
+
+#### 3.1.4. Category & Entry
+
+|Đối tượng|Trường dữ liệu|Quy tắc|
+|---|---|---|
+|Category|`name`|Bắt buộc, 2–80 ký tự, duy nhất trong Campaign sau khi loại bỏ khoảng trắng đầu và cuối, không phân biệt hoa/thường|
+|Category|`description`|Tối đa 500 ký tự|
+|Category|`displayOrder`|Số nguyên không âm, mặc định 0|
+|Entry|`title`|Bắt buộc, 3–150 ký tự|
+|Entry|`slug`|Bắt buộc, 1–80 ký tự, duy nhất trong Campaign|
+|Entry|`description`|Tối đa 5.000 ký tự|
+|Entry|`mediaUrl`|Tối đa 2.048 ký tự, HTTPS và có host hợp lệ|
+|Entry|`categoryId`|Tùy chọn, phải thuộc Campaign tương ứng nếu được cung cấp|
+
+**Regex kiểm tra slug của Campaign và Entry**
+
+```text
+^[a-z0-9]+(?:-[a-z0-9]+)*$
+```
+
+Slug chỉ được chứa chữ thường ASCII, chữ số và dấu gạch nối. Không chấp nhận dấu gạch nối liên tiếp hoặc nằm ở đầu và cuối chuỗi.
+
+#### 3.1.5. Voting, Admin và quy tắc dùng chung
+
+|Trường dữ liệu|Quy tắc|
+|---|---|
+|`entryId`|Bắt buộc khi bình chọn, tham chiếu Entry tồn tại|
+|`campaignId`|Nếu cung cấp khi bình chọn, phải khớp Campaign của Entry|
+|`userId`|Nếu cung cấp khi bình chọn, phải khớp người dùng đang xác thực|
+|`reason`|10–500 ký tự sau khi loại bỏ khoảng trắng đầu và cuối, bắt buộc khi Admin thay đổi trạng thái tài khoản|
+|`status` của tài khoản khi quản trị|`ACTIVE` hoặc `SUSPENDED`|
+|`page`|Số nguyên từ 1 trở lên|
+|`size`|Số nguyên từ 1 đến 100|
+|`q`|Từ khóa tìm kiếm tối đa 100 ký tự|
+|`from`, `to`|Có múi giờ hợp lệ và `from <= to` nếu cung cấp cả hai|
+
+<a id="auth"></a>
+
+### 3.2. Định danh, xác thực và hồ sơ (Auth & Profile)
+
+#### FR-AUTH-01 — Đăng ký và xác minh email
+
+**Tác nhân** · Visitor.
+
+**Tiền điều kiện**
+
 - Người dùng chưa đăng nhập.
-- Đăng ký mới: email chưa được sử dụng bởi tài khoản khác.
-- Gửi lại liên kết: tài khoản tương ứng đang ở trạng thái `PendingVerification`.
+- Email đăng ký chưa tồn tại đối với trường hợp tạo tài khoản mới.
 
-**Luồng chính:**
+**Luồng chính**
+
+1. Người dùng nhập email, mật khẩu và tên hiển thị nếu có.
+2. Backend kiểm tra dữ liệu theo mục 3.1.1.
+3. Hệ thống băm mật khẩu đăng ký bằng bcrypt với cost 12 theo NFR-SEC.
+4. Hệ thống tạo tài khoản ở trạng thái `PENDING_VERIFICATION`.
+5. Hệ thống tạo token khó đoán có hiệu lực 24 giờ và gửi liên kết xác minh qua SMTP.
+6. Trong môi trường local, người dùng mở Mailpit để nhận email.
+7. Người dùng mở liên kết xác minh.
+8. Backend kiểm tra token và cập nhật tài khoản sang `ACTIVE`.
+9. Hệ thống thông báo xác minh thành công.
+
+**Luồng gửi lại liên kết**
+
+1. Người dùng nhập email đã đăng ký.
+2. Backend kiểm tra trạng thái tài khoản.
+3. Nếu tài khoản đang ở trạng thái `PENDING_VERIFICATION`, hệ thống vô hiệu hóa các token xác minh cũ, phát hành token mới và gửi lại email.
+4. Hệ thống trả thông báo chung để tránh tiết lộ thông tin tài khoản.
+
+**Luồng phụ và ngoại lệ**
+
+|Trường hợp|Kết quả|
+|---|---|
+|Email hoặc mật khẩu không hợp lệ|Từ chối và trả lỗi validation|
+|Email đã tồn tại|Không tạo tài khoản trùng, trả thông báo chung|
+|Không thể tạo tài khoản hoặc token|Hủy toàn bộ giao dịch, không để lại tài khoản hoặc token dở dang|
+|Gửi email lần đầu thất bại|Giữ tài khoản ở `PENDING_VERIFICATION` và cho phép gửi lại|
+|Token sai, hết hạn, đã dùng hoặc bị vô hiệu hóa|Trả `400 INVALID_TOKEN`. Tài khoản còn chờ xác minh có thể yêu cầu liên kết mới|
+|Không lưu được trạng thái xác minh|Giữ `PENDING_VERIFICATION` và cho phép thử lại bằng liên kết còn hiệu lực|
+|Email gửi lại không thuộc tài khoản đang chờ xác minh|Trả thông báo chung và không gửi email|
+|Không gửi được email mới|Tài khoản vẫn chờ xác minh, liên kết cũ đã mất hiệu lực. Người dùng có thể yêu cầu gửi lại sau|
+
+**Hậu điều kiện**
+
+- Tài khoản chưa xác minh không được đăng nhập.
+- Token xác minh chỉ được sử dụng một lần.
+- Token hết hiệu lực tại đúng thời điểm hết hạn.
+- Tài khoản đã xác minh được cập nhật thời điểm xác minh email và chuyển sang `ACTIVE`.
+
+**API liên quan**
+
+|Method|Endpoint|Thành công|
+|---|---|---|
+|POST|`/api/v1/auth/register`|`202 Accepted`|
+|POST|`/api/v1/auth/verify-email`|`200 OK`|
+|GET|`/api/v1/auth/verify-email`|`200 OK`|
+|POST|`/api/v1/auth/resend-verification`|`202 Accepted`|
+
+#### FR-AUTH-02 — Đăng nhập, đăng xuất và giới hạn đăng nhập
+
+**Tác nhân** · Visitor, người dùng đã đăng nhập.
+
+**Tiền điều kiện** · Tài khoản đã xác minh email và đang hoạt động để đăng nhập thành công. Đăng xuất áp dụng cho phiên hiện tại.
+
+**Luồng chính**
+
 1. Người dùng nhập email và mật khẩu.
-2. Hệ thống kiểm tra định dạng email, tính duy nhất của email và chính sách mật khẩu.
-3. Hệ thống băm mật khẩu bằng thuật toán an toàn, tạo tài khoản ở trạng thái `PendingVerification` và phát hành liên kết xác minh dùng một lần, có hiệu lực 24 giờ. Token phải khó đoán và không được ghi vào log.
-4. Hệ thống gửi liên kết xác minh đến email đăng ký và thông báo người dùng cần xác minh để kích hoạt tài khoản.
-5. Người dùng mở liên kết xác minh.
-6. Hệ thống kiểm tra liên kết chưa hết hạn, chưa được sử dụng và thuộc tài khoản đang chờ xác minh; sau đó đánh dấu email đã xác minh và chuyển tài khoản sang trạng thái hoạt động.
-7. Hệ thống thông báo xác minh thành công.
+2. Backend chuẩn hóa email và kiểm tra giới hạn đăng nhập.
+3. Backend kiểm tra thông tin đăng nhập và trạng thái tài khoản. Nếu thông tin sai, hệ thống ghi nhận lần thất bại theo email đã chuẩn hóa.
+4. Nếu thông tin hợp lệ và tài khoản đủ điều kiện, hệ thống tạo phiên xác thực và trả access token.
+5. Khi người dùng đăng xuất, hệ thống vô hiệu hóa phiên hiện tại.
 
-**Luồng gửi lại liên kết xác minh:**
-1. Người dùng yêu cầu gửi lại và nhập email đăng ký.
-2. Nếu tài khoản đang ở trạng thái `PendingVerification`, hệ thống phát hành liên kết mới, vô hiệu hóa liên kết cũ và gửi email mới.
-3. Hệ thống luôn trả cùng một thông báo chung, không tiết lộ email có tài khoản hay trạng thái tài khoản hay không.
+**Quy định giới hạn đăng nhập**
 
-**Luồng phụ / Ngoại lệ:**
-- 2a. Email hoặc mật khẩu không hợp lệ: hệ thống trả lỗi tương ứng và không tạo tài khoản.
-- 2b. Email đã được đăng ký: hệ thống không tạo tài khoản trùng; phản hồi không tiết lộ trạng thái tài khoản. Người dùng có thể dùng luồng gửi lại liên kết xác minh.
-- 3a. Không thể tạo tài khoản hoặc liên kết xác minh: hệ thống báo lỗi và không để lại tài khoản hoặc token ở trạng thái dở dang.
-- 4a. Không gửi được email: tài khoản tiếp tục ở trạng thái `PendingVerification`; người dùng có thể yêu cầu gửi lại liên kết.
-- 5a. Liên kết sai, hết hạn hoặc đã sử dụng: hệ thống từ chối xác minh và không kích hoạt tài khoản; người dùng có thể yêu cầu liên kết mới nếu tài khoản vẫn chờ xác minh.
-- 6a. Không thể lưu trạng thái xác minh: tài khoản vẫn ở trạng thái `PendingVerification`; hệ thống báo lỗi và cho phép thử lại bằng liên kết còn hiệu lực.
-- Gửi lại 2a. Email không thuộc tài khoản đang chờ xác minh hoặc tài khoản đã hoạt động: vẫn trả thông báo chung như luồng gửi lại thành công; không gửi email.
-- Gửi lại 2b. Không gửi được email mới: tài khoản vẫn ở trạng thái `PendingVerification`; liên kết cũ đã bị vô hiệu hóa, người dùng có thể yêu cầu gửi lại sau.
+|Thuộc tính|Quy định|
+|---|---|
+|Đối tượng giới hạn|Email đã chuẩn hóa|
+|Số lần thất bại tối đa|5 lần|
+|Cửa sổ thời gian|900 giây, tương đương 15 phút|
+|Cơ chế|Cửa sổ thời gian trượt|
+|Lần bắt đầu bị chặn|Lần thứ 6 khi vẫn còn đủ 5 lần thất bại trong cửa sổ|
+|HTTP Status|`429 Too Many Requests`|
+|Error Code|`LOGIN_RATE_LIMITED`|
+|Response Header|`Retry-After`|
 
-**Hậu điều kiện:**
-- Trước khi xác minh: tài khoản tồn tại ở trạng thái `PendingVerification`, không thể đăng nhập hoặc thực hiện thao tác cần xác thực.
-- Xác minh thành công: email được xác minh và tài khoản chuyển sang trạng thái hoạt động.
-- Thất bại khi tạo tài khoản: không tạo tài khoản hoặc liên kết xác minh dở dang; chỉ giá trị băm của mật khẩu được lưu.
+**Luồng phụ và ngoại lệ**
 
-**Quy tắc kiểm tra đầu vào:**
-- Email bắt buộc, đúng cấu trúc địa chỉ email, tối đa 254 ký tự.
-- Mật khẩu bắt buộc, dài 8–64 ký tự.
-- Token xác minh phải khớp tài khoản, chưa được sử dụng và chưa quá 24 giờ kể từ lúc phát hành.
-- Email trong yêu cầu gửi lại phải được chuẩn hóa và kiểm tra theo cùng quy tắc email đăng ký.
-- Khi gửi lại, liên kết mới vô hiệu hóa mọi liên kết xác minh trước đó của tài khoản.
+|Tình huống|Phản hồi|
+|---|---|
+|Email không tồn tại hoặc sai mật khẩu lần 1–5|`401 INVALID_CREDENTIALS`. Thông báo chung không tiết lộ tài khoản có tồn tại hay không.|
+|Đăng nhập lần thứ 6 khi đang bị giới hạn|`429 LOGIN_RATE_LIMITED`|
+|Nhập đúng mật khẩu trong thời gian bị giới hạn|`429 LOGIN_RATE_LIMITED`|
+|Tài khoản chưa xác minh, mật khẩu đúng|`403 EMAIL_NOT_VERIFIED`. Cho phép yêu cầu gửi lại liên kết|
+|Tài khoản bị đình chỉ, mật khẩu đúng|`403 ACCOUNT_SUSPENDED`|
+|Đăng xuất khi phiên đã hết hạn hoặc bị vô hiệu hóa|Xác nhận phiên không còn hiệu lực, không tạo phiên mới|
 
-#### FR-AUTH-02 — Đăng nhập và đăng xuất
+**Thông báo khi vượt giới hạn đăng nhập**
 
-**Tác nhân:** Khách truy cập; người dùng đã đăng nhập khi đăng xuất.
+> Too many failed login attempts. Please try again later.
 
-**Tiền điều kiện:**
-- Đăng nhập: tài khoản đã tồn tại, email đã xác minh và tài khoản không bị đình chỉ.
-- Đăng xuất: người dùng có phiên đăng nhập hợp lệ.
-
-**Luồng chính:**
-1. Đăng nhập: người dùng nhập email và mật khẩu.
-2. Hệ thống tìm tài khoản, kiểm tra trạng thái và so sánh mật khẩu với giá trị băm đã lưu.
-3. Hệ thống tạo phiên xác thực và thông báo đăng nhập thành công.
-4. Đăng xuất: người dùng yêu cầu đăng xuất.
-5. Hệ thống vô hiệu hóa phiên hiện tại và xác nhận đăng xuất.
-
-**Luồng phụ / Ngoại lệ:**
-- 2a. Email hoặc mật khẩu không đúng: hệ thống từ chối đăng nhập với thông báo chung, không tiết lộ tài khoản nào tồn tại.
-- 2b. Tài khoản bị đình chỉ: hệ thống từ chối đăng nhập.
-- 2c. Tài khoản chưa xác minh email: hệ thống từ chối đăng nhập và cho phép yêu cầu gửi lại liên kết xác minh.
-- 5a. Phiên đã hết hạn hoặc đã bị vô hiệu hóa: hệ thống xác nhận phiên không còn hiệu lực; không tạo phiên mới.
-
-**Hậu điều kiện:**
-- Đăng nhập thành công tạo phiên xác thực gắn với tài khoản.
-- Đăng xuất thành công khiến phiên hiện tại không thể tiếp tục được sử dụng.
-
-**Quy tắc kiểm tra đầu vào:**
-- Email bắt buộc, đúng cấu trúc và tối đa 254 ký tự.
-- Mật khẩu bắt buộc; không tự động cắt hoặc chuẩn hóa khoảng trắng.
+**Hậu điều kiện** · Mỗi lần thất bại hết hiệu lực độc lập khi đủ 900 giây. Đăng nhập thành công sẽ xóa lịch sử thất bại của email tương ứng. Phiên gắn với tài khoản và hết hiệu lực sau khi đăng xuất.
 
 #### FR-AUTH-03 — Xem và cập nhật hồ sơ cá nhân
 
-**Tác nhân:** Người dùng đã đăng nhập.
+**Tác nhân** · Người dùng đã đăng nhập.
 
-**Tiền điều kiện:**
-- Người dùng có phiên xác thực hợp lệ.
-- Hồ sơ thuộc về chính tài khoản đang đăng nhập.
+**Tiền điều kiện** · Phiên hợp lệ và hồ sơ thuộc tài khoản đang đăng nhập.
 
-**Luồng chính:**
+**Luồng chính**
+
 1. Người dùng yêu cầu xem hồ sơ.
 2. Hệ thống trả về các trường hồ sơ được phép hiển thị, không bao gồm mật khẩu hoặc giá trị xác thực.
 3. Người dùng cập nhật tên hiển thị.
 4. Hệ thống kiểm tra dữ liệu, lưu thay đổi và trả về hồ sơ mới.
 
-**Luồng phụ / Ngoại lệ:**
-- 2a. Phiên không hợp lệ: hệ thống từ chối với lỗi chưa xác thực.
-- 3a. Người dùng gửi trường không được phép sửa, bao gồm email hoặc trạng thái tài khoản: hệ thống từ chối thay đổi trường đó.
-- 4a. Tên hiển thị không hợp lệ: hệ thống trả lỗi và giữ nguyên hồ sơ cũ.
+**Luồng phụ và ngoại lệ**
 
-**Hậu điều kiện:**
-- Thành công: chỉ các trường được phép cập nhật được lưu.
-- Thất bại: hồ sơ không thay đổi.
+|Tình huống|Xử lý của hệ thống|
+|---|---|
+|Phiên không hợp lệ|Hệ thống từ chối với lỗi chưa xác thực.|
+|Gửi trường không được phép sửa, bao gồm email, quyền hoặc trạng thái tài khoản|Từ chối thay đổi trường đó.|
+|Tên hiển thị không hợp lệ|Hệ thống trả lỗi và giữ nguyên hồ sơ cũ.|
 
-**Quy tắc kiểm tra đầu vào:**
-- Tên hiển thị bắt buộc, dài 2–100 ký tự sau khi loại bỏ khoảng trắng đầu/cuối.
-- Không chấp nhận nội dung chỉ gồm khoảng trắng hoặc ký tự điều khiển.
+**Hậu điều kiện** · Chỉ tên hiển thị hợp lệ được cập nhật. Khi thất bại, hồ sơ giữ nguyên.
 
 #### FR-AUTH-04 — Đổi mật khẩu
 
-**Tác nhân:** Người dùng đã đăng nhập.
+**Tác nhân** · Người dùng đã đăng nhập.
 
-**Tiền điều kiện:**
-- Người dùng có phiên xác thực hợp lệ.
-- Tài khoản đang hoạt động.
+**Tiền điều kiện** · Tài khoản đang hoạt động và có phiên hợp lệ.
 
-**Luồng chính:**
+**Luồng chính**
+
 1. Người dùng nhập mật khẩu hiện tại và mật khẩu mới.
 2. Hệ thống xác minh mật khẩu hiện tại.
 3. Hệ thống kiểm tra mật khẩu mới theo chính sách chung.
 4. Hệ thống băm và lưu mật khẩu mới.
 5. Hệ thống vô hiệu hóa các phiên đăng nhập khác của tài khoản và thông báo thành công.
 
-**Luồng phụ / Ngoại lệ:**
-- 2a. Mật khẩu hiện tại không đúng: hệ thống từ chối và không thay đổi mật khẩu.
-- 3a. Mật khẩu mới không đạt chính sách: hệ thống trả lỗi tại trường mật khẩu mới.
-- 4a. Không thể lưu mật khẩu: hệ thống báo lỗi và giữ mật khẩu cũ.
+**Luồng phụ và ngoại lệ**
 
-**Hậu điều kiện:**
-- Thành công: mật khẩu mới có hiệu lực; các phiên khác bị vô hiệu hóa.
-- Thất bại: mật khẩu cũ tiếp tục có hiệu lực.
+|Tình huống|Xử lý của hệ thống|
+|---|---|
+|Mật khẩu hiện tại không đúng|Hệ thống từ chối và không thay đổi mật khẩu.|
+|Mật khẩu mới không hợp lệ hoặc trùng mật khẩu hiện tại|Trả lỗi tại trường mật khẩu mới.|
+|Không thể lưu mật khẩu|Hệ thống báo lỗi và giữ mật khẩu cũ.|
 
-**Quy tắc kiểm tra đầu vào:**
-- Mật khẩu hiện tại và mật khẩu mới đều bắt buộc.
-- Mật khẩu mới dài 8–64 ký tự và không được giống mật khẩu hiện tại.
+**Hậu điều kiện** · Mật khẩu mới có hiệu lực và các phiên khác bị thu hồi. Nếu thất bại, mật khẩu cũ tiếp tục có hiệu lực.
 
 #### FR-AUTH-05 — Chặn tài khoản bị đình chỉ
 
-**Tác nhân:** Người dùng có tài khoản bị đình chỉ; hệ thống xác thực.
+**Tác nhân** · Người dùng có tài khoản bị đình chỉ và hệ thống xác thực.
 
-**Tiền điều kiện:**
-- Tài khoản ở trạng thái `Suspended`.
-- Người dùng thử đăng nhập hoặc gọi thao tác yêu cầu tài khoản hoạt động, bao gồm gửi bình chọn.
+**Tiền điều kiện** · Tài khoản ở trạng thái `SUSPENDED` và người dùng thử đăng nhập hoặc thực hiện thao tác cần xác thực.
 
-**Luồng chính:**
+**Luồng chính**
+
 1. Hệ thống nhận yêu cầu đăng nhập hoặc yêu cầu cần xác thực.
-2. Hệ thống kiểm tra trạng thái tài khoản ở Backend.
+2. Backend kiểm tra trạng thái tài khoản trên mỗi yêu cầu, không dựa vào trạng thái do Client cung cấp.
 3. Hệ thống từ chối yêu cầu và không thực hiện thao tác nghiệp vụ.
 4. Hệ thống vô hiệu hóa phiên đang hoạt động của tài khoản nếu phát hiện trạng thái đình chỉ.
 
-**Luồng phụ / Ngoại lệ:**
-- 2a. Không tìm thấy tài khoản hoặc phiên không hợp lệ: hệ thống từ chối theo quy tắc xác thực chung.
-- 4a. Phiên đã bị vô hiệu hóa: tiếp tục từ chối yêu cầu; không phát sinh thay đổi dữ liệu.
-- Người dùng vẫn có thể truy cập nội dung công khai không yêu cầu đăng nhập.
+**Luồng phụ và ngoại lệ**
 
-**Hậu điều kiện:**
-- Không có phiên mới hoặc lượt bình chọn nào được tạo cho tài khoản bị đình chỉ.
-- Dữ liệu nghiệp vụ hiện có của tài khoản không bị xóa.
+|Tình huống|Xử lý của hệ thống|
+|---|---|
+|Không tìm thấy tài khoản hoặc phiên không hợp lệ|Hệ thống từ chối theo quy tắc xác thực chung.|
+|Phiên đã bị vô hiệu hóa|Tiếp tục từ chối yêu cầu. Không phát sinh thay đổi dữ liệu.|
+|Truy cập nội dung công khai|Cho phép xem nội dung không yêu cầu đăng nhập.|
 
-**Quy tắc kiểm tra đầu vào:**
-- Trạng thái tài khoản phải được đọc từ nguồn dữ liệu Backend, không tin trạng thái gửi từ Client.
-- Mọi thao tác cần tài khoản hoạt động phải kiểm tra trạng thái; không chỉ kiểm tra tại thời điểm đăng nhập.
+**Hậu điều kiện** · Không tạo phiên mới hoặc Vote mới. Dữ liệu và các Vote đã ghi nhận được bảo toàn.
 
-### 3.3 Tổ chức và thành viên (Organization & Members)
+<a id="org"></a>
+
+### 3.3. Tổ chức và thành viên (Organization & Members)
+
+**Quy tắc phân quyền**
+
+|Chức năng|Owner|Organizer|
+|---|---|---|
+|Xem thông tin tổ chức của mình|Có|Có|
+|Cập nhật thông tin tổ chức|Có|Không|
+|Quản lý thành viên|Có|Không|
+|Quản lý chiến dịch|Có|Có|
+|Quản lý danh mục và bài dự thi|Có|Có|
+|Xem thống kê chiến dịch|Có|Có|
 
 #### FR-ORG-01 — Tạo tổ chức
 
-**Tác nhân:** Người dùng đã đăng nhập.
+**Tác nhân** · Người dùng đã đăng nhập.
 
-**Tiền điều kiện:**
-- Người dùng có phiên xác thực hợp lệ và tài khoản đang hoạt động.
+**Tiền điều kiện** · Người dùng có phiên xác thực hợp lệ và tài khoản đang hoạt động.
 
-**Luồng chính:**
+**Luồng chính**
+
 1. Người dùng nhập tên tổ chức và mô tả tùy chọn.
 2. Hệ thống kiểm tra dữ liệu đầu vào.
 3. Hệ thống tạo tổ chức và thực hiện gán người tạo làm Owner theo FR-ORG-02 trong cùng giao dịch.
 4. Hệ thống trả thông tin tổ chức vừa tạo.
 
-**Luồng phụ / Ngoại lệ:**
-- 2a. Tên hoặc mô tả không hợp lệ: hệ thống báo lỗi và không tạo tổ chức.
-- 3a. Không thể tạo tổ chức hoặc tư cách Owner: hệ thống hủy toàn bộ giao dịch, không để lại tổ chức chưa có Owner.
+**Luồng phụ và ngoại lệ**
 
-**Hậu điều kiện:**
-- Thành công: tổ chức tồn tại và người tạo là Owner.
-- Thất bại: không phát sinh tổ chức hoặc tư cách thành viên dở dang.
+|Tình huống|Xử lý của hệ thống|
+|---|---|
+|Tên hoặc mô tả không hợp lệ|Hệ thống báo lỗi và không tạo tổ chức.|
+|Không thể tạo tổ chức hoặc tư cách Owner|Hệ thống hủy toàn bộ giao dịch, không để lại tổ chức chưa có Owner.|
 
-**Quy tắc kiểm tra đầu vào:**
-- Tên tổ chức bắt buộc, dài 2–100 ký tự.
-- Mô tả tùy chọn, tối đa 1.000 ký tự.
+**Hậu điều kiện** · Tổ chức và tư cách Owner của người tạo được lưu cùng nhau hoặc cùng bị hủy.
 
 #### FR-ORG-02 — Gán Owner cho người tạo
 
-**Tác nhân:** Hệ thống; được kích hoạt khi tạo tổ chức thành công.
+**Tác nhân** · Hệ thống trong giao dịch FR-ORG-01.
 
-**Tiền điều kiện:**
-- Yêu cầu tạo tổ chức hợp lệ.
-- Người tạo là người dùng đã xác thực và đang hoạt động.
+**Tiền điều kiện** · Yêu cầu tạo tổ chức hợp lệ. Tổ chức vừa được tạo trong giao dịch và người tạo đã xác thực, đang hoạt động.
 
-**Luồng chính:**
+**Luồng chính**
+
 1. Hệ thống tạo bản ghi thành viên liên kết người tạo với tổ chức mới.
-2. Hệ thống gán vai trò `Owner`.
+2. Hệ thống gán `OWNER` cho người tạo. Client không được tự chọn vai trò này.
 3. Hệ thống xác nhận việc tạo tổ chức và tư cách Owner trong cùng giao dịch.
 
-**Luồng phụ / Ngoại lệ:**
-- 1a. Bản ghi thành viên không thể được tạo: hệ thống rollback việc tạo tổ chức.
-- 2a. Vai trò không hợp lệ: hệ thống rollback toàn bộ giao dịch.
+**Luồng phụ và ngoại lệ**
 
-**Hậu điều kiện:**
-- Mỗi tổ chức mới có ít nhất một thành viên là Owner.
-- Không tạo được tổ chức mới mà không có Owner.
+|Tình huống|Xử lý của hệ thống|
+|---|---|
+|Bản ghi thành viên không thể được tạo|Hệ thống hủy việc tạo tổ chức.|
+|Vai trò không hợp lệ|Hệ thống hủy toàn bộ giao dịch.|
 
-**Quy tắc kiểm tra đầu vào:**
-- Tổ chức và người dùng phải tồn tại.
-- Vai trò được gán phải là `Owner`; Client không được tự chọn vai trò cho người tạo.
+**Hậu điều kiện** · Mỗi tổ chức mới có ít nhất một Owner.
 
 #### FR-ORG-03 — Cập nhật thông tin tổ chức
 
-**Tác nhân:** Organization Owner.
+**Tác nhân** · Owner.
 
-**Tiền điều kiện:**
-- Người dùng đã đăng nhập.
-- Người dùng là Owner của tổ chức cần cập nhật.
+**Tiền điều kiện** · Người dùng đã đăng nhập và là Owner của tổ chức cần sửa.
 
-**Luồng chính:**
+**Luồng chính**
+
 1. Owner chọn tổ chức và gửi thông tin cần cập nhật.
 2. Hệ thống xác minh tư cách Owner tại Backend.
 3. Hệ thống kiểm tra tên và mô tả.
 4. Hệ thống lưu thay đổi và trả thông tin mới.
 
-**Luồng phụ / Ngoại lệ:**
-- 2a. Người dùng không phải Owner: hệ thống từ chối, không thay đổi dữ liệu.
-- 3a. Dữ liệu không hợp lệ: hệ thống trả lỗi tương ứng.
-- Tổ chức không tồn tại hoặc không thuộc phạm vi truy cập: hệ thống từ chối yêu cầu.
+**Luồng phụ và ngoại lệ**
 
-**Hậu điều kiện:**
-- Thành công: chỉ các trường hợp lệ được phép sửa của tổ chức được cập nhật.
-- Thất bại: thông tin tổ chức được giữ nguyên.
+|Tình huống|Xử lý của hệ thống|
+|---|---|
+|Người dùng không phải Owner|Hệ thống từ chối, không thay đổi dữ liệu.|
+|Dữ liệu không hợp lệ|Hệ thống trả lỗi tương ứng.|
+|Tổ chức không tồn tại hoặc không thuộc phạm vi truy cập|Hệ thống từ chối yêu cầu.|
+|Client yêu cầu đổi ID tổ chức, chủ sở hữu hệ thống hoặc dữ liệu kiểm toán|Từ chối thay đổi những trường này.|
 
-**Quy tắc kiểm tra đầu vào:**
-- Tên tổ chức bắt buộc, dài 2–100 ký tự.
-- Mô tả tùy chọn, tối đa 1.000 ký tự.
-- Không cho phép Client thay đổi ID tổ chức, chủ sở hữu hệ thống hoặc dữ liệu kiểm toán.
+**Hậu điều kiện** · Chỉ các trường hợp lệ được cập nhật. Nếu thất bại, thông tin tổ chức giữ nguyên.
 
 #### FR-ORG-04 — Quản lý thành viên và vai trò
 
-**Tác nhân:** Organization Owner.
+**Tác nhân** · Owner.
 
-**Tiền điều kiện:**
-- Người dùng đã đăng nhập và là Owner của tổ chức.
-- Tài khoản được thêm vào tổ chức đã đăng ký trong hệ thống; MVP không gửi lời mời qua email.
+**Tiền điều kiện** · Người dùng đã đăng nhập và là Owner của tổ chức.
 
-**Luồng chính:**
+**Luồng chính**
+
 1. Owner chọn thao tác thêm thành viên, xóa thành viên hoặc đổi vai trò.
 2. Hệ thống xác minh Owner và kiểm tra thành viên mục tiêu.
-3. Khi thêm, Owner chọn tài khoản đã tồn tại và vai trò `Owner` hoặc `Organizer`.
-4. Khi xóa, hệ thống gỡ tư cách thành viên của tài khoản mục tiêu.
-5. Khi đổi vai trò, hệ thống cập nhật vai trò thành viên.
-6. Hệ thống lưu thay đổi và thông báo kết quả.
+3. Khi thêm, Owner xác định tài khoản có sẵn bằng `userId` hoặc `email` và chọn `OWNER` hoặc `ORGANIZER`. Hệ thống không gửi lời mời tạo tài khoản.
+4. Khi đổi vai trò, hệ thống cập nhật vai trò thành viên.
+5. Khi xóa, hệ thống gỡ tư cách thành viên của tài khoản mục tiêu.
+6. Hệ thống lưu thay đổi, ghi nhật ký thay đổi vai trò theo FR-ADMIN-01 và thông báo kết quả.
 
-**Luồng phụ / Ngoại lệ:**
-- 2a. Người thực hiện không phải Owner: hệ thống từ chối.
-- 3a. Tài khoản mục tiêu không tồn tại, đã là thành viên hoặc đang bị đình chỉ: hệ thống từ chối thêm.
-- 4a. Thao tác sẽ xóa hoặc hạ quyền Owner cuối cùng: hệ thống từ chối để tổ chức không mất Owner.
-- 5a. Vai trò không thuộc danh sách cho phép: hệ thống từ chối.
-- 6a. Thay đổi thất bại: giữ nguyên tư cách và vai trò hiện tại.
+**Luồng phụ và ngoại lệ**
 
-**Hậu điều kiện:**
-- Thành công: tư cách thành viên hoặc vai trò được cập nhật theo đúng yêu cầu.
-- Mọi thay đổi vai trò được ghi nhật ký kiểm toán theo FR-ADMIN-01.
+|Tình huống|Xử lý của hệ thống|
+|---|---|
+|Người thực hiện không phải Owner|Hệ thống từ chối.|
+|Tài khoản không tồn tại, chưa xác minh, bị đình chỉ hoặc đã là thành viên|Từ chối thêm thành viên.|
+|Xóa hoặc hạ quyền Owner đang hoạt động cuối cùng|Từ chối để tổ chức luôn còn Owner hoạt động.|
+|Vai trò không thuộc danh sách cho phép|Hệ thống từ chối.|
+|Không lưu được thay đổi hoặc nhật ký bắt buộc|Hủy giao dịch và giữ nguyên tư cách thành viên cùng vai trò hiện tại.|
 
-**Quy tắc kiểm tra đầu vào:**
-- Tài khoản mục tiêu phải là tài khoản đã tồn tại; không nhận địa chỉ email để gửi lời mời.
-- Vai trò chỉ nhận `Owner` hoặc `Organizer`.
-- Tổ chức phải luôn còn ít nhất một Owner đang hoạt động.
+**Hậu điều kiện** · Tư cách thành viên và vai trò phản ánh thao tác đã xác nhận. Tổ chức luôn còn ít nhất một Owner đang hoạt động.
 
 #### FR-ORG-05 — Kiểm soát truy cập dữ liệu tổ chức
 
-**Tác nhân:** Người dùng đã đăng nhập; Backend kiểm tra quyền.
+**Tác nhân** · Người dùng và Backend.
 
-**Tiền điều kiện:**
-- Người dùng gửi yêu cầu truy cập dữ liệu quản trị thuộc một tổ chức.
+**Tiền điều kiện** · Người dùng gửi yêu cầu truy cập dữ liệu quản trị thuộc một tổ chức.
 
-**Luồng chính:**
+**Luồng chính**
+
 1. Backend xác thực người dùng.
-2. Backend kiểm tra người dùng có tư cách thành viên của đúng tổ chức và vai trò cần thiết cho thao tác hay không.
+2. Với mỗi yêu cầu, Backend kiểm tra ID tổ chức, tư cách thành viên và vai trò cần thiết từ dữ liệu hệ thống.
 3. Nếu đủ quyền, Backend thực hiện thao tác và chỉ trả dữ liệu thuộc phạm vi tổ chức đó.
 
-**Luồng phụ / Ngoại lệ:**
-- 1a. Chưa đăng nhập hoặc phiên không hợp lệ: từ chối với lỗi chưa xác thực.
-- 2a. Không phải thành viên hoặc không đủ vai trò: từ chối với lỗi không đủ quyền; không trả dữ liệu quản trị của tổ chức.
-- 2b. Tổ chức không tồn tại: từ chối yêu cầu; không thực hiện thay đổi dữ liệu.
+**Luồng phụ và ngoại lệ**
 
-**Hậu điều kiện:**
-- Thành công: thao tác chỉ ảnh hưởng dữ liệu thuộc tổ chức được cấp quyền.
-- Thất bại: dữ liệu không bị đọc hoặc thay đổi trái phép.
+|Tình huống|Xử lý của hệ thống|
+|---|---|
+|Chưa đăng nhập hoặc phiên không hợp lệ|Từ chối với lỗi chưa xác thực.|
+|Không phải thành viên hoặc không đủ vai trò|Từ chối với lỗi không đủ quyền. Không trả dữ liệu quản trị của tổ chức.|
+|Tổ chức không tồn tại|Từ chối yêu cầu. Không thực hiện thay đổi dữ liệu.|
+|Xem nội dung công khai|Áp dụng quy tắc công khai, không cấp quyền truy cập dữ liệu quản trị.|
 
-**Quy tắc kiểm tra đầu vào:**
-- ID tổ chức lấy từ yêu cầu phải được kiểm tra quyền ở Backend trên mọi thao tác.
-- Không tin ID tổ chức, vai trò hoặc tư cách thành viên do Client tự gửi.
-- Nội dung công khai được phép xem theo quy tắc công khai; quy tắc này không cấp quyền truy cập dữ liệu quản trị nội bộ.
+**Hậu điều kiện** · Chỉ tổ chức được cấp quyền chịu tác động. Yêu cầu trái quyền không đọc hoặc thay đổi dữ liệu nội bộ.
 
-### 3.4 Quản trị nền tảng (Platform Admin)
+<a id="admin"></a>
 
-> Trong SRS này, FR-ADMIN-03 được dùng cho đình chỉ/kích hoạt tài khoản theo phạm vi công việc. Quy tắc cô lập dữ liệu tổ chức được mô tả ở FR-ORG-05.
+### 3.4. Quản trị nền tảng (Platform Admin)
 
 #### FR-ADMIN-01 — Ghi nhật ký kiểm toán
 
-**Tác nhân:** Hệ thống; được kích hoạt bởi thao tác nghiệp vụ cần kiểm toán.
+**Tác nhân** · Hệ thống.
 
-**Tiền điều kiện:**
-- Một thao tác được bảo vệ đã được người dùng có quyền yêu cầu.
-- Thao tác thuộc một trong các loại: công bố/tạm dừng/tiếp tục/lưu trữ chiến dịch, thay đổi vai trò thành viên, đình chỉ/kích hoạt tài khoản.
+**Tiền điều kiện** · Người dùng yêu cầu thao tác cần kiểm toán, gồm công bố, tạm dừng, tiếp tục hoặc lưu trữ chiến dịch, thay đổi vai trò thành viên, đình chỉ hoặc kích hoạt lại tài khoản.
 
-**Luồng chính:**
+**Luồng chính**
+
 1. Hệ thống xác thực tác nhân và kiểm tra quyền thực hiện thao tác.
 2. Hệ thống thực hiện thao tác nghiệp vụ.
 3. Hệ thống ghi sự kiện kiểm toán gồm tác nhân, hành động, đối tượng, thời điểm UTC, kết quả và lý do nếu có.
-4. Hệ thống chỉ trả thành công khi thay đổi nghiệp vụ và sự kiện kiểm toán được lưu thành công.
+4. Hệ thống chỉ trả kết quả thành công sau khi lưu được cả thay đổi nghiệp vụ và nhật ký.
 
-**Luồng phụ / Ngoại lệ:**
-- 1a. Tác nhân không đủ quyền: từ chối thao tác; không ghi sự kiện thành công.
-- 2a. Thao tác nghiệp vụ thất bại: không ghi sự kiện thành công; có thể ghi nhận sự kiện thất bại nếu chính sách logging hỗ trợ.
-- 3a. Không lưu được nhật ký: rollback thao tác nghiệp vụ để không xảy ra thay đổi quản trị không thể kiểm toán.
+**Luồng phụ và ngoại lệ**
 
-**Hậu điều kiện:**
-- Thành công: thao tác và nhật ký tương ứng được lưu nhất quán.
-- Nhật ký đã ghi không được sửa hoặc xóa qua giao diện người dùng.
+|Tình huống|Xử lý của hệ thống|
+|---|---|
+|Tác nhân không đủ quyền|Từ chối thao tác. Không ghi sự kiện thành công.|
+|Thao tác nghiệp vụ thất bại|Không ghi sự kiện thành công. Có thể ghi nhận sự kiện thất bại nếu chính sách logging hỗ trợ.|
+|Không lưu được nhật ký|Hủy toàn bộ giao dịch để tránh thay đổi quản trị thiếu nhật ký.|
 
-**Quy tắc kiểm tra đầu vào:**
-- Thời điểm ghi theo UTC; đối tượng và tác nhân phải xác định được.
-- Không ghi mật khẩu, token, bí mật xác thực hoặc dữ liệu nhạy cảm không cần thiết.
-- Lý do, nếu được cung cấp, dài 10–500 ký tự.
+**Hậu điều kiện** · Nhật ký và thay đổi nghiệp vụ được lưu nhất quán. Người dùng không thể sửa hoặc xóa nhật ký qua giao diện.
+
+**Dữ liệu kiểm toán** · Tác nhân và đối tượng phải xác định được. Lý do, nếu có, dài 10–500 ký tự sau khi loại bỏ khoảng trắng đầu và cuối. Không ghi mật khẩu, token, bí mật xác thực hoặc dữ liệu nhạy cảm không cần thiết.
 
 #### FR-ADMIN-02 — Tra cứu tài nguyên và nhật ký toàn nền tảng
 
-**Tác nhân:** Platform Admin.
+**Tác nhân** · Platform Admin.
 
-**Tiền điều kiện:**
-- Người dùng đã đăng nhập bằng tài khoản có vai trò Platform Admin.
-- Tài khoản đang hoạt động.
+**Tiền điều kiện** · Admin đã đăng nhập bằng tài khoản đang hoạt động.
 
-**Luồng chính:**
-1. Admin chọn loại dữ liệu cần tra cứu: người dùng, tổ chức, chiến dịch hoặc nhật ký kiểm toán.
+**Luồng chính**
+
+1. Admin chọn tra cứu người dùng, tổ chức, chiến dịch hoặc nhật ký kiểm toán.
 2. Admin nhập bộ lọc và thông tin phân trang nếu cần.
-3. Hệ thống xác minh quyền Admin và kiểm tra bộ lọc.
+3. Backend xác minh quyền và kiểm tra bộ lọc theo mục 3.1.5. Khoảng thời gian được xử lý theo UTC.
 4. Hệ thống trả danh sách trong phạm vi toàn nền tảng, chỉ gồm trường được phép xem.
 
-**Luồng phụ / Ngoại lệ:**
-- 3a. Người dùng không phải Platform Admin hoặc tài khoản bị đình chỉ: từ chối truy cập.
-- 3b. Bộ lọc không hợp lệ: trả lỗi đầu vào; không thực hiện truy vấn.
-- 4a. Không có kết quả: trả danh sách rỗng, không coi là lỗi hệ thống.
+**Luồng phụ và ngoại lệ**
 
-**Hậu điều kiện:**
-- Thành công: dữ liệu chỉ được đọc, không bị thay đổi bởi thao tác tra cứu.
-- Thất bại: không tiết lộ dữ liệu quản trị cho người không có quyền.
+|Tình huống|Xử lý của hệ thống|
+|---|---|
+|Người dùng không phải Platform Admin hoặc tài khoản bị đình chỉ|Từ chối truy cập.|
+|Bộ lọc không hợp lệ|Trả lỗi đầu vào. Không thực hiện truy vấn.|
+|Không có kết quả|Trả danh sách rỗng, không coi là lỗi hệ thống.|
 
-**Quy tắc kiểm tra đầu vào:**
-- Từ khóa tìm kiếm tùy chọn, tối đa 100 ký tự.
-- Số trang bắt đầu từ 1; kích thước trang từ 1–100 bản ghi.
-- Nếu lọc theo khoảng thời gian, ngày bắt đầu không được sau ngày kết thúc; thời gian được hiểu theo UTC.
-- Kết quả không bao gồm mật khẩu, token hoặc bí mật xác thực.
+**Hậu điều kiện** · Truy vấn chỉ đọc dữ liệu. Kết quả không chứa mật khẩu, token hoặc bí mật xác thực. Người không có quyền không nhận được dữ liệu quản trị.
 
 #### FR-ADMIN-03 — Đình chỉ hoặc kích hoạt lại tài khoản
 
-**Tác nhân:** Platform Admin.
+**Tác nhân** · Platform Admin.
 
-**Tiền điều kiện:**
-- Admin đã đăng nhập bằng tài khoản Platform Admin đang hoạt động.
-- Tài khoản mục tiêu tồn tại.
-- Thao tác không làm đình chỉ chính Admin đang thực hiện, Platform Admin hoạt động cuối cùng hoặc Owner đang hoạt động cuối cùng của một tổ chức.
+**Tiền điều kiện** · Admin đã đăng nhập bằng tài khoản Platform Admin đang hoạt động. ID tài khoản mục tiêu là bắt buộc.
 
-**Luồng chính:**
+**Luồng chính**
+
 1. Admin chọn tài khoản và thao tác đình chỉ hoặc kích hoạt lại.
 2. Admin nhập lý do và xác nhận thao tác.
-3. Hệ thống kiểm tra quyền, trạng thái mục tiêu và lý do.
-4. Hệ thống cập nhật trạng thái tài khoản.
+3. Hệ thống kiểm tra quyền, tài khoản đích, lý do và trạng thái theo mục 3.1.5.
+4. Hệ thống cập nhật trạng thái tài khoản sang `SUSPENDED` hoặc `ACTIVE`.
 5. Khi đình chỉ, hệ thống vô hiệu hóa các phiên đăng nhập hiện có của tài khoản mục tiêu.
 6. Hệ thống ghi nhật ký theo FR-ADMIN-01 và trả kết quả.
 
-**Luồng phụ / Ngoại lệ:**
-- 3a. Người thực hiện không phải Platform Admin: từ chối.
-- 3b. Tài khoản mục tiêu không tồn tại: trả lỗi không tìm thấy.
-- 3c. Thao tác sẽ đình chỉ chính người thực hiện hoặc Platform Admin hoạt động cuối cùng: từ chối.
-- 3d. Thao tác sẽ đình chỉ Owner hoạt động cuối cùng của một tổ chức: từ chối cho đến khi tổ chức có Owner hoạt động khác.
-- 3e. Tài khoản đã ở trạng thái đích: trả kết quả không thay đổi trạng thái và không tạo sự kiện thay đổi trùng lặp.
-- 4a. Không thể cập nhật trạng thái hoặc ghi nhật ký: rollback thay đổi.
+**Luồng phụ và ngoại lệ**
 
-**Hậu điều kiện:**
-- Đình chỉ thành công: tài khoản không thể đăng nhập hoặc thực hiện thao tác yêu cầu tài khoản hoạt động; dữ liệu hiện có không bị xóa.
-- Kích hoạt thành công: tài khoản có thể đăng nhập lại; các phiên cũ không tự được khôi phục.
-- Thao tác thành công được ghi trong nhật ký kiểm toán.
+|Tình huống|Xử lý của hệ thống|
+|---|---|
+|Người thực hiện không phải Platform Admin|Từ chối.|
+|Tài khoản mục tiêu không tồn tại|Trả lỗi không tìm thấy.|
+|Thao tác sẽ đình chỉ chính người thực hiện hoặc Platform Admin hoạt động cuối cùng|Từ chối.|
+|Thao tác sẽ đình chỉ Owner hoạt động cuối cùng của một tổ chức|Từ chối cho đến khi tổ chức có Owner hoạt động khác.|
+|Tài khoản đã ở trạng thái đích|Trả kết quả không thay đổi trạng thái và không tạo sự kiện thay đổi trùng lặp.|
+|Không thể cập nhật trạng thái hoặc ghi nhật ký|Hủy giao dịch và hoàn tác thay đổi.|
 
-**Quy tắc kiểm tra đầu vào:**
-- ID tài khoản mục tiêu là bắt buộc và phải tham chiếu tài khoản tồn tại.
-- Lý do bắt buộc, dài 10–500 ký tự.
-- Trạng thái chỉ nhận `Active` hoặc `Suspended`; Client không được tự gửi trạng thái ngoài hai giá trị này.
+**Hậu điều kiện** · Khi đình chỉ, hệ thống thu hồi toàn bộ phiên, chặn đăng nhập và giữ nguyên dữ liệu tài khoản. Khi kích hoạt lại, người dùng có thể đăng nhập mới, các phiên cũ không được khôi phục.
 
-### 3.5 Chiến dịch, danh mục và bài dự thi (Campaign, Category & Entry)
+<a id="campaign"></a>
 
-**Mô hình dữ liệu và trạng thái dùng chung:**
-- Campaign thuộc đúng một Organization; có tiêu đề, slug, mô tả, `StartAt`, `EndAt`, trạng thái và thiết lập hiển thị kết quả.
-- Category thuộc đúng một Campaign. Entry thuộc đúng một Campaign và có thể thuộc tối đa một Category của chính Campaign đó.
-- Trạng thái Entry: `Draft`, `Published` hoặc `Unpublished`. Chỉ Entry `Published` mới nhận bình chọn mới; việc ẩn Entry không xóa các bình chọn đã ghi nhận.
-- Các thao tác quản trị Campaign, Category và Entry yêu cầu thành viên tổ chức có vai trò `Owner` hoặc `Organizer`, trừ khi yêu cầu cụ thể giới hạn Owner.
+### 3.5. Chiến dịch, danh mục và bài dự thi
+
+Mỗi Campaign thuộc đúng một Organization. Category và Entry đều thuộc đúng một Campaign. Mỗi Entry có thể gắn với tối đa một Category của chính Campaign đó.
+
+**Trạng thái bài dự thi**
+
+|Trạng thái|Ý nghĩa|Nhận Vote mới|
+|---|---|---|
+|`DRAFT`|Bài dự thi đang soạn thảo|Không|
+|`PUBLISHED`|Bài dự thi đã công bố|Có, khi đủ điều kiện|
+|`UNPUBLISHED`|Bài dự thi đã bị ẩn|Không|
 
 #### FR-CAM-01 — Tạo và chỉnh sửa chiến dịch nháp
 
-**Tác nhân:** Owner hoặc Organizer.
+**Tác nhân** · Owner hoặc Organizer.
 
-**Tiền điều kiện:** Người dùng đã đăng nhập, tài khoản đang hoạt động và có quyền trong Organization đích.
+**Tiền điều kiện** · Người dùng đã đăng nhập, tài khoản đang hoạt động và có quyền trong Organization đích.
 
-**Luồng chính:**
-1. Người dùng chọn tạo Campaign hoặc mở một Campaign đang ở `Draft` để chỉnh sửa.
-2. Người dùng nhập thông tin Campaign và gửi yêu cầu.
+**Luồng chính**
+
+1. Người dùng chọn tạo Campaign hoặc mở một Campaign đang ở `DRAFT` để chỉnh sửa.
+2. Người dùng nhập cấu hình. Khi tạo Campaign, người dùng phải cung cấp cả `startAt` và `endAt` theo mục 3.1.3. Khi sửa bản nháp, hệ thống giữ nguyên giá trị của trường thời gian được bỏ qua.
 3. Backend kiểm tra quyền, dữ liệu và tính duy nhất của slug trong Organization.
-4. Backend tạo hoặc cập nhật Campaign ở trạng thái `Draft`, rồi trả về dữ liệu đã chuẩn hóa.
+4. Backend tạo hoặc cập nhật Campaign ở trạng thái `DRAFT`, rồi trả về dữ liệu đã chuẩn hóa.
 
-**Luồng phụ / Ngoại lệ:**
-- 3a. Không có quyền, Organization không tồn tại hoặc Campaign không thuộc Organization được chọn: từ chối, không thay đổi dữ liệu.
-- 3b. Dữ liệu không hợp lệ hoặc slug bị trùng: trả lỗi gắn với trường tương ứng.
-- 4a. Lưu thất bại: không lưu một phần thay đổi; Campaign giữ dữ liệu trước đó.
-- Campaign không ở `Draft`: yêu cầu sửa cấu hình bị từ chối; thay đổi lịch trình hoặc trạng thái phải theo FR-CAM-07.
+**Luồng phụ và ngoại lệ**
 
-**Hậu điều kiện:** Thành công tạo/cập nhật cấu hình Campaign ở `Draft`; thất bại không làm thay đổi cấu hình đã lưu.
+|Tình huống|Xử lý của hệ thống|
+|---|---|
+|Không có quyền, Organization không tồn tại hoặc Campaign không thuộc Organization được chọn|Từ chối, không thay đổi dữ liệu.|
+|Dữ liệu không hợp lệ hoặc slug bị trùng|Trả lỗi gắn với trường tương ứng.|
+|Campaign không còn ở `DRAFT`|Từ chối sửa cấu hình. Các lệnh chuyển trạng thái tuân theo FR-CAM-07.|
+|Lưu thất bại|Không lưu một phần thay đổi. Campaign giữ dữ liệu trước đó.|
 
-**Quy tắc kiểm tra đầu vào:** Áp dụng giới hạn tiêu đề, slug, mô tả, thời gian và thiết lập hiển thị tại FR-CAM-02. ID Organization lấy từ yêu cầu phải được kiểm tra quyền ở Backend.
+**Hậu điều kiện** · Thành công tạo hoặc cập nhật bản nháp. Nếu thất bại, cấu hình đã lưu không thay đổi.
 
 #### FR-CAM-02 — Trường chiến dịch và kiểm tra cấu hình
 
-**Tác nhân:** Owner hoặc Organizer; Backend kiểm tra dữ liệu.
+**Tác nhân** · Owner hoặc Organizer.
 
-**Tiền điều kiện:** Campaign đang ở `Draft`, hoặc người dùng đang thực hiện chuyển trạng thái được phép mà cần kiểm tra cấu hình.
+**Tiền điều kiện** · Campaign đang ở `DRAFT` hoặc đang được kiểm tra trước một thao tác chuyển trạng thái hợp lệ.
 
-**Luồng chính:**
+**Luồng chính**
+
 1. Người dùng nhập hoặc cập nhật tiêu đề, slug, mô tả, lịch trình và thiết lập hiển thị kết quả.
-2. Backend chuẩn hóa khoảng trắng đầu/cuối, kiểm tra từng trường và chuẩn hóa thời điểm sang UTC.
+2. Backend kiểm tra từng trường theo mục 3.1.3, chuẩn hóa thời gian sang UTC và kiểm tra `startAt < endAt`.
 3. Backend kiểm tra slug duy nhất trong Organization và lưu cấu hình hợp lệ.
 
-**Luồng phụ / Ngoại lệ:**
-- 2a. Một hoặc nhiều trường không hợp lệ: trả danh sách lỗi theo trường; không lưu bất kỳ trường nào.
-- 3a. Hai yêu cầu đồng thời tạo cùng slug: chỉ một yêu cầu thành công; yêu cầu còn lại nhận lỗi xung đột.
-- Thay đổi thiết lập sau khi đã có bình chọn phải tuân theo BR-13 và không được xóa hoặc sửa dữ liệu bình chọn.
+**Luồng phụ và ngoại lệ**
 
-**Hậu điều kiện:** Cấu hình hợp lệ được lưu với thời điểm UTC; cấu hình không hợp lệ không làm thay đổi dữ liệu hiện có.
+|Tình huống|Xử lý của hệ thống|
+|---|---|
+|Một hoặc nhiều trường không hợp lệ|Trả danh sách lỗi theo trường. Không lưu bất kỳ trường nào.|
+|Hai yêu cầu đồng thời tạo cùng slug|Chỉ một yêu cầu thành công. Yêu cầu còn lại nhận lỗi xung đột.|
 
-**Quy tắc kiểm tra đầu vào:**
-- Tiêu đề bắt buộc, dài 3–120 ký tự sau khi trim; không chấp nhận nội dung chỉ gồm khoảng trắng hoặc ký tự điều khiển.
-- Slug bắt buộc, dài 1–80 ký tự, chỉ gồm chữ thường ASCII, chữ số và dấu gạch nối; không bắt đầu/kết thúc bằng dấu gạch nối và không có hai dấu gạch nối liên tiếp. Regex: `^[a-z0-9]+(?:-[a-z0-9]+)*$`. Slug duy nhất trong cùng Organization.
-- Mô tả tùy chọn, tối đa 5.000 ký tự sau khi trim.
-- `StartAt` và `EndAt` bắt buộc trước khi công bố; đầu vào theo ISO 8601/RFC 3339 có `Z` hoặc offset rõ ràng, Backend chuẩn hóa và lưu UTC. Không chấp nhận thời gian không có múi giờ.
-- `EndAt` phải sau `StartAt`; thời điểm công bố phải trước `EndAt`. Khoảng bình chọn hợp lệ là `StartAt <= now_UTC < EndAt`.
-- Thiết lập hiển thị kết quả chỉ nhận `Live`, `AfterEnd` hoặc `Hidden`; giá trị mặc định là `Live` nếu người tạo không chọn.
+**Hậu điều kiện** · Cấu hình hợp lệ được lưu theo UTC. Dữ liệu không hợp lệ không làm thay đổi cấu hình hiện có.
 
 #### FR-CAM-03 — Quản lý danh mục
 
-**Tác nhân:** Owner hoặc Organizer.
+**Tác nhân** · Owner hoặc Organizer.
 
-**Tiền điều kiện:** Người dùng có quyền quản lý Campaign chứa Category; Campaign tồn tại và chưa ở `Archived`.
+**Tiền điều kiện** · Người dùng có quyền quản lý Campaign chứa Category. Campaign tồn tại và chưa ở `ARCHIVED`.
 
-**Luồng chính:**
+**Luồng chính**
+
 1. Người dùng tạo, chỉnh sửa, sắp xếp hoặc xóa Category trong Campaign.
 2. Backend kiểm tra quyền, quan hệ Campaign–Category và dữ liệu đầu vào.
 3. Backend lưu thao tác và trả về danh sách Category thuộc Campaign.
 
-**Luồng phụ / Ngoại lệ:**
-- 2a. Category tham chiếu Campaign khác hoặc người dùng không có quyền: từ chối thao tác.
-- 2b. Tên Category trùng sau chuẩn hóa trong cùng Campaign: trả lỗi xung đột.
-- 2c. Xóa Category đang được Entry tham chiếu: từ chối; người dùng phải chuyển hoặc bỏ liên kết Category khỏi Entry trước.
-- 3a. Lưu thất bại: giữ nguyên Category và thứ tự trước thao tác.
+**Luồng phụ và ngoại lệ**
 
-**Hậu điều kiện:** Category chỉ được tạo/sửa/xóa trong Campaign sở hữu nó; không có Category mồ côi hoặc Entry bị mất liên kết ngoài ý muốn.
+|Tình huống|Xử lý của hệ thống|
+|---|---|
+|Category tham chiếu Campaign khác hoặc người dùng không có quyền|Từ chối thao tác.|
+|Tên Category trùng sau chuẩn hóa trong cùng Campaign|Trả lỗi xung đột.|
+|Xóa Category đang được Entry tham chiếu|Từ chối. Người dùng phải chuyển hoặc bỏ liên kết Category khỏi Entry trước.|
+|Lưu thất bại|Giữ nguyên Category và thứ tự trước thao tác.|
 
-**Quy tắc kiểm tra đầu vào:** Tên bắt buộc, 2–80 ký tự sau khi trim; mô tả tùy chọn tối đa 500 ký tự; thứ tự hiển thị là số nguyên không âm. Tên duy nhất trong Campaign sau khi trim và so sánh không phân biệt hoa/thường.
+**Hậu điều kiện** · Mỗi Category thuộc đúng Campaign quản lý. Các Entry không bị mất liên kết ngoài ý muốn.
 
 #### FR-CAM-04 — Quản lý bài dự thi và quan hệ danh mục
 
-**Tác nhân:** Owner hoặc Organizer.
+**Tác nhân** · Owner hoặc Organizer.
 
-**Tiền điều kiện:** Người dùng có quyền quản lý Campaign; Campaign tồn tại và chưa ở `Archived`.
+**Tiền điều kiện** · Người dùng có quyền quản lý Campaign. Campaign tồn tại và chưa ở `ARCHIVED`.
 
-**Luồng chính:**
-1. Người dùng tạo hoặc chỉnh sửa Entry, chọn Campaign và tùy chọn một Category của Campaign đó.
+**Luồng chính**
+
+1. Người dùng chọn tạo, sửa hoặc xóa Entry. Khi tạo hoặc sửa, người dùng có thể chọn một Category của Campaign.
 2. Backend xác thực quyền, kiểm tra quan hệ, nội dung và slug Entry.
-3. Backend lưu Entry mặc định ở `Draft` khi tạo mới và trả dữ liệu đã lưu.
+3. Backend lưu thao tác và trả kết quả. Entry mới có trạng thái `DRAFT`.
 
-**Luồng phụ / Ngoại lệ:**
-- 2a. Category không thuộc Campaign của Entry, Campaign không tồn tại hoặc người dùng không có quyền: từ chối và không lưu.
-- 2b. Slug Entry đã được dùng trong Campaign: trả lỗi xung đột.
-- 2c. Entry đã có bình chọn: không cho xóa cứng hoặc chuyển sang Campaign khác; có thể chỉnh nội dung theo quyền và giữ nguyên lịch sử bình chọn.
-- 3a. Lưu thất bại: không tạo Entry dở dang hoặc thay đổi một phần.
+**Luồng phụ và ngoại lệ**
 
-**Hậu điều kiện:** Entry gắn với đúng một Campaign và không quá một Category hợp lệ; Entry mới ở trạng thái `Draft`.
+|Tình huống|Xử lý của hệ thống|
+|---|---|
+|Category không thuộc Campaign của Entry, Campaign không tồn tại hoặc người dùng không có quyền|Từ chối và không lưu.|
+|Slug Entry đã được dùng trong Campaign|Trả lỗi xung đột.|
+|Entry đã có bình chọn|Không cho xóa cứng hoặc chuyển sang Campaign khác. Có thể chỉnh nội dung theo quyền và giữ nguyên lịch sử bình chọn.|
+|Lưu thất bại|Không tạo Entry dở dang hoặc thay đổi một phần.|
 
-**Quy tắc kiểm tra đầu vào:** Tiêu đề bắt buộc, 3–150 ký tự sau khi trim; slug bắt buộc, 1–80 ký tự và tuân theo regex `^[a-z0-9]+(?:-[a-z0-9]+)*$`, duy nhất trong Campaign. Mô tả tùy chọn tối đa 5.000 ký tự. URL nội dung đa phương tiện, nếu có, phải là HTTPS và tối đa 2.048 ký tự. Campaign ID và Category ID phải được kiểm tra quan hệ ở Backend.
+**Hậu điều kiện** · Entry còn tồn tại phải thuộc đúng một Campaign và có tối đa một Category hợp lệ. Lịch sử bình chọn được giữ nguyên.
 
 #### FR-CAM-05 — Công bố và ẩn bài dự thi
 
-**Tác nhân:** Owner hoặc Organizer.
+**Tác nhân** · Owner hoặc Organizer.
 
-**Tiền điều kiện:** Người dùng có quyền quản lý Entry; Entry thuộc Campaign chưa ở `Archived`.
+**Tiền điều kiện** · Người dùng có quyền quản lý Entry. Entry thuộc Campaign chưa ở `ARCHIVED`.
 
-**Luồng chính:**
+**Luồng chính**
+
 1. Người dùng yêu cầu công bố hoặc ẩn Entry.
 2. Backend xác minh quyền, kiểm tra nội dung bắt buộc và trạng thái Campaign.
-3. Backend chuyển trạng thái Entry sang `Published` hoặc `Unpublished`, rồi ghi nhận thao tác kiểm toán khi thuộc phạm vi FR-ADMIN-01.
+3. Backend chuyển Entry sang `PUBLISHED` hoặc `UNPUBLISHED` và ghi nhật ký nếu thuộc phạm vi FR-ADMIN-01.
 
-**Luồng phụ / Ngoại lệ:**
-- 2a. Entry thiếu tiêu đề hoặc nội dung bắt buộc, đã bị xóa, hoặc không thuộc Campaign: từ chối công bố.
-- 2b. Campaign đã `Archived`: từ chối thay đổi trạng thái Entry.
-- 3a. Không thể lưu trạng thái hoặc nhật ký kiểm toán: rollback thay đổi.
-- Ẩn Entry đã có bình chọn không xóa lượt bình chọn; lượt đã ghi vẫn được tính theo BR-12.
+**Luồng phụ và ngoại lệ**
 
-**Hậu điều kiện:** Entry `Published` có thể được hiển thị theo chính sách công khai và đủ điều kiện nhận bình chọn khi các điều kiện FR-VOTE đều thỏa mãn; Entry bị ẩn không nhận bình chọn mới.
+|Tình huống|Xử lý của hệ thống|
+|---|---|
+|Entry thiếu tiêu đề hoặc nội dung bắt buộc, đã bị xóa, hoặc không thuộc Campaign|Từ chối công bố.|
+|Campaign đã `ARCHIVED`|Từ chối thay đổi trạng thái Entry.|
+|Không thể lưu trạng thái hoặc nhật ký kiểm toán|Hủy giao dịch và hoàn tác thay đổi.|
 
-**Quy tắc kiểm tra đầu vào:** Trạng thái chỉ nhận `Draft`, `Published` hoặc `Unpublished`; không nhận trạng thái tùy ý từ Client. Mọi kiểm tra được thực hiện tại Backend.
+**Hậu điều kiện** · Entry đã công bố có thể nhận Vote khi đủ điều kiện. Entry bị ẩn không nhận Vote mới. Các Vote đã ghi vẫn được tính theo BR-13.
 
 #### FR-CAM-06 — Công bố chiến dịch
 
-**Tác nhân:** Owner hoặc Organizer.
+**Tác nhân** · Owner hoặc Organizer.
 
-**Tiền điều kiện:** Người dùng có quyền quản lý Campaign; Campaign đang ở `Draft`; thời điểm hiện tại lấy từ đồng hồ Backend UTC.
+**Tiền điều kiện** · Campaign ở `DRAFT` và người dùng có quyền quản lý.
 
-**Luồng chính:**
+**Luồng chính**
+
 1. Người dùng yêu cầu công bố Campaign.
-2. Backend kiểm tra cấu hình theo FR-CAM-02, bảo đảm `EndAt > now_UTC` và có ít nhất một Entry `Published`.
-3. Backend kiểm tra các quan hệ và điều kiện toàn vẹn; ghi sự kiện kiểm toán.
-4. Nếu `StartAt > now_UTC`, chuyển Campaign sang `Scheduled`; nếu `StartAt <= now_UTC < EndAt`, chuyển sang `Active`.
-5. Backend trả trạng thái mới và thời điểm hiệu lực.
+2. Backend kiểm tra cấu hình, quan hệ dữ liệu, `now_UTC < endAt` và ít nhất một Entry ở `PUBLISHED`.
+3. Backend chuyển Campaign sang `SCHEDULED` nếu chưa đến `startAt` hoặc `ACTIVE` nếu đã trong thời gian bình chọn.
+4. Hệ thống lưu chuyển trạng thái cùng nhật ký theo FR-ADMIN-01 và trả trạng thái mới kèm thời điểm hiệu lực.
 
-**Luồng phụ / Ngoại lệ:**
-- 2a. Cấu hình thiếu/sai, chưa có Entry đã công bố hoặc `EndAt <= now_UTC`: từ chối; Campaign giữ `Draft`.
-- 3a. Không thể ghi nhật ký hoặc lưu chuyển trạng thái: rollback toàn bộ thay đổi.
-- 4a. Hai yêu cầu công bố đồng thời: chỉ một lần chuyển trạng thái được chấp nhận; yêu cầu còn lại nhận lỗi xung đột hoặc trạng thái hiện tại.
+**Luồng phụ và ngoại lệ**
 
-**Hậu điều kiện:** Công bố thành công đưa Campaign sang `Scheduled` hoặc `Active`; thất bại giữ nguyên `Draft` và không phát sinh trạng thái nửa chừng.
+|Tình huống|Xử lý của hệ thống|
+|---|---|
+|Cấu hình thiếu/sai, chưa có Entry đã công bố hoặc `endAt <= now_UTC`|Từ chối. Campaign giữ `DRAFT`.|
+|Không thể ghi nhật ký hoặc lưu chuyển trạng thái|Hủy giao dịch và hoàn tác toàn bộ thay đổi.|
+|Hai yêu cầu công bố đồng thời|Chỉ một lần chuyển trạng thái được chấp nhận. Yêu cầu còn lại nhận lỗi xung đột hoặc trạng thái hiện tại.|
 
-**Quy tắc kiểm tra đầu vào:** `StartAt` và `EndAt` là thời điểm ISO 8601 có timezone, đã chuẩn hóa UTC; bắt buộc `StartAt < EndAt` và `now_UTC < EndAt`. Không dựa vào đồng hồ Client hoặc job nền để quyết định tính hợp lệ.
+**Hậu điều kiện** · Chỉ một lần công bố được ghi nhận. Giao dịch thất bại không để lại thay đổi một phần.
 
 #### FR-CAM-07 — Chuyển trạng thái vòng đời chiến dịch
 
-**Tác nhân:** Owner hoặc Organizer; bộ xử lý thời gian của Backend.
+**Tác nhân** · Owner, Organizer hoặc bộ xử lý thời gian của Backend.
 
-**Tiền điều kiện:** Campaign tồn tại; thao tác do thành viên có quyền yêu cầu hoặc phát sinh từ điều kiện thời gian UTC.
+**Tiền điều kiện** · Campaign tồn tại. Thao tác do thành viên có quyền yêu cầu hoặc phát sinh từ điều kiện thời gian UTC.
 
-**Luồng chính:**
+**Luồng chính**
+
 1. Backend đọc trạng thái hiện tại và `now_UTC` từ nguồn thời gian hệ thống.
-2. Với thao tác người dùng, Backend xác minh quyền và chuyển đổi được phép theo sơ đồ trạng thái Mục 4.2.
-3. Tự động chuyển `Scheduled`/`Active`/`Paused` sang `Ended` khi `now_UTC >= EndAt`, hoặc chuyển `Scheduled` sang `Active` khi `now_UTC >= StartAt` và `now_UTC < EndAt`.
-4. Backend lưu trạng thái, thời điểm và tác nhân; ghi nhật ký cho chuyển đổi do người dùng thực hiện.
+2. Với lệnh `publish`, `pause`, `resume`, `end` hoặc `archive`, Backend kiểm tra quyền và đối chiếu mục 4.2. Client không được gửi trực tiếp trạng thái đích.
+3. Backend xác định trạng thái hiệu lực theo thời gian UTC, kể cả khi tác vụ nền chưa cập nhật dữ liệu.
+4. Backend lưu trạng thái, thời điểm và tác nhân. Ghi nhật ký cho chuyển đổi do người dùng thực hiện.
 
-**Luồng phụ / Ngoại lệ:**
-- 2a. Chuyển đổi không có trong sơ đồ, người dùng không đủ quyền hoặc Campaign đã `Archived`: từ chối, không thay đổi trạng thái.
-- 2b. Tiếp tục từ `Paused` khi `now_UTC >= EndAt`: chuyển sang `Ended`, không chuyển lại `Active`.
-- 3a. Job nền chậm hoặc không chạy: mọi yêu cầu đọc/bình chọn vẫn tính trạng thái hiệu lực từ `now_UTC`; việc chính xác không phụ thuộc job nền.
-- 4a. Không lưu được trạng thái hoặc nhật ký bắt buộc: thao tác quản trị bị rollback; điều kiện thời gian vẫn được kiểm tra lại trong yêu cầu kế tiếp.
+**Luồng phụ và ngoại lệ**
 
-**Hậu điều kiện:** Trạng thái tuân theo sơ đồ; `Ended` không thể mở lại; `Archived` là trạng thái cuối cùng trong MVP.
+|Tình huống|Xử lý của hệ thống|
+|---|---|
+|Chuyển đổi không có trong sơ đồ, người dùng không đủ quyền hoặc Campaign đã `ARCHIVED`|Từ chối, không thay đổi trạng thái.|
+|Tiếp tục từ `PAUSED` khi `now_UTC >= endAt`|Chuyển sang `ENDED`, không chuyển lại `ACTIVE`.|
+|Tác vụ nền chạy trễ hoặc không chạy|Mỗi yêu cầu đọc hoặc bình chọn vẫn xác định trạng thái hiệu lực theo `now_UTC`.|
+|Không lưu được trạng thái hoặc nhật ký bắt buộc|Thao tác quản trị bị hủy và các thay đổi được hoàn tác. Điều kiện thời gian vẫn được kiểm tra lại trong yêu cầu kế tiếp.|
 
-**Quy tắc kiểm tra đầu vào:** Chỉ nhận lệnh rõ ràng `publish`, `pause`, `resume`, `end` hoặc `archive`; không cho Client gửi trực tiếp trạng thái đích. So sánh thời gian dùng UTC với biên đóng/mở `StartAt <= now_UTC < EndAt`.
+**Hậu điều kiện** · Chiến dịch `ENDED` không thể mở lại. `ARCHIVED` là trạng thái cuối cùng, không cho phép sửa hoặc công bố lại.
 
-### 3.6 Bình chọn và bảng xếp hạng (Voting & Leaderboard)
+<a id="vote"></a>
+
+### 3.6. Bình chọn và bảng xếp hạng
+
+**Luồng gửi bình chọn**
+
+1. Voter chọn Campaign và Entry rồi gửi yêu cầu bình chọn.
+2. Backend xác thực phiên, kiểm tra tài khoản và giới hạn gửi yêu cầu.
+3. Backend kiểm tra trạng thái hiệu lực, thời gian của Campaign và quan hệ giữa Entry với Campaign.
+4. Backend kiểm tra lịch sử, ghi Vote trong giao dịch và chỉ xác nhận sau khi lưu thành công.
+
+**Phản hồi khi từ chối yêu cầu**
+
+|Trường hợp|Phản hồi|
+|---|---|
+|Thiếu `entryId`|`400 VALIDATION_ERROR`|
+|Bình chọn thay người khác|`403 IDENTITY_MISMATCH`|
+|Tài khoản không đủ điều kiện tại bước xử lý bình chọn|`403 VOTER_NOT_ELIGIBLE`|
+|Entry không thuộc Campaign được cung cấp|`400 CAMPAIGN_ENTRY_MISMATCH`|
+|Entry chưa công bố|`409 ENTRY_NOT_PUBLISHED`|
+|Campaign không mở bình chọn|`409 CAMPAIGN_NOT_OPEN`|
+|Bình chọn trùng|`409 VOTE_ALREADY_EXISTS`|
+|Vượt giới hạn gửi Vote|`429 VOTE_RATE_LIMITED`|
 
 #### FR-VOTE-01 — Xác thực điều kiện người bình chọn
 
-**Tác nhân:** Voter; Backend.
+**Tác nhân** · Voter và Backend.
 
-**Tiền điều kiện:** Voter gửi yêu cầu bình chọn cho một Entry.
+**Tiền điều kiện** · Voter gửi yêu cầu bình chọn cho một Entry.
 
-**Luồng chính:**
+**Luồng chính**
+
 1. Backend xác thực phiên và lấy User ID từ danh tính đã xác thực.
 2. Backend xác nhận tài khoản đang hoạt động và email đã xác minh.
-3. Khi đủ điều kiện, Backend tiếp tục kiểm tra Campaign, Entry và tính duy nhất theo FR-VOTE-02–08.
+3. Backend kiểm tra giới hạn gửi yêu cầu theo User ID trước khi kiểm tra Campaign, Entry và tính duy nhất của Vote.
 
-**Luồng phụ / Ngoại lệ:**
-- 1a. Chưa đăng nhập hoặc phiên không hợp lệ: từ chối với lỗi chưa xác thực.
-- 2a. Tài khoản chưa xác minh, bị đình chỉ hoặc không hoạt động: từ chối, không tạo Vote.
-- Client gửi User ID khác với danh tính phiên: bỏ qua giá trị Client hoặc từ chối; tuyệt đối không ghi nhận thay cho tài khoản khác.
+**Luồng phụ và ngoại lệ**
 
-**Hậu điều kiện:** Chỉ tài khoản xác thực, đã xác minh và đang hoạt động được tiếp tục quy trình; lỗi không tạo dữ liệu bình chọn.
+|Tình huống|Xử lý của hệ thống|
+|---|---|
+|Chưa đăng nhập hoặc phiên không hợp lệ|Từ chối với lỗi chưa xác thực.|
+|Tài khoản chưa xác minh, bị đình chỉ hoặc không hoạt động|Từ chối, không tạo Vote.|
+|`userId` do Client gửi khác danh tính phiên|Từ chối yêu cầu. Không ghi Vote thay người khác.|
+|Vượt giới hạn gửi yêu cầu|Trả lỗi giới hạn và dừng xử lý.|
 
-**Quy tắc kiểm tra đầu vào:** User ID chỉ lấy từ ngữ cảnh xác thực phía Backend; kiểm tra trạng thái tài khoản tại thời điểm ghi Vote.
+**Hậu điều kiện** · Chỉ tài khoản đủ điều kiện được tiếp tục. Backend kiểm tra trạng thái tài khoản tại thời điểm ghi Vote.
+
+**Giới hạn gửi bình chọn**
+
+|Thuộc tính|Quy định|
+|---|---|
+|Đối tượng giới hạn|User ID|
+|Số lượng yêu cầu|Tối đa 30 request|
+|Cửa sổ thời gian|60 giây|
+
+Giới hạn được áp dụng cho các yêu cầu đến bước kiểm tra rate limit, bao gồm cả những yêu cầu sau đó bị từ chối do vi phạm quy tắc nghiệp vụ.
 
 #### FR-VOTE-02 — Giới hạn một lượt bình chọn cho mỗi Entry
 
-**Tác nhân:** Voter đã đủ điều kiện; Backend.
+**Tác nhân** · Voter và Backend.
 
-**Tiền điều kiện:** FR-VOTE-01 hợp lệ; Voter chưa có Vote cho cặp Campaign–Entry mục tiêu.
+**Tiền điều kiện** · Danh tính hợp lệ theo FR-VOTE-01. Campaign và Entry đáp ứng FR-VOTE-04 và FR-VOTE-05.
 
-**Luồng chính:**
+**Luồng chính**
+
 1. Backend xác định Campaign của Entry từ dữ liệu lưu trữ, không tin Campaign ID do Client chỉ định.
 2. Backend kiểm tra chưa tồn tại Vote của User cho Entry trong Campaign.
 3. Backend ghi một Vote gắn với User, Campaign, Entry và thời điểm UTC trong giao dịch.
 4. Backend xác nhận thành công một lần.
 
-**Luồng phụ / Ngoại lệ:**
-- 2a. Vote đã tồn tại: từ chối yêu cầu trùng theo FR-VOTE-08, không tăng bộ đếm.
-- 3a. Yêu cầu đồng thời vượt qua bước kiểm tra ứng dụng: ràng buộc duy nhất tại cơ sở dữ liệu chỉ cho phép một giao dịch thành công.
-- 3b. Giao dịch thất bại: không lưu Vote hoặc tăng số liệu một phần.
+**Luồng phụ và ngoại lệ**
 
-**Hậu điều kiện:** Tối đa một Vote tồn tại cho mỗi cặp User–Entry; Vote đã lưu không bị sửa/xóa theo FR-VOTE-06.
+|Tình huống|Xử lý của hệ thống|
+|---|---|
+|Vote đã tồn tại|Từ chối yêu cầu trùng theo FR-VOTE-08, không tăng bộ đếm.|
+|Yêu cầu đồng thời vượt qua bước kiểm tra ứng dụng|Ràng buộc duy nhất tại cơ sở dữ liệu chỉ cho phép một giao dịch thành công.|
+|Giao dịch thất bại|Không lưu Vote hoặc tăng số liệu một phần.|
 
-**Quy tắc kiểm tra đầu vào:** Ràng buộc duy nhất tối thiểu là `(user_id, entry_id)`; Entry xác định duy nhất Campaign của nó. Backend phải kiểm tra Entry thuộc Campaign hợp lệ trước khi ghi.
+**Hậu điều kiện** · Mỗi cặp User–Entry có tối đa một Vote. Dữ liệu đã lưu tuân theo FR-VOTE-06.
 
 #### FR-VOTE-03 — Bình chọn nhiều bài dự thi khác nhau
 
-**Tác nhân:** Voter đã đủ điều kiện.
+**Tác nhân** · Voter.
 
-**Tiền điều kiện:** Voter có thể gửi Vote cho một Entry khác trong cùng Campaign; từng Entry phải thỏa các điều kiện FR-VOTE-04 và FR-VOTE-05.
+**Tiền điều kiện** · Voter đã đủ điều kiện và chọn bài dự thi khác trong cùng Campaign.
 
-**Luồng chính:**
+**Luồng chính**
+
 1. Voter gửi yêu cầu bình chọn cho một Entry khác chưa từng bình chọn.
 2. Backend kiểm tra điều kiện của Campaign và Entry.
 3. Backend ghi Vote riêng cho Entry đó theo FR-VOTE-02.
 
-**Luồng phụ / Ngoại lệ:**
-- 1a. Entry đã được Voter bình chọn: từ chối riêng yêu cầu này; các Vote hợp lệ trước đó không bị ảnh hưởng.
-- 2a. Entry thuộc Campaign khác, không công khai hoặc không đủ điều kiện: từ chối.
+**Luồng phụ và ngoại lệ**
 
-**Hậu điều kiện:** Một Voter được có Vote cho nhiều Entry khác nhau trong một Campaign; mỗi Entry vẫn giới hạn tối đa một Vote của Voter.
+|Tình huống|Xử lý của hệ thống|
+|---|---|
+|Entry đã được Voter bình chọn|Từ chối riêng yêu cầu này. Các Vote hợp lệ trước đó không bị ảnh hưởng.|
+|Entry thuộc Campaign khác, không công khai hoặc không đủ điều kiện|Từ chối.|
 
-**Quy tắc kiểm tra đầu vào:** Không áp dụng giới hạn tổng số Entry được bình chọn trong Campaign ở MVP; từng Vote vẫn phải qua đầy đủ kiểm tra độc lập.
+**Hậu điều kiện** · MVP không giới hạn tổng số Entry khác nhau mà Voter được bình chọn trong một Campaign. Mỗi Entry vẫn áp dụng FR-VOTE-02.
 
 #### FR-VOTE-04 — Kiểm tra trạng thái và thời gian chiến dịch
 
-**Tác nhân:** Voter; Backend.
+**Tác nhân** · Voter và Backend.
 
-**Tiền điều kiện:** Voter đã qua FR-VOTE-01; Campaign của Entry tồn tại.
+**Tiền điều kiện** · Voter đã qua FR-VOTE-01. Campaign của Entry tồn tại.
 
-**Luồng chính:**
-1. Backend đọc trạng thái Campaign và `StartAt`, `EndAt` từ cơ sở dữ liệu.
-2. Backend đọc thời gian hiện tại UTC từ đồng hồ máy chủ.
-3. Backend chỉ cho phép tiếp tục nếu trạng thái hiệu lực là `Active` và `StartAt <= now_UTC < EndAt`.
+**Luồng chính**
 
-**Luồng phụ / Ngoại lệ:**
-- 3a. Campaign ở `Draft`, `Scheduled`, `Paused`, `Ended` hoặc `Archived`: từ chối, không ghi Vote.
-- 3b. `now_UTC < StartAt` hoặc `now_UTC >= EndAt`: từ chối; tại đúng `EndAt`, bình chọn không còn hợp lệ.
-- Nếu trạng thái lưu là `Scheduled` nhưng `StartAt <= now_UTC < EndAt`, Backend xử lý trạng thái hiệu lực là `Active` mà không cần chờ job nền; nếu `now_UTC >= EndAt`, trạng thái hiệu lực là `Ended` và phải từ chối.
+1. Backend đọc trạng thái Campaign và `startAt`, `endAt` từ cơ sở dữ liệu.
+2. Backend dùng đồng hồ máy chủ UTC và xác định trạng thái hiệu lực theo mục 4.2.
+3. Backend chỉ cho phép tiếp tục nếu trạng thái hiệu lực là `ACTIVE` và `startAt <= now_UTC < endAt`.
 
-**Hậu điều kiện:** Chỉ Vote trong cửa sổ UTC hợp lệ của Campaign `Active` mới được ghi.
+**Luồng phụ và ngoại lệ**
 
-**Quy tắc kiểm tra đầu vào:** `now_UTC` do Backend xác định; thời điểm request từ Client không được dùng làm căn cứ. Mọi dữ liệu thời gian được lưu/so sánh theo UTC.
+|Tình huống|Xử lý của hệ thống|
+|---|---|
+|Trạng thái hiệu lực khác `ACTIVE`|Từ chối bình chọn, kể cả khi Campaign đang tạm dừng.|
+|`now_UTC < startAt` hoặc `now_UTC >= endAt`|Từ chối bình chọn, kể cả tại đúng `endAt`.|
+
+**Hậu điều kiện** · Backend chỉ cho phép ghi Vote trong khoảng hợp lệ. Đồng hồ Client không quyết định tính hợp lệ.
 
 #### FR-VOTE-05 — Kiểm tra trạng thái và quan hệ bài dự thi
 
-**Tác nhân:** Voter; Backend.
+**Tác nhân** · Voter và Backend.
 
-**Tiền điều kiện:** Voter đã qua FR-VOTE-01 và Campaign qua FR-VOTE-04.
+**Tiền điều kiện** · Voter đã qua FR-VOTE-01 và Campaign qua FR-VOTE-04.
 
-**Luồng chính:**
+**Luồng chính**
+
 1. Backend tra Entry và Campaign sở hữu Entry.
-2. Backend xác nhận Entry ở trạng thái `Published`, không bị ẩn/xóa và thuộc Campaign đang được kiểm tra.
+2. Backend xác nhận Entry ở trạng thái `PUBLISHED`, không bị ẩn/xóa và thuộc Campaign đang được kiểm tra.
 3. Backend tiếp tục ghi Vote theo FR-VOTE-02.
 
-**Luồng phụ / Ngoại lệ:**
-- 1a. Entry hoặc Campaign không tồn tại/không công khai: trả lỗi không tìm thấy hoặc không đủ điều kiện, không tiết lộ dữ liệu quản trị.
-- 2a. Entry ở `Draft` hoặc `Unpublished`, hay Entry không thuộc Campaign mục tiêu: từ chối và không ghi Vote.
-- Entry bị ẩn sau khi Vote đã ghi: Vote cũ vẫn được giữ và tính vào kết quả theo BR-12.
+**Luồng phụ và ngoại lệ**
 
-**Hậu điều kiện:** Không có Vote cho Entry chưa công bố hoặc sai Campaign; Vote hợp lệ tham chiếu Entry và Campaign nhất quán.
+|Tình huống|Xử lý của hệ thống|
+|---|---|
+|Entry hoặc Campaign không tồn tại/không công khai|Trả lỗi không tìm thấy hoặc không đủ điều kiện, không tiết lộ dữ liệu quản trị.|
+|Entry ở `DRAFT` hoặc `UNPUBLISHED`, hay Entry không thuộc Campaign mục tiêu|Từ chối và không ghi Vote.|
+|Entry bị ẩn sau khi đã ghi Vote|Giữ Vote cũ và tiếp tục tính vào kết quả.|
 
-**Quy tắc kiểm tra đầu vào:** Entry ID bắt buộc và phải tham chiếu Entry hiện hữu; Campaign được suy ra từ Entry hoặc phải khớp quan hệ lưu trữ. Không tin Campaign ID do Client gửi.
+**Hậu điều kiện** · Mỗi Vote hợp lệ tham chiếu đúng Entry và Campaign sở hữu Entry đó.
 
 #### FR-VOTE-06 — Bất biến của lượt bình chọn
 
-**Tác nhân:** Voter; Owner/Organizer; Backend.
+**Tác nhân** · Voter, Owner, Organizer và Backend.
 
-**Tiền điều kiện:** Vote đã được ghi nhận thành công.
+**Tiền điều kiện** · Vote đã được ghi nhận thành công.
 
-**Luồng chính:**
-1. Người dùng yêu cầu xem trạng thái Vote hoặc thử sửa, xóa, hủy hay chuyển nhượng Vote.
+**Luồng chính**
+
+1. Người dùng yêu cầu xem trạng thái hoặc lịch sử bình chọn.
 2. Backend cho phép đọc thông tin Vote trong phạm vi được phép.
-3. Backend từ chối mọi thao tác thay đổi Vote; kết quả phản hồi nêu rõ Vote không thể thay đổi trong MVP.
 
-**Luồng phụ / Ngoại lệ:** Yêu cầu lặp lại thao tác thay đổi vẫn bị từ chối; không cập nhật bộ đếm, người sở hữu hoặc thời điểm tạo Vote.
+**Luồng phụ và ngoại lệ**
 
-**Hậu điều kiện:** Vote và lịch sử liên quan không thay đổi; yêu cầu sửa/hủy/chuyển nhượng không tạo tác dụng phụ.
+|Tình huống|Xử lý của hệ thống|
+|---|---|
+|Yêu cầu sửa, xóa, hủy hoặc chuyển nhượng Vote|Từ chối với mọi vai trò. API không cung cấp các thao tác này trong MVP.|
+|Gửi lại yêu cầu thay đổi hoặc gửi User ID hay thời điểm mới|Tiếp tục từ chối, không cập nhật số phiếu, người sở hữu hoặc thời điểm tạo.|
 
-**Quy tắc kiểm tra đầu vào:** API không cung cấp thao tác update/delete/transfer Vote cho vai trò nào trong MVP; không nhận trường User ID hoặc timestamp để sửa bản ghi đã tạo.
+**Hậu điều kiện** · Vote và lịch sử liên quan không thay đổi.
 
 #### FR-VOTE-07 — Tính và hiển thị bảng xếp hạng
 
-**Tác nhân:** Visitor, Voter, Owner hoặc Organizer theo quyền xem; Backend.
+**Tác nhân** · Visitor, Voter, Owner hoặc Organizer.
 
-**Tiền điều kiện:** Campaign tồn tại và người yêu cầu được phép xem theo thiết lập kết quả `Live`, `AfterEnd` hoặc `Hidden`.
+**Tiền điều kiện** · Campaign tồn tại và có cấu hình hiển thị kết quả.
 
-**Luồng chính:**
+**Luồng chính**
+
 1. Người dùng yêu cầu bảng xếp hạng của Campaign.
 2. Backend kiểm tra thiết lập hiển thị và quyền người xem.
-3. Backend đếm các Vote đã ghi nhận, nhóm theo Entry, áp dụng bộ lọc/phân trang được phép và trả số liệu cùng thời điểm chụp UTC.
-4. Bảng xếp hạng sắp xếp theo số Vote giảm dần; các Entry đồng số Vote có cùng hạng. Thứ tự hiển thị trong cùng hạng được ổn định theo tiêu đề rồi Entry ID.
+3. Backend kiểm tra ID Campaign bắt buộc, phân trang theo mục 3.1.5 và bộ lọc Category thuộc Campaign. Chỉ chấp nhận các trường phân trang và sắp xếp được phép.
+4. Backend đếm các Vote đã ghi nhận, nhóm theo Entry, áp dụng bộ lọc/phân trang được phép và trả số liệu cùng thời điểm chụp UTC.
 
-**Luồng phụ / Ngoại lệ:**
-- 2a. `Hidden`: chỉ Owner/Organizer có quyền Campaign được xem; Visitor/Voter bị từ chối hoặc không nhận dữ liệu kết quả.
-- 2b. `AfterEnd` khi Campaign chưa `Ended`: người xem công khai không nhận số liệu xếp hạng; quản trị viên Campaign vẫn được xem số liệu nội bộ.
-- 3a. Không có Vote/Entry: trả danh sách rỗng hoặc các Entry đủ điều kiện với số Vote bằng 0; không báo lỗi.
-- Số liệu là ảnh chụp tại thời điểm truy vấn, không cam kết cập nhật thời gian thực.
+**Luồng phụ và ngoại lệ**
 
-**Hậu điều kiện:** Kết quả được suy ra từ Vote đã lưu, không từ bộ đếm do Client gửi; truy vấn không sửa dữ liệu bình chọn.
+|Tình huống|Xử lý của hệ thống|
+|---|---|
+|Người xem không đủ quyền theo chế độ hiển thị|Không trả số liệu xếp hạng.|
+|Có Entry đã công bố nhưng chưa có Vote|Hiển thị Entry với 0 phiếu.|
+|Không có Entry đủ điều kiện|Trả danh sách rỗng.|
 
-**Quy tắc kiểm tra đầu vào:** Campaign ID bắt buộc; page bắt đầu từ 1; page size 1–100; bộ lọc Category phải thuộc Campaign. Phân trang và sắp xếp chỉ nhận trường cho phép.
+**Hậu điều kiện** · Kết quả phản ánh số liệu tại thời điểm truy vấn UTC. Truy vấn không sửa Vote và không cam kết cập nhật theo thời gian thực.
+
+**Quyền xem bảng xếp hạng**
+
+|Chế độ|Người xem công khai|Owner hoặc Organizer có quyền quản lý Campaign|
+|---|---|---|
+|`LIVE`|Khi Campaign đủ điều kiện hiển thị|Được xem|
+|`AFTER_END`|Khi Campaign ở `ENDED` hoặc `ARCHIVED`|Được xem số liệu nội bộ trước khi kết thúc|
+|`HIDDEN`|Không được xem|Được xem|
+
+**Quy tắc xếp hạng**
+
+- Số phiếu được tổng hợp từ các Vote đã ghi nhận.
+- Các Entry được sắp xếp theo số phiếu giảm dần.
+- Các Entry bằng số phiếu có cùng thứ hạng.
+- Các Entry đồng hạng được sắp xếp ổn định theo tiêu đề và ID.
+- Entry bị ẩn sau khi đã có Vote vẫn được tính vào kết quả.
 
 #### FR-VOTE-08 — Chống bình chọn trùng và xử lý đồng thời
 
-**Tác nhân:** Voter; Backend và cơ sở dữ liệu.
+**Tác nhân** · Voter, Backend và PostgreSQL.
 
-**Tiền điều kiện:** Hai hoặc nhiều yêu cầu có thể đồng thời gửi Vote cho cùng cặp User–Entry.
+**Tiền điều kiện** · Một hoặc nhiều yêu cầu bình chọn cùng cặp User–Entry đã qua các bước kiểm tra trước khi ghi.
 
-**Luồng chính:**
-1. Backend thực hiện các kiểm tra xác thực, Campaign, Entry và thời gian.
-2. Backend ghi Vote trong giao dịch dựa trên ràng buộc duy nhất tại cơ sở dữ liệu.
-3. Một yêu cầu tạo bản ghi và nhận xác nhận thành công; các yêu cầu cùng cặp khóa còn lại nhận lỗi xung đột.
+**Luồng chính**
 
-**Luồng phụ / Ngoại lệ:**
-- 2a. Vi phạm ràng buộc duy nhất: ánh xạ thành lỗi trùng bình chọn ổn định; không trả lỗi máy chủ chung và không tăng bộ đếm lần hai.
-- 2b. Lỗi giao dịch/cơ sở dữ liệu: rollback toàn bộ; không xác nhận Vote đã ghi.
-- Retry sau timeout: nếu Vote đã tồn tại thì trả xung đột/đã bình chọn, tuyệt đối không tạo bản ghi mới.
+1. Backend ghi Vote trong giao dịch dựa trên ràng buộc duy nhất tại cơ sở dữ liệu.
+2. PostgreSQL áp dụng ràng buộc duy nhất trên `(user_id, entry_id)`. Chỉ một giao dịch được phép tạo Vote.
+3. Backend xác nhận thành công cho yêu cầu đã ghi Vote. Những yêu cầu trùng đến bước ghi sẽ nhận lỗi xung đột.
 
-**Hậu điều kiện:** Với mọi số lượng request đồng thời cho cùng User–Entry, có nhiều nhất một Vote được lưu; kết quả trả về phản ánh việc ghi thành công duy nhất.
+**Luồng phụ và ngoại lệ**
 
-**Quy tắc kiểm tra đầu vào:** Ràng buộc duy nhất ở cơ sở dữ liệu là lớp bảo vệ cuối cùng và không thể thay bằng kiểm tra ở Frontend. Vote, timestamp UTC và thay đổi số liệu dẫn xuất phải được commit/rollback nhất quán.
+|Tình huống|Xử lý của hệ thống|
+|---|---|
+|Vi phạm ràng buộc duy nhất|Trả `409 VOTE_ALREADY_EXISTS`, không trả lỗi máy chủ chung và không tăng số phiếu lần hai.|
+|Lỗi giao dịch/cơ sở dữ liệu|Hủy toàn bộ giao dịch. Không xác nhận Vote đã ghi.|
+|Gửi lại sau khi hết thời gian chờ|Nếu Vote đã tồn tại, trả lỗi trùng bình chọn. Không tạo bản ghi mới.|
 
-## 4. Quy tắc nghiệp vụ, trạng thái và yêu cầu phi chức năng
+**Hậu điều kiện** · Vote, thời điểm UTC và số liệu dẫn xuất được lưu hoặc hủy cùng nhau. Có tối đa một Vote cho mỗi cặp User–Entry.
 
-### 4.1 Quy tắc nghiệp vụ (Business Rules)
+<a id="rules"></a>
 
-| ID | Quy tắc chuẩn hóa | Áp dụng |
+## 4. Quy tắc nghiệp vụ và yêu cầu phi chức năng
+
+<a id="br"></a>
+
+### 4.1. Quy tắc nghiệp vụ (Business Rules)
+
+| ID | Quy tắc nghiệp vụ | Yêu cầu liên quan |
 |---|---|---|
-| BR-01 | Một User chỉ được có tối đa một Vote cho mỗi Entry trong mỗi Campaign. | FR-VOTE-02, FR-VOTE-08 |
-| BR-02 | Một User có thể bình chọn cho nhiều Entry khác nhau trong cùng Campaign; giới hạn BR-01 vẫn áp dụng riêng cho từng Entry. | FR-VOTE-03 |
+| BR-01 | Một User chỉ được ghi nhận tối đa một Vote cho mỗi Entry trong một Campaign. | FR-VOTE-02, FR-VOTE-08 |
+| BR-02 | Một User được bình chọn cho nhiều Entry khác nhau trong cùng Campaign. BR-01 vẫn áp dụng riêng cho từng Entry. | FR-VOTE-03 |
 | BR-03 | Chỉ người dùng đã xác thực và có phiên hợp lệ mới được gửi Vote. | FR-VOTE-01 |
-| BR-04 | Tài khoản bình chọn phải đang hoạt động và email đã xác minh; tài khoản bị đình chỉ không được xác thực hoặc bình chọn. | FR-AUTH-05, FR-VOTE-01 |
-| BR-05 | Vote chỉ hợp lệ khi Campaign ở `Active` và `StartAt <= now_UTC < EndAt`; tại đúng `EndAt`, Vote bị từ chối. | FR-CAM-07, FR-VOTE-04 |
-| BR-06 | Entry phải ở `Published`, không bị ẩn/xóa và thuộc đúng Campaign mục tiêu. | FR-CAM-05, FR-VOTE-05 |
-| BR-07 | Vote đã ghi nhận là bất biến; MVP không hỗ trợ sửa, hủy hoặc chuyển nhượng. | FR-VOTE-06 |
-| BR-08 | Backend là nguồn quyết định cuối cùng cho xác thực, quyền, thời gian và quy tắc nghiệp vụ; không tin trạng thái do Frontend gửi. | FR-ORG-05, FR-VOTE-01–08 |
-| BR-09 | Cơ sở dữ liệu phải có ràng buộc duy nhất chống Vote trùng; kiểm tra ứng dụng không thay thế ràng buộc này. | FR-VOTE-02, FR-VOTE-08 |
-| BR-10 | Mọi thời điểm nghiệp vụ được nhận có timezone rõ ràng, chuẩn hóa và lưu theo UTC; thời gian bình chọn do Backend xác định. | FR-CAM-02, FR-VOTE-04 |
-| BR-11 | Thao tác quản trị Organization/Campaign/Category/Entry yêu cầu tư cách thành viên và vai trò phù hợp; dữ liệu tổ chức phải được cô lập. | FR-ORG-05, FR-CAM-01–07 |
-| BR-12 | Các Vote đã lưu là nguồn dữ liệu chuẩn để tính kết quả; số liệu không được lấy từ bộ đếm do Client cung cấp. | FR-VOTE-07 |
-| BR-13 | Thay đổi cấu hình hoặc ẩn Entry sau khi có Vote không được âm thầm xóa, sửa hoặc làm mất hiệu lực các Vote đã ghi; Vote cũ tiếp tục được tính. | FR-CAM-05, FR-VOTE-05–07 |
-| BR-14 | Campaign đã đạt `EndAt` và chuyển `Ended` không thể tiếp tục hoặc mở lại trong MVP; chỉ được chuyển tiếp sang `Archived`. | FR-CAM-07 |
+| BR-04 | Tài khoản bình chọn phải đang hoạt động và đã xác minh email. Tài khoản bị đình chỉ không được xác thực hoặc bình chọn. | FR-AUTH-05, FR-VOTE-01 |
+| BR-05 | Vote chỉ hợp lệ khi Campaign ở trạng thái `ACTIVE` và `startAt <= now_UTC < endAt`. Tại đúng `endAt`, Vote bị từ chối. | FR-CAM-07, FR-VOTE-04 |
+| BR-06 | Entry phải ở trạng thái `PUBLISHED`, chưa bị ẩn hoặc xóa và thuộc đúng Campaign mục tiêu. | FR-CAM-05, FR-VOTE-05 |
+| BR-07 | Vote đã ghi nhận là bất biến. MVP không hỗ trợ sửa, hủy hoặc chuyển nhượng Vote. | FR-VOTE-06 |
+| BR-08 | Backend quyết định tính hợp lệ cuối cùng của xác thực, phân quyền, thời gian và dữ liệu nghiệp vụ. Không tin trạng thái do Frontend cung cấp. | FR-ORG-05, FR-VOTE-01–08 |
+| BR-09 | PostgreSQL phải có ràng buộc duy nhất trên cặp `(user_id, entry_id)` để chống Vote trùng. Kiểm tra tại tầng ứng dụng không thay thế ràng buộc này. | FR-VOTE-02, FR-VOTE-08 |
+| BR-10 | Mọi thời điểm nghiệp vụ phải có múi giờ rõ ràng, được chuẩn hóa và lưu theo UTC. Thời gian bình chọn do Backend xác định. | FR-CAM-02, FR-VOTE-04 |
+| BR-11 | Các thao tác quản lý Organization, Campaign, Category và Entry yêu cầu tư cách thành viên và vai trò phù hợp. Dữ liệu giữa các tổ chức phải được cô lập. | FR-ORG-05, FR-CAM-01–07 |
+| BR-12 | Vote đã lưu là nguồn dữ liệu chuẩn để tính kết quả bình chọn. Không sử dụng bộ đếm do Client cung cấp. | FR-VOTE-07 |
+| BR-13 | Thay đổi cấu hình hoặc ẩn Entry không được làm mất, sửa hoặc vô hiệu hóa các Vote đã ghi nhận. Các Vote cũ tiếp tục được tính vào kết quả. | FR-CAM-05, FR-VOTE-05–07 |
+| BR-14 | Campaign đã chuyển sang trạng thái `ENDED` không được tiếp tục hoặc mở lại trong MVP. Campaign chỉ có thể chuyển tiếp sang `ARCHIVED`. | FR-CAM-07 |
 
-### 4.2 Sơ đồ trạng thái chiến dịch
+<a id="states"></a>
+
+### 4.2. Sơ đồ trạng thái Campaign
+
+|Trạng thái|Ý nghĩa|Cho phép bình chọn|
+|---|---|---|
+|`DRAFT`|Đang chuẩn bị|Không|
+|`SCHEDULED`|Đã công bố, chưa đến thời gian bắt đầu|Không|
+|`ACTIVE`|Đang diễn ra|Có, khi đủ điều kiện|
+|`PAUSED`|Tạm dừng|Không|
+|`ENDED`|Đã kết thúc|Không|
+|`ARCHIVED`|Đã lưu trữ|Không|
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Draft
-    Draft --> Scheduled: publish [StartAt > now_UTC and EndAt > now_UTC]
-    Draft --> Active: publish [StartAt <= now_UTC < EndAt]
-    Scheduled --> Active: now_UTC >= StartAt and now_UTC < EndAt
-    Scheduled --> Paused: pause by authorized member
-    Active --> Paused: pause by authorized member
-    Paused --> Active: resume [now_UTC < EndAt]
-    Scheduled --> Ended: end by authorized member or now_UTC >= EndAt
-    Active --> Ended: end by authorized member or now_UTC >= EndAt
-    Paused --> Ended: end by authorized member or now_UTC >= EndAt
-    Ended --> Archived: archive by authorized member
-    Archived --> [*]
+    [*] --> DRAFT
+    DRAFT --> SCHEDULED : publish trước startAt
+    DRAFT --> ACTIVE : publish trong thời gian bình chọn
+    SCHEDULED --> ACTIVE : đến startAt
+    SCHEDULED --> PAUSED : pause
+    ACTIVE --> PAUSED : pause
+    PAUSED --> SCHEDULED : resume trước startAt
+    PAUSED --> ACTIVE : resume trong thời gian bình chọn
+    SCHEDULED --> ENDED : end hoặc đến endAt
+    ACTIVE --> ENDED : end hoặc đến endAt
+    PAUSED --> ENDED : end hoặc đến endAt
+    ENDED --> ARCHIVED : archive
+    ARCHIVED --> [*]
 ```
 
-**Diễn giải chuyển trạng thái:**
-- Chỉ Campaign có cấu hình hợp lệ và ít nhất một Entry `Published` mới được công bố từ `Draft`.
-- `Scheduled` tự có hiệu lực `Active` từ `StartAt`; hệ thống không phụ thuộc job nền để từ chối Vote trước/sau cửa sổ hợp lệ.
-- `Paused` không nhận Vote. Chỉ được tiếp tục khi `now_UTC < EndAt`; nếu đã đến `EndAt`, trạng thái hiệu lực là `Ended`.
-- Có thể kết thúc sớm theo yêu cầu của thành viên có quyền. `Ended` và `Archived` không thể quay lại trạng thái trước; `Archived` không thể chỉnh sửa hoặc công bố lại trong MVP.
+**Điều kiện chuyển trạng thái**
 
-### 4.3 Yêu cầu phi chức năng (Non-functional Requirements)
+|Trạng thái hiện tại|Sự kiện|Điều kiện|Trạng thái hiệu lực|
+|---|---|---|---|
+|`DRAFT`|`publish`|Đủ điều kiện FR-CAM-06, `now_UTC < startAt`|`SCHEDULED`|
+|`DRAFT`|`publish`|Đủ điều kiện FR-CAM-06, `startAt <= now_UTC < endAt`|`ACTIVE`|
+|`SCHEDULED`|Tự động|`startAt <= now_UTC < endAt`|`ACTIVE`|
+|`SCHEDULED`, `ACTIVE`|`pause`|`now_UTC < endAt`|`PAUSED`|
+|`PAUSED`|`resume`|`now_UTC < startAt`|`SCHEDULED`|
+|`PAUSED`|`resume`|`startAt <= now_UTC < endAt`|`ACTIVE`|
+|`SCHEDULED`, `ACTIVE`, `PAUSED`|`end`|Thành viên có quyền kết thúc sớm|`ENDED`|
+|`SCHEDULED`, `ACTIVE`, `PAUSED`|Tự động|`now_UTC >= endAt`, kể cả khi có yêu cầu `resume`|`ENDED`|
+|`ENDED`|`archive`|Thành viên có quyền lưu trữ|`ARCHIVED`|
+
+Frontend và Backend phải sử dụng trạng thái hiệu lực của Campaign. Việc kiểm tra thời gian bình chọn không phụ thuộc vào thời điểm thực thi của tác vụ nền.
+
+<a id="nfr"></a>
+
+### 4.3. Yêu cầu phi chức năng (Non-functional Requirements)
 
 #### NFR-PERF — Hiệu năng
 
 - Với môi trường nghiệm thu tối thiểu 2 vCPU/4 GB RAM, PostgreSQL cùng vùng mạng và tập dữ liệu 10.000 Campaign, 100.000 Entry, 1.000.000 Vote, các API đọc danh sách/chi tiết Campaign và bảng xếp hạng phải đạt p95 không quá 2 giây, p99 không quá 4 giây ở tải 100 người dùng đồng thời và 20 request/giây trong 15 phút.
-- API gửi Vote phải đạt p95 không quá 1 giây và p99 không quá 2 giây ở tải 100 request/giây trong 5 phút; tỷ lệ lỗi máy chủ 5xx dưới 1%, không tính lỗi nghiệp vụ 4xx và request bị từ chối do trùng.
-- Bài kiểm thử đồng thời tối thiểu 100 request cùng một User–Entry phải tạo đúng một Vote; điều kiện này được đánh giá độc lập với thời gian phản hồi.
-- Thời gian đo là từ lúc Backend nhận request đến khi trả response, loại trừ độ trễ mạng trình duyệt; báo cáo nghiệm thu phải ghi cấu hình, tải, p50/p95/p99 và tỷ lệ lỗi.
+- API gửi Vote phải đạt p95 không quá 1 giây và p99 không quá 2 giây ở tải 100 request/giây trong 5 phút. Tỷ lệ lỗi máy chủ 5xx dưới 1%, không tính lỗi nghiệp vụ 4xx và request bị từ chối do trùng.
+- Bài kiểm thử với ít nhất 100 yêu cầu đồng thời cho cùng một cặp User–Entry đủ điều kiện và chưa có Vote phải tạo đúng một Vote. Điều kiện này được đánh giá độc lập với thời gian phản hồi.
+- Thời gian đo là từ lúc Backend nhận request đến khi trả response, loại trừ độ trễ mạng trình duyệt. Báo cáo nghiệm thu phải ghi cấu hình, tải, p50/p95/p99 và tỷ lệ lỗi.
 
 #### NFR-SEC — Bảo mật
 
-- 100% endpoint quản trị và endpoint gửi Vote phải có kiểm thử tự động xác thực và phân quyền; mọi trường hợp không có quyền hoặc sai Organization phải bị từ chối và không làm thay đổi dữ liệu.
-- Toàn bộ lưu lượng trình duyệt–Backend phải dùng HTTPS/TLS 1.2 trở lên; cookie phiên (nếu dùng) phải bật `Secure`, `HttpOnly`, `SameSite` phù hợp và token không được lưu trong URL hoặc log.
-- Mật khẩu phải được băm bằng Argon2id (tham số tối thiểu 19 MiB memory, 2 iterations, parallelism 1) hoặc bcrypt cost từ 12 trở lên; không lưu/ghi log mật khẩu dạng rõ.
-- API đăng nhập giới hạn tối đa 5 lần thất bại trên mỗi tài khoản trong 15 phút; API gửi bình chọn giới hạn tối đa 30 request mỗi phút trên mỗi tài khoản, với phản hồi giới hạn rõ ràng. Giới hạn không thay thế xác thực và ràng buộc duy nhất.
-- Kiểm tra đầu vào và quyền phải thực hiện ở Backend; truy vấn dữ liệu phải dùng tham số hóa/ORM an toàn. Các kiểm thử bảo mật phải xác nhận không lộ mật khẩu, token hoặc dữ liệu quản trị trái quyền.
+- 100% endpoint quản trị và endpoint gửi Vote phải có kiểm thử tự động xác thực và phân quyền. Mọi trường hợp không có quyền hoặc sai Organization phải bị từ chối và không làm thay đổi dữ liệu.
+- Toàn bộ lưu lượng trình duyệt–Backend phải dùng HTTPS/TLS 1.2 trở lên. Cookie phiên (nếu dùng) phải bật `Secure`, `HttpOnly`, `SameSite` phù hợp và token không được lưu trong URL hoặc log.
+- Mật khẩu phải được băm bằng Argon2id (tham số tối thiểu 19 MiB memory, 2 iterations, parallelism 1) hoặc bcrypt cost từ 12 trở lên. Không lưu/ghi log mật khẩu dạng rõ.
+- API đăng nhập áp dụng cửa sổ trượt 900 giây theo email đã chuẩn hóa. Sau 5 lần thất bại, yêu cầu tiếp theo trong cửa sổ bị chặn theo FR-AUTH-02. API bình chọn giới hạn 30 yêu cầu trong 60 giây cho mỗi User ID theo FR-VOTE-01. Các giới hạn này không thay thế xác thực hoặc ràng buộc duy nhất.
+- Kiểm tra đầu vào và quyền phải thực hiện ở Backend. Truy vấn dữ liệu phải dùng tham số hóa/ORM an toàn. Các kiểm thử bảo mật phải xác nhận không lộ mật khẩu, token hoặc dữ liệu quản trị trái quyền.
 
 #### NFR-USE — Tính dễ sử dụng
 
-- Trong kiểm thử với ít nhất 10 người tham gia đại diện cho Voter mới, tối thiểu 90% phải hoàn thành các tác vụ tìm Campaign, mở Entry và gửi một Vote hợp lệ mà không cần trợ giúp; thời gian trung vị cho luồng Vote không quá 3 phút.
-- Với ít nhất 90% lỗi biểu mẫu kiểm thử, thông báo phải xuất hiện cạnh trường hoặc thao tác liên quan, nêu cách khắc phục và giữ lại dữ liệu hợp lệ đã nhập; thông báo thành công/thất bại phải được hiển thị trong vòng 1 giây sau response.
-- Các thao tác chính của Voter (khám phá Campaign, xem Entry, bình chọn, xem bảng xếp hạng) phải hoàn thành bằng bàn phím; focus nhìn thấy được, nhãn biểu mẫu có thể nhận diện và tương phản văn bản đạt WCAG 2.1 AA (tối thiểu 4.5:1 cho văn bản thường, 3:1 cho văn bản lớn).
-- Trạng thái Campaign, thời điểm bắt đầu/kết thúc và kết quả có thể xem phải được trình bày bằng văn bản; không dùng màu sắc đơn lẻ làm dấu hiệu duy nhất.
+- Trong kiểm thử với ít nhất 10 người tham gia đại diện cho Voter mới, tối thiểu 90% phải hoàn thành các tác vụ tìm Campaign, mở Entry và gửi một Vote hợp lệ mà không cần trợ giúp. Thời gian trung vị cho luồng Vote không quá 3 phút.
+- Với ít nhất 90% lỗi biểu mẫu kiểm thử, thông báo phải xuất hiện cạnh trường hoặc thao tác liên quan, nêu cách khắc phục và giữ lại dữ liệu hợp lệ đã nhập. Thông báo thành công/thất bại phải được hiển thị trong vòng 1 giây sau response.
+- Các thao tác chính của Voter (khám phá Campaign, xem Entry, bình chọn, xem bảng xếp hạng) phải hoàn thành bằng bàn phím. Focus nhìn thấy được, nhãn biểu mẫu có thể nhận diện và tương phản văn bản đạt WCAG 2.1 AA (tối thiểu 4.5:1 cho văn bản thường, 3:1 cho văn bản lớn).
+- Trạng thái Campaign, thời điểm bắt đầu/kết thúc và kết quả có thể xem phải được trình bày bằng văn bản. Không dùng màu sắc đơn lẻ làm dấu hiệu duy nhất.
 
 #### NFR-COMPAT — Tương thích
 
-- Hỗ trợ phiên bản stable hiện tại và phiên bản major ngay trước đó của Google Chrome, Mozilla Firefox, Microsoft Edge và Apple Safari tại thời điểm phát hành; bật JavaScript và cookie cần thiết.
-- Các luồng công khai và quản trị cốt lõi phải hoạt động ở viewport từ 360 × 640 CSS pixel trở lên; kiểm tra tối thiểu tại 360 × 640, 390 × 844, 768 × 1024, 1280 × 720 và 1920 × 1080.
-- Ở mọi kích thước trên, không có cuộn ngang toàn trang trong các màn hình chính; nội dung, biểu mẫu và bảng xếp hạng phải đọc được, thao tác được mà không che khuất nút gửi hoặc trạng thái lỗi.
-- Bố cục desktop phải hỗ trợ chiều rộng 1280 CSS pixel trở lên; bố cục di động từ 360 CSS pixel trở lên. Độ phóng đại trình duyệt 200% không làm mất nội dung hoặc chức năng chính.
+- Hỗ trợ phiên bản stable hiện tại và phiên bản major ngay trước đó của Google Chrome, Mozilla Firefox, Microsoft Edge và Apple Safari tại thời điểm phát hành. Bật JavaScript và cookie cần thiết.
+- Các luồng công khai và quản trị cốt lõi phải hoạt động ở viewport từ 360 × 640 CSS pixel trở lên. Kiểm tra tối thiểu tại 360 × 640, 390 × 844, 768 × 1024, 1280 × 720 và 1920 × 1080.
+- Ở mọi kích thước trên, không có cuộn ngang toàn trang trong các màn hình chính. Nội dung, biểu mẫu và bảng xếp hạng phải đọc được, thao tác được mà không che khuất nút gửi hoặc trạng thái lỗi.
+- Bố cục desktop phải hỗ trợ chiều rộng 1280 CSS pixel trở lên. Bố cục di động từ 360 CSS pixel trở lên. Độ phóng đại trình duyệt 200% không làm mất nội dung hoặc chức năng chính.
