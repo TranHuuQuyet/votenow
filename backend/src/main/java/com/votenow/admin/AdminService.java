@@ -18,11 +18,15 @@ import com.votenow.organization.OrganizationMemberRepository;
 import com.votenow.organization.OrganizationRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import jakarta.persistence.criteria.Predicate;
 
 import java.time.Clock;
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -230,8 +234,24 @@ public class AdminService {
         }
         String actionFilter = (action == null || action.isBlank()) ? null : action.trim();
 
-        Page<AuditLog> result = auditLogRepository.searchAuditLogs(
-                actionFilter, actorUserId, fromTs, toTs, PageRequest.of(page - 1, size)
+        Specification<AuditLog> specification = (root, query, criteriaBuilder) -> {
+            List<Predicate> predicates = new ArrayList<>();
+            if (actionFilter != null) {
+                predicates.add(criteriaBuilder.equal(root.get("action"), actionFilter));
+            }
+            if (actorUserId != null) {
+                predicates.add(criteriaBuilder.equal(root.get("actorUserId"), actorUserId));
+            }
+            if (fromTs != null) {
+                predicates.add(criteriaBuilder.greaterThanOrEqualTo(root.get("createdAt"), fromTs));
+            }
+            if (toTs != null) {
+                predicates.add(criteriaBuilder.lessThanOrEqualTo(root.get("createdAt"), toTs));
+            }
+            return criteriaBuilder.and(predicates.toArray(Predicate[]::new));
+        };
+        Page<AuditLog> result = auditLogRepository.findAll(
+                specification, PageRequest.of(page - 1, size, Sort.by(Sort.Direction.DESC, "createdAt"))
         );
         List<AdminDtos.AuditLogResponse> items = result.getContent().stream()
                 .map(a -> new AdminDtos.AuditLogResponse(
