@@ -6,12 +6,12 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
-import java.util.Optional;
+import java.util.List;
 import java.util.UUID;
 
 public interface OrganizationRepository extends JpaRepository<Organization, UUID> {
 
-    Optional<Organization> findByNameIgnoreCase(String name);
+    List<Organization> findAllByCreatedByAndNameIgnoreCase(UUID createdBy, String name);
 
     @Query("""
             SELECT o FROM Organization o
