@@ -5,10 +5,6 @@ Phạm vi kiểm thử trọng tâm là `publish` (FR-CAM-06) và `resume` (FR-C
 
 Trong mã nguồn hiện tại, `publish` và `resume` là các nhánh `case` trong `executeLifecycleCommand`, không phải các phương thức Java riêng. CFG và V(G) dưới đây được tính cho từng vùng điều khiển của nhánh lệnh đã chọn; không đại diện cho độ phức tạp toàn bộ phương thức.
 
-**VN-41**
-- [Link ảnh minh chứng](https://docs.google.com/spreadsheets/d/1Jez_PDOaEN5_YPCpVyQDa1Q4QPeGpKfx/edit?gid=1783431915#gid=1783431915)
-- [Link Jira](https://huuquyet120406.atlassian.net/jira/software/projects/VN/boards/1?sprintStarted=true&filter=&groupBy=none&sprint=&selectedIssue=VN-41&issueViewVariant=modern)
-
 ## 1. Mục tiêu, phạm vi và tiêu chí
 
 | Thành phần | Nội dung |
