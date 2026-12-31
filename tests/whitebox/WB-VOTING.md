@@ -60,7 +60,7 @@ flowchart TD
     P10{"P10 · Có campaignId?"}
     P10 -->|Có| P11
     P10 -->|Không| P12
-:    P11{"P11 · campaignId khác Campaign của Entry?"}
+    P11{"P11 · campaignId khác Campaign của Entry?"}
     P11 -->|Có| E7
     P11 -->|Không| P12
     P12{"P12 · Entry PUBLISHED?"}
