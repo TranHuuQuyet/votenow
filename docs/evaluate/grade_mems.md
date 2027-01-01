@@ -39,13 +39,13 @@
 
 | STT | Thành viên | Ký hiệu | S1 | S2 | S3 | S4 | S5 | S6 | S7 | S8 | Tổng điểm | Xếp loại cuối kỳ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Trần Hữu Quyết | `TQ` | +3 | +3 | 0 | 0 | 0 | 0 | 0 | 0 | **+6** | - |
-| 2 | Quân Trần | `QT` | +2 | +3 | 0 | 0 | 0 | 0 | 0 | 0 | **+5** | - |
-| 3 | Cường Trần Minh | `CM` | +2 | +1 | 0 | 0 | 0 | 0 | 0 | 0 | **+3** | - |
-| 4 | Công Nguyễn Huy | `CH` | +1 | +1 | 0 | 0 | 0 | 0 | 0 | 0 | **+2** | - |
-| 5 | Nguyễn Phú Thuận | `T` | +1 | +2 | 0 | 0 | 0 | 0 | 0 | 0 | **+3** | - |
-| 6 | Trần Gia Thuận | `TT` | +1 | +3 | 0 | 0 | 0 | 0 | 0 | 0 | **+4** | - |
-| 7 | Trần Gia Nguyên | `TN` | +1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | **+1** | - |
+| 1 | Trần Hữu Quyết | `TQ` | +3 | +3 | +2 | 0 | 0 | 0 | 0 | 0 | **+8** | - |
+| 2 | Quân Trần | `QT` | +2 | +3 | +2 | 0 | 0 | 0 | 0 | 0 | **+7** | - |
+| 3 | Cường Trần Minh | `CM` | +2 | +1 | +3 | 0 | 0 | 0 | 0 | 0 | **+6** | - |
+| 4 | Công Nguyễn Huy | `CH` | +1 | +1 | +1 | 0 | 0 | 0 | 0 | 0 | **+3** | - |
+| 5 | Nguyễn Phú Thuận | `T` | +1 | +2 | +2 | 0 | 0 | 0 | 0 | 0 | **+5** | - |
+| 6 | Trần Gia Thuận | `TT` | +1 | +3 | +1 | 0 | 0 | 0 | 0 | 0 | **+5** | - |
+| 7 | Trần Gia Nguyên | `TN` | +1 | 0 | +3 | 0 | 0 | 0 | 0 | 0 | **+4** | - |
 
 ---
 
@@ -87,20 +87,20 @@
 
 ---
 
-### SPRINT 3 — White-box Testing (JUnit + JaCoCo) & Fix Bug Đợt 1 *(26/12 – 01/01 | Round 3: `v1.2-round3`)*
+### SPRINT 3 — White-box Testing (JUnit + JaCoCo) & Fix Bug Đợt 1 *(26/12 – 01/01 | Meeting: 01/01 | Round 3: `v1.2-round3`)*
 - **Báo cáo tuần:** `docs/report_weekly/report_sprint_3.md`
 
 | STT | Thành viên | Mã Task / Bug (`VN-XX`) | Task Đạt (`+1`) | Bug Fix/Log (`+`) | Thưởng/VĐ (`+1`) | Trễ / Lỗi QT (`-`) | Vấn đáp | Tổng tuần | Xếp loại | Ghi chú của Leader |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Trần Hữu Quyết (`TQ`) | | | | | | Đạt / Chưa | **0** | | |
-| 2 | Quân Trần (`QT`) | | | | | | Đạt / Chưa | **0** | | |
-| 3 | Cường Trần Minh (`CM`) | | | | | | Đạt / Chưa | **0** | | |
-| 4 | Công Nguyễn Huy (`CH`) | | | | | | Đạt / Chưa | **0** | | |
-| 5 | Nguyễn Phú Thuận (`T`) | | | | | | Đạt / Chưa | **0** | | |
-| 6 | Trần Gia Thuận (`TT`) | | | | | | Đạt / Chưa | **0** | | |
-| 7 | Trần Gia Nguyên (`TN`) | | | | | | Đạt / Chưa | **0** | | |
+| 1 | Trần Hữu Quyết (`TQ`) | `VN-47, 46`, Bug `VN-37` | +1 | +1 | 0 | 0 | Đạt | **+2** | Tốt (A) | Đánh giá: Tốt — 45/45 Unit Test `ValidationUtils` (`100%` Line, `98.6%` Branch), fix `VN-37` (`Retest PASS`), setup SonarCloud, chuẩn hóa `TEST-PLAN` IEEE 829, lập `STATIC-TESTING-REPORT` và review PR/Jira 7/7 *(Leader tự tính gọn +1 task & không cộng thưởng)* |
+| 2 | Quân Trần (`QT`) | `VN-40`, Bug `VN-33` | +1 | +1 | 0 | 0 | Đạt | **+2** | Tốt (A) | Đánh giá: OK — hoàn thành sớm hạ tầng JUnit 5 + JaCoCo + SonarCloud trong CI & fix `VN-33` (`Retest PASS`, mở khóa 12 ca Admin); cần tìm hiểu kỹ hơn các công nghệ test của team, bổ sung comment `VN-40` và dứt điểm `VN-34` đầu S4 |
+| 3 | Cường Trần Minh (`CM`) | `VN-41`, Bug `VN-39` | +1 | +1 | +1 | 0 | Tốt | **+3** | Tốt (A) | Đánh giá: Tốt — hoàn thành sớm cả fix `VN-39` (`Retest PASS`) và 29/29 Unit Test `CampaignLifecycleService`, trả lời được khái niệm cơ bản (+1), cải thiện rõ rệt so với S2; lưu ý đặt tên file đúng chuẩn `WB-CAMPAIGN.md` |
+| 4 | Công Nguyễn Huy (`CH`) | `VN-45` | +1 | 0 | 0 | 0 | Đạt | **+1** | Đạt (B) | Đánh giá: Khá — 20/20 Unit Test `AdminService` (`91.2%` Line, `72.4%` Branch) & Retest PASS 12/12 ca Admin (nộp sau hạn `31/12` có xin phép Leader trước nên không trừ điểm); nhắc bổ sung comment Jira `VN-45` và xem kỹ hơn các khái niệm kiểm thử |
+| 5 | Nguyễn Phú Thuận (`T`) | `VN-43` | +1 | 0 | +1 | 0 | Tốt | **+2** | Tốt (A) | Đánh giá: Tốt — 21/21 Unit Test `AuthService` (`96.6%` Line, `82.3%` Branch), nắm được các phần hoạt động cơ bản (+1); nộp sau hạn `31/12` có xin phép Leader trước nên không trừ điểm; nhắc tick đủ checklist PR & bổ sung comment số liệu trên Jira `VN-43` |
+| 6 | Trần Gia Thuận (`TT`) | `VN-44` | +1 | 0 | 0 | 0 | Đạt | **+1** | Đạt (B) | Đánh giá: Khá — nộp đúng hạn 15/15 Unit Test `OrganizationService` (`85.3%` Line, `70.0%` Branch), Retest PASS `VN-33` & `VN-35`, quy trình Jira/GitHub tốt; khái niệm cơ bản công cụ còn vướng nên chưa cộng thưởng VĐ |
+| 7 | Trần Gia Nguyên (`TN`) | `VN-42`, Bug `VN-35` | +1 | +1 | +1 | 0 | Tốt | **+3** | Tốt (A) | Đánh giá: Tốt — fix xong `VN-35` (`Retest PASS`), 20/20 Unit Test `VotingService` (`86.5%` Line, `100%` Branch) & Retest PASS `VN-39`, trả lời tốt phần mình làm (+1); nộp sau hạn có xin phép Leader trước nên không trừ điểm; nhắc bổ sung mã `[VN-42]` trên PR & comment+ảnh lên Jira `VN-42` |
 
-- **Nhận xét chung Sprint 3:**
+- **Nhận xét chung Sprint 3:** Cả 7/7 thành viên đều hoàn thành đạt yêu cầu mảng kỹ thuật mới (White-box Unit Test: `150/150 PASS`, tổng độ phủ `86.0%` Line / `80.0%` Branch; Static Testing SonarCloud `0` Bugs) và Retest PASS 4/5 lỗi từ Sprint 2 (`VN-33`, `VN-35`, `VN-37`, `VN-39`). `CM` và `TN` tiến bộ rất rõ rệt so với Sprint 2. Các bạn nộp sau hạn 1 ngày (`T`, `CH`, `TN`) đều đã chủ động xin phép Leader trước nên được ghi nhận không trừ điểm; sang Sprint 4 cần chú ý đồng bộ đầy đủ comment + ảnh trên Jira (`VN-40`, `VN-42`, `VN-45`).
 
 ---
 
