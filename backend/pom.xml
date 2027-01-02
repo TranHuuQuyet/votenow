@@ -21,6 +21,13 @@
         <java.version>21</java.version>
         <maven.compiler.release>21</maven.compiler.release>
         <jjwt.version>0.12.6</jjwt.version>
+        <!-- ============================================================
+            STEP 1 (JaCoCo version property):
+            What: Pin the JaCoCo plugin version in one place.
+            Why:  0.8.12 has full Java 21 bytecode support and works
+                smoothly with Spring Boot 3.5.0.
+            ============================================================ -->
+        <jacoco.version>0.8.12</jacoco.version>
     </properties>
 
     <dependencies>
@@ -96,6 +103,42 @@
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
             </plugin>
+
+            <!-- ============================================================
+                STEP 2 (JaCoCo Maven Plugin):
+                What: Instruments Java bytecode during `mvn test` and generates
+                    Line/Statement + Branch Coverage reports in:
+                        - HTML (for humans):     target/site/jacoco/index.html
+                        - XML  (for SonarCloud): target/site/jacoco/jacoco.xml
+                Why two executions?
+                1. `prepare-agent` attaches JaCoCo to Maven Surefire BEFORE
+                    tests run so it records which lines & branches execute.
+                2. `report` runs in the `test` phase AFTER tests finish to
+                    render HTML + XML automatically (so both `mvn test` and
+                    `mvn test jacoco:report` work).
+                ============================================================ -->
+                <plugin>
+                    <groupId>org.jacoco</groupId>
+                    <artifactId>jacoco-maven-plugin</artifactId>
+                    <version>${jacoco.version}</version>
+
+                    <executions>
+                        <execution>
+                            <id>prepare-agent</id>
+                            <goals>
+                                <goal>prepare-agent</goal>
+                            </goals>
+                        </execution>
+
+                        <execution>
+                            <id>report</id>
+                            <phase>test</phase>
+                            <goals>
+                                <goal>report</goal>
+                            </goals>
+                        </execution>
+                    </executions>
+                </plugin>
         </plugins>
     </build>
 </project>

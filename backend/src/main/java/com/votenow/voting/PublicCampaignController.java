@@ -3,6 +3,7 @@ package com.votenow.voting;
 import com.votenow.campaign.CampaignStatus;
 import com.votenow.common.PageResponse;
 import com.votenow.config.AuthenticatedUser;
+import com.votenow.common.ApiException;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -67,8 +68,13 @@ public class PublicCampaignController {
             @RequestParam(required = false) UUID categoryId,
             @RequestParam(defaultValue = "1") int page,
             @RequestParam(defaultValue = "20") int size,
+            @RequestParam(required = false) String sort, // Nhận tham số sort để kiểm tra tham số này
             @AuthenticationPrincipal AuthenticatedUser principal
     ) {
+        // kiểm tra tham số sort
+        if (sort != null) {
+            throw ApiException.validation("sort", "Sorting is not supported for the public leaderboard");
+        }
         return ResponseEntity.ok(leaderboardService.getPublicLeaderboard(campaignId, categoryId, page, size, principal));
     }
 }

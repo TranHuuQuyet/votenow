@@ -11,16 +11,17 @@
 | Round / Version | Ngày chạy | Tổng TC | Đã chạy (Executed) | PASS | Retest PASS | FAIL | BLOCKED | Tỉ lệ Pass (%) | Danh sách Bug ID | Link Google Drive |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
 | Round 2 (v1.1) | 2026-12-25 | 20 | 4/20 | 4 | 0 | 0 | 16 | 20% | Chờ cập nhật | [Xem file][drive] |
+| Round 3 (v1.2) | 2026-12-31 | 20 | 19/20 | 7 | 12 | 0 | 1 | 95% | VN-33, VN-37 | [Xem file][drive-r3] |
 
 Theo sheet **Tổng hợp** của bản Excel Round 2, cột **Đã chạy** chỉ tính các ca đã có kết luận PASS, Retest PASS hoặc FAIL. Trong 16 ca BLOCKED, nhiều bước đã thực hiện thành công nhưng vẫn còn tiêu chí chưa xác minh. Tỉ lệ PASS tính trên toàn bộ 20 ca.
 
-## 2. Ghi chú & lỗi nổi bật
+## 2. Ghi chú & lỗi nổi bật (Cập nhật Round 3 — 2026-12-31)
 
 - **Môi trường** — React `http://localhost:5173`, Java BE `http://localhost:8080` và Postman.
-- **4 ca PASS** — `TC-ADMIN-002`, `004`, `007` và `018`. Các ca này kiểm tra từ khóa không khớp, từ khóa rỗng, kết hợp từ khóa với danh mục và quyền truy cập trang quản trị.
-- **4 ca BLOCKED thuộc Public Discovery** — `TC-ADMIN-001` và `003` cần bổ sung bài trùng tiêu đề và bài công khai có tên C++. `TC-ADMIN-005` cần xác nhận phạm vi tìm kiếm trong mô tả. `TC-ADMIN-006` cần đối chiếu ID các bài thuộc danh mục Web & AI.
-- **12 ca BLOCKED thuộc Platform Admin** — `TC-ADMIN-008` đến `017`, `019` và `020`. API `GET /api/v1/admin/audit-logs` trả về `500 INTERNAL_ERROR` cả khi không lọc và khi lọc `action=USER_SUSPEND`. Giao diện hiển thị “An unexpected error occurred”. Lỗi truy vấn khiến nhóm chưa thể xác minh các sự kiện đã ghi, bản ghi trùng lặp hoặc sự kiện thành công sau yêu cầu bị từ chối. Riêng `008` và `009` còn cần kiểm tra hiệu lực các phiên đăng nhập cũ.
-- **Ghi chú chéo từ VN-29** — Khi chuẩn bị dữ liệu cho `TC-AUTH-012`, nhóm Auth gặp lỗi tại tab Users trên trang `/admin`. Trong lần kiểm tra của VN-31, giao diện báo lỗi khi ô tìm kiếm trống và trả về Demo Voter khi tìm `voter`. Cần tái hiện sau khi tải lại trang và đối chiếu `GET /api/v1/admin/users?page=1&size=20` trước khi kết luận nguyên nhân.
-- **Kiểm thử lại** — Bổ sung dữ liệu và bằng chứng còn thiếu, liên kết mã Bug Jira, chạy lại các ca BLOCKED sau khi khắc phục và ghi kết quả vào vòng tiếp theo.
+- **7 ca PASS** — `TC-ADMIN-001`, `002`, `004`, `005`, `006`, `007` và `018`.
+- **12 ca Retest PASS thuộc Platform Admin** — `TC-ADMIN-008` đến `017`, `019` và `020` đã được mở khóa và retest thành công sau khi khắc phục `VN-33` và `VN-37` (`GET /api/v1/admin/audit-logs` và tìm kiếm Users trên `/admin` hoạt động bình thường, trả về `200 OK`, xác minh đầy đủ Audit Log và thu hồi phiên đăng nhập).
+- **1 ca BLOCKED thuộc Public Discovery** — `TC-ADMIN-003` cần bổ sung bài trùng tiêu đề và bài công khai có tên `C++`.
+- **Ghi chú Round 2 (lịch sử)** — Trước khi khắc phục `VN-33` và `VN-37`, `GET /api/v1/admin/audit-logs` trả về `500 INTERNAL_ERROR` khiến 12 ca Platform Admin bị `BLOCKED`.
 
 [drive]: https://docs.google.com/spreadsheets/d/1HNsdx2OC01Q12TvP1t1zEXruJNu6yJXT/edit?usp=sharing&ouid=116738411179185049246&rtpof=true&sd=true
+[drive-r3]: https://docs.google.com/spreadsheets/d/1-Uj4LjqV94nfVEbS-HsrP-V2eb9ZuVZF/edit?gid=1777673713#gid=1777673713

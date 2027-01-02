@@ -19,22 +19,22 @@ name: VoteNow CI
 # STEP 2 (0 spaces): Triggers (`on:`)
 # What: Tells GitHub WHEN to start this workflow.
 # Why:
-#   - `pull_request` checks code BEFORE merging into sprint-2 or main.
-#   - `push` only watches main (confirms main stays green after merge,
-#     and avoids running CI twice on every push to a PR branch).
+#   - `pull_request` checks code BEFORE merging into sprint-3 or main.
+#   - `push` should watch both `sprint-3` and `main` so SonarCloud updates
+#     its dashboard after every merge into sprint-3 or main.
 #
-# Indentation guide:
+# SPRINT 3 UPDATE — add `sprint-3` to `push.branches` below:
 #   0 spaces -> on:
 #   2 spaces ->   pull_request:
-#   4 spaces ->     branches: [sprint-2, main]
+#   4 spaces ->     branches: [sprint-3, main]
 #   2 spaces ->   push:
-#   4 spaces ->     branches: [main]
+#   4 spaces ->     branches: [sprint-3, main]
 # ------------------------------------------------------------
 on:
   pull_request:
-    branches: [sprint-2, main]
+    branches: [sprint-3, main]
   push:
-    branches: [main]
+    branches: [main, sprint-3]
 
 
 # ------------------------------------------------------------
@@ -171,8 +171,18 @@ jobs:
       run:
         working-directory: backend
     steps:
+      # --------------------------------------------------------
+      # SPRINT 3 UPDATE — Step 6a: Full Git History for SonarCloud
+      # Why `fetch-depth: 0`? Shallow clones hide commit blame/history;
+      # SonarQube Cloud needs full history to compute New Code metrics.
+      # Add under `uses: actions/checkout@v4`:
+      #         with:
+      #           fetch-depth: 0
+      # --------------------------------------------------------
       - name: Checkout repository
-        uses: actions/checkout@v4 
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Java 21
         uses: actions/setup-java@v4
@@ -181,10 +191,50 @@ jobs:
           java-version: '21'
           cache: 'maven'
           cache-dependency-path: backend/pom.xml
-          
-      - name: Compile backend
-        run: mvn -B test-compile 
 
+      # --------------------------------------------------------
+      # SPRINT 3 UPDATE — Step 6c: Run Unit Tests & Generate JaCoCo Report
+      # Replace `mvn -B test-compile` with:
+      #       - name: Run unit tests & generate JaCoCo report
+      #         run: mvn -B test jacoco:report
+      # Why? Executes JUnit 5 + Mockito tests and outputs HTML + XML
+      # coverage reports into `backend/target/site/jacoco/`.
+      # --------------------------------------------------------
+      - name: Run unit tests & generate JaCoCo report
+        run: mvn -B test jacoco:report
+
+      # --------------------------------------------------------
+      # SPRINT 3 UPDATE — Step 6d: Upload JaCoCo HTML/XML Artifact
+      # What: Saves `backend/target/site/jacoco/` onto the GitHub Actions
+      #       run page so reviewers & teammates can download the HTML report.
+      # Why `if: always()`? Still uploads coverage even if a test fails.
+      # --------------------------------------------------------
+      - name: Upload JaCoCo coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jacoco-coverage-report
+          path: backend/target/site/jacoco
+      # --------------------------------------------------------
+      # SPRINT 3 UPDATE — Step 6e: Scan Java BE + React FE on SonarCloud
+      # What: Runs the official SonarQube Cloud GitHub Action (replaces
+      #       the deprecated `sonarsource/sonarcloud-github-action`).
+      # Why here (inside `build-backend`)?
+      #   - `backend/target/classes` and `backend/target/site/jacoco/jacoco.xml`
+      #     are ALREADY on disk — no artifact download step needed!
+      #   - Even though `defaults.run.working-directory` is `backend`,
+      #     `uses:` actions run from the REPO ROOT, so it automatically
+      #     reads `sonar-project.properties` and scans both BE and FE!
+      # Prerequisite: Add `SONAR_TOKEN` in GitHub Repo -> Settings ->
+      #   Secrets and variables -> Actions.
+      #
+      # --------------------------------------------------------
+      - name: SonarQube Cloud Scan
+        if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
+        uses: SonarSource/sonarqube-scan-action@v5
+        env:
+          SONAR_TOKEN: ${{secrets.SONAR_TOKEN}}
+          SONAR_HOST_URL: https://sonarcloud.io
 
 
 
